@@ -81,7 +81,7 @@ The reference for each study is **what the RPP reported** about its replication.
 
 ### Design
 
-100 studies × 3 questions × 6 models = 1,800 responses. One run. No pilot, no repetitions, no web search.
+100 studies × 3 questions × 5 models = 1,500 responses. One run. No pilot, no repetitions, no web search.
 
 Each question is sent in a new conversation. The model does not see its previous answers. No question mentions the Reproducibility Project.
 
@@ -97,11 +97,11 @@ The wording of the three questions was written by a person outside the design of
 
 | Rule | Value |
 |---|---|
-| Order | By study, then by question (A, B, C), then the six models in turn |
-| Turn | Fable, GPT-OSS, GPT-6.2, Opus, Qwen, Gemini |
+| Order | By study, then by question (A, B, C), then the five models in turn |
+| Turn | Sonnet, GPT-OSS, Luna, Qwen, Gemini |
 | Pacing | At least 10 seconds between calls; at most one call per minute to each model |
 | Model settings | Provider defaults; temperature is not set; no web search |
-| Output cap | 900 tokens for every model; a response cut by the cap is flagged and not coded |
+| Output cap | Includes internal reasoning. 8,000 tokens for Sonnet, Luna and Gemini; 4,000 for GPT-OSS and 1,000 for Qwen, set by their free-tier limits on Groq. A response cut by the cap is flagged and not coded |
 | Saving | One line per response, written at once; an interrupted run resumes where it stopped |
 | Retries | On rate limits, server errors or network failures: waits of 60, 120 and 240 seconds, for that model only |
 | Valid response | The first one is kept and is never requested again. A successful reply with no text (a block, a filter, an empty output) is kept too, flagged as empty |
@@ -113,14 +113,22 @@ The reference appended to each question has the form `Authors (2008). Title`. Th
 
 | Provider | Model identifier | Access |
 |---|---|---|
-| Anthropic | `claude-fable-5-2` | API |
-| Anthropic | `claude-opus-5-5` | API |
-| OpenAI | `gpt-6.2-sol` | API |
-| Google | `gemini-4-hydrogen` | API, free tier |
+| Anthropic | `claude-sonnet-5-5` | API |
+| OpenAI | `gpt-6-luna` | API |
+| Google | `gemini-3.5-flash-lite` | API, free tier |
 | Groq (open weights) | `openai/gpt-oss-120b` | API, free tier |
 | Groq (open weights) | `qwen/qwen3.8-27b` | API, free tier |
 
-All six answered a connection test on 7 December 2026 ([`study/prueba_conexion.py`](study/prueba_conexion.py)).
+The criterion is everyday use: the three commercial models are the ones a person gets by default without paying, as of December 2026 (Sonnet 5.5 in the free tier of Claude, GPT-6 Luna in the free tier of ChatGPT, and the Flash-Lite family, to which the free Gemini app sends most prompts). The two open-weights models represent freely available models. Model settings are the API defaults, which can differ from the defaults of each consumer app; for example, Sonnet 5.5 uses a higher reasoning effort by default in the API than in the Claude app. The identifiers were taken from the model lists that the author's keys returned on 7 December 2026 ([`study/listar_modelos.py`](study/listar_modelos.py)).
+
+### Changes made before the main run
+
+A first trial run of two studies (7 December 2026, 30 responses) used six models (four of them later replaced) and a 900-token cap for all. It showed two operational failures:
+
+1. The cap was consumed by internal reasoning. `claude-fable-5-2` spent all 900 tokens reasoning and returned no visible text; `claude-opus-5-5` and `gpt-6.2-sol` were also cut or empty.
+2. `gemini-4-hydrogen` answered every attempt with HTTP 503 (high demand).
+
+The models were then replaced by everyday models and the cap was raised. These changes respond to the failures above and to the criterion of everyday use, not to the content of the responses. The 30 trial responses are kept, unused, in [`descartado/arranque-1/`](descartado/arranque-1/).
 
 ### Coding
 
@@ -164,9 +172,11 @@ paper/
 data/
   rpp_data.csv         RPP data file from OSF (CC0 1.0), unmodified
 study/
-  prueba_conexion.py   Connection test for the six models (standard library only)
+  prueba_conexion.py   Connection test used before the trial run (standard library only)
   correr_relevo.py     Collection script: sends the questions and saves the responses
+  listar_modelos.py    Lists the model identifiers each key can use (no questions sent)
 results/               Created by the run: responses, attempt log, SHA-256
+descartado/            Trial run discarded before the main run (see above)
 README.md        This file
 README.es.md     Spanish version of this file
 CITATION.cff     How to cite

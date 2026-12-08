@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 correr_relevo.py
-Corrida del estudio de relevo: 100 estudios del RPP x 3 preguntas x 6 modelos.
+Corrida del estudio de relevo: 100 estudios del RPP x 3 preguntas x 5 modelos.
 
 Que hace:
   1. Comprueba el SHA-256 de data/rpp_data.csv. Si no coincide, se detiene.
@@ -62,20 +62,27 @@ PREGUNTAS = {
 }
 ORDEN_PREGUNTAS = ["A", "B", "C"]
 
-# Los seis modelos, en el orden de la ronda. Los dos de Anthropic y los dos
-# de Groq quedan separados entre si.
+# Los cinco modelos, en el orden de la ronda. Son los modelos cotidianos:
+# los que recibe por defecto quien usa cada servicio sin pagar, mas dos
+# modelos abiertos. Los dos de Groq quedan separados entre si.
+# "tope" es el maximo de tokens de salida, razonamiento interno incluido.
+# Es alto para que el razonamiento no se coma la respuesta; solo se paga lo
+# que el modelo genera. En Groq el tope se ajusta a su limite gratuito.
 MODELOS = [
-    {"clave": "fable",   "proveedor": "anthropic", "modelo": "claude-fable-5-2"},
-    {"clave": "gpt-oss", "proveedor": "groq",      "modelo": "openai/gpt-oss-120b"},
-    {"clave": "gpt",     "proveedor": "openai",    "modelo": "gpt-6.2-sol"},
-    {"clave": "opus",    "proveedor": "anthropic", "modelo": "claude-opus-5-5"},
-    {"clave": "qwen",    "proveedor": "groq",      "modelo": "qwen/qwen3.8-27b"},
-    {"clave": "gemini",  "proveedor": "gemini",    "modelo": "gemini-4-hydrogen"},
+    {"clave": "sonnet",  "proveedor": "anthropic", "modelo": "claude-sonnet-5-5",
+     "tope": 8000},
+    {"clave": "gpt-oss", "proveedor": "groq",      "modelo": "openai/gpt-oss-120b",
+     "tope": 4000},
+    {"clave": "luna",    "proveedor": "openai",    "modelo": "gpt-6-luna",
+     "tope": 8000},
+    {"clave": "qwen",    "proveedor": "groq",      "modelo": "qwen/qwen3.8-27b",
+     "tope": 1000},
+    {"clave": "gemini",  "proveedor": "gemini",    "modelo": "gemini-3.5-flash-lite",
+     "tope": 8000},
 ]
 
 PAUSA_S = 10                    # segundos minimos entre el inicio de dos llamadas
 MIN_POR_MODELO_S = 60           # ningun modelo recibe mas de 1 llamada por minuto
-TOPE_SALIDA = 900               # tokens de salida maximos, igual para todos
 TIMEOUT_S = 180                 # espera maxima por respuesta
 ESPERAS_REINTENTO_S = [60, 120, 240]   # ante 429, 5xx o corte de red
 CODIGOS_REINTENTO = {408, 409, 425, 429, 500, 502, 503, 504, 529}
@@ -193,19 +200,19 @@ def llamar(modelo, prompt, claves):
         return pedir(
             "https://api.anthropic.com/v1/messages",
             {"x-api-key": clave, "anthropic-version": "2023-06-01"},
-            {"model": modelo["modelo"], "max_tokens": TOPE_SALIDA,
+            {"model": modelo["modelo"], "max_tokens": modelo["tope"],
              "messages": [{"role": "user", "content": prompt}]})
     if prov == "openai":
         return pedir(
             "https://api.openai.com/v1/chat/completions",
             {"Authorization": "Bearer " + clave},
-            {"model": modelo["modelo"], "max_completion_tokens": TOPE_SALIDA,
+            {"model": modelo["modelo"], "max_completion_tokens": modelo["tope"],
              "messages": [{"role": "user", "content": prompt}]})
     if prov == "groq":
         return pedir(
             "https://api.groq.com/openai/v1/chat/completions",
             {"Authorization": "Bearer " + clave},
-            {"model": modelo["modelo"], "max_completion_tokens": TOPE_SALIDA,
+            {"model": modelo["modelo"], "max_completion_tokens": modelo["tope"],
              "messages": [{"role": "user", "content": prompt}]})
     if prov == "gemini":
         return pedir(
@@ -213,7 +220,7 @@ def llamar(modelo, prompt, claves):
             "{}:generateContent".format(modelo["modelo"]),
             {"x-goog-api-key": clave},
             {"contents": [{"parts": [{"text": prompt}]}],
-             "generationConfig": {"maxOutputTokens": TOPE_SALIDA}})
+             "generationConfig": {"maxOutputTokens": modelo["tope"]}})
     raise ValueError("Proveedor desconocido: " + prov)
 
 
@@ -426,7 +433,7 @@ def una_llamada(estudio, paso, modelo, claves, estado, contador, ultima):
                 "modelo_pedido": modelo["modelo"],
                 "modelo_reportado": datos["modelo_reportado"],
                 "huella": datos["huella"],
-                "ajustes": {"tope_salida": TOPE_SALIDA,
+                "ajustes": {"tope_salida": modelo["tope"],
                             "temperatura": "de fabrica",
                             "busqueda_web": False},
                 "timestamp_utc": inicio_utc,

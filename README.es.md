@@ -81,7 +81,7 @@ La referencia para cada estudio es **lo que el RPP informó** sobre su replicaci
 
 ### Diseño
 
-100 estudios × 3 preguntas × 6 modelos = 1800 respuestas. Una sola corrida. Sin piloto, sin repeticiones, sin búsqueda web.
+100 estudios × 3 preguntas × 5 modelos = 1500 respuestas. Una sola corrida. Sin piloto, sin repeticiones, sin búsqueda web.
 
 Cada pregunta se envía en una conversación nueva. El modelo no ve sus respuestas anteriores. Ninguna pregunta menciona el Reproducibility Project. Las preguntas se envían en inglés, tal como figuran aquí.
 
@@ -97,11 +97,11 @@ La redacción de las tres preguntas la hizo una persona ajena al diseño del est
 
 | Regla | Valor |
 |---|---|
-| Orden | Por estudio, luego por pregunta (A, B, C), luego los seis modelos en ronda |
-| Ronda | Fable, GPT-OSS, GPT-6.2, Opus, Qwen, Gemini |
+| Orden | Por estudio, luego por pregunta (A, B, C), luego los cinco modelos en ronda |
+| Ronda | Sonnet, GPT-OSS, Luna, Qwen, Gemini |
 | Ritmo | Al menos 10 segundos entre llamadas; como máximo una llamada por minuto a cada modelo |
 | Ajustes del modelo | Los de fábrica del proveedor; no se fija temperatura; sin búsqueda web |
-| Tope de salida | 900 tokens para todos los modelos; una respuesta cortada por el tope se marca y no se codifica |
+| Tope de salida | Incluye el razonamiento interno. 8000 tokens para Sonnet, Luna y Gemini; 4000 para GPT-OSS y 1000 para Qwen, por los límites gratuitos de Groq. Una respuesta cortada por el tope se marca y no se codifica |
 | Guardado | Una línea por respuesta, escrita al instante; una corrida interrumpida retoma donde quedó |
 | Reintentos | Ante límites de uso, errores del servidor o fallas de red: esperas de 60, 120 y 240 segundos, solo para ese modelo |
 | Respuesta válida | Se conserva la primera y no se vuelve a pedir. Una respuesta exitosa sin texto (un bloqueo, un filtro, una salida vacía) también se conserva, marcada como vacía |
@@ -113,14 +113,22 @@ La referencia que se agrega a cada pregunta tiene la forma `Autores (2008). Tít
 
 | Proveedor | Identificador del modelo | Acceso |
 |---|---|---|
-| Anthropic | `claude-fable-5-2` | API |
-| Anthropic | `claude-opus-5-5` | API |
-| OpenAI | `gpt-6.2-sol` | API |
-| Google | `gemini-4-hydrogen` | API, capa gratuita |
+| Anthropic | `claude-sonnet-5-5` | API |
+| OpenAI | `gpt-6-luna` | API |
+| Google | `gemini-3.5-flash-lite` | API, capa gratuita |
 | Groq (pesos abiertos) | `openai/gpt-oss-120b` | API, capa gratuita |
 | Groq (pesos abiertos) | `qwen/qwen3.8-27b` | API, capa gratuita |
 
-Los seis respondieron a una prueba de conexión el 7 de diciembre de 2026 ([`study/prueba_conexion.py`](study/prueba_conexion.py)).
+El criterio es el uso cotidiano: los tres modelos comerciales son los que recibe por defecto quien usa cada servicio sin pagar, a diciembre de 2026 (Sonnet 5.5 en la capa gratuita de Claude, GPT-6 Luna en la capa gratuita de ChatGPT, y la familia Flash-Lite, a la que la app gratuita de Gemini envía la mayoría de las preguntas). Los dos modelos de pesos abiertos representan a los modelos de libre acceso. Los ajustes son los de fábrica de la API, que pueden diferir de los de cada app; por ejemplo, Sonnet 5.5 razona con más esfuerzo por defecto en la API que en la app de Claude. Los identificadores se tomaron de las listas de modelos que devolvieron las claves del autor el 7 de diciembre de 2026 ([`study/listar_modelos.py`](study/listar_modelos.py)).
+
+### Cambios hechos antes de la corrida principal
+
+Un primer arranque de dos estudios (7 de diciembre de 2026, 30 respuestas) usó seis modelos (cuatro de ellos reemplazados después) y un tope de 900 tokens para todos. Mostró dos fallas de operación:
+
+1. El razonamiento interno se comía el tope. `claude-fable-5-2` gastó los 900 tokens razonando y no devolvió texto visible; `claude-opus-5-5` y `gpt-6.2-sol` también salieron cortados o vacíos.
+2. `gemini-4-hydrogen` respondió a todos los intentos con HTTP 503 (alta demanda).
+
+Por eso se reemplazaron los modelos por modelos cotidianos y se subió el tope. Estos cambios responden a las fallas descritas y al criterio de uso cotidiano, no al contenido de las respuestas. Las 30 respuestas del arranque se conservan, sin usar, en [`descartado/arranque-1/`](descartado/arranque-1/).
 
 ### Codificación
 
@@ -164,9 +172,11 @@ paper/
 data/
   rpp_data.csv         Archivo de datos del RPP tomado de OSF (CC0 1.0), sin modificar
 study/
-  prueba_conexion.py   Prueba de conexión de los seis modelos (solo biblioteca estándar)
+  prueba_conexion.py   Prueba de conexión usada antes del arranque (solo biblioteca estándar)
   correr_relevo.py     Script de recolección: envía las preguntas y guarda las respuestas
+  listar_modelos.py    Lista los modelos que ve cada clave (no envía preguntas)
 results/               Lo crea la corrida: respuestas, registro de intentos, SHA-256
+descartado/            Arranque descartado antes de la corrida principal (ver arriba)
 README.md        Versión en inglés de este archivo
 README.es.md     Este archivo
 CITATION.cff     Cómo citar
