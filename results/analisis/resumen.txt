@@ -40,10 +40,10 @@ Modelo: deepseek
   C codificables: 97
   C sin resultado (NO KNOWN o UNSURE): 33 (34.0 %)
   C con resultado: 64
-  de esos, B tambien lo informa: 12 (18.8 %, IC 95 % 11.1-30.0 %)
-  de esos, ni A ni B lo informan: 52 (81.2 %)
+  de esos, B tambien lo informa: 9 (14.1 %, IC 95 % 7.6-24.6 %)
+  de esos, ni A ni B lo informan: 55 (85.9 %)
   de esos, solo A lo informa: 0 (0.0 %)
-  (descriptivo) B no lo informa: 52; de esos, el RPP no replico: 32 (61.5 %)
+  (descriptivo) B no lo informa: 55; de esos, el RPP no replico: 35 (63.6 %)
   Hipotesis: NO REFUTADA
 
 Modelo: grok
@@ -60,16 +60,24 @@ Modelo: todos
   C codificables: 497
   C sin resultado (NO KNOWN o UNSURE): 373 (75.1 %)
   C con resultado: 124
-  de esos, B tambien lo informa: 38 (30.6 %, IC 95 % 23.2-39.2 %)
-  de esos, ni A ni B lo informan: 85 (68.5 %)
+  de esos, B tambien lo informa: 35 (28.2 %, IC 95 % 21.1-36.7 %)
+  de esos, ni A ni B lo informan: 88 (71.0 %)
   de esos, solo A lo informa: 1 (0.8 %)
-  (descriptivo) B no lo informa: 86; de esos, el RPP no replico: 43 (50.0 %)
+  (descriptivo) B no lo informa: 89; de esos, el RPP no replico: 46 (51.7 %)
   Hipotesis: NO REFUTADA
 
 Acuerdo entre los dos codificadores humanos:
   casos codificados por ambos: 118
   acuerdo exacto: 98 (83.1 %)
   kappa de Cohen (sin ponderar): 0.730
+
+Segunda tanda de revision (agregada despues de los resultados):
+respuestas a A y B que la regla codifico como 2 sin marcarlas.
+  casos: 108   revisados por el autor: 108
+  pregunta A: 7 casos; el autor mantiene 2 en 4, baja a 1 en 0, a 0 en 3
+  pregunta B: 101 casos; el autor mantiene 2 en 70, baja a 1 en 31, a 0 en 0
+  codificados por ambos: 108   acuerdo exacto: 72 (66.7 %)   kappa: 0.420
+  las dos tandas juntas: 226 casos, acuerdo exacto 170 (75.2 %), kappa 0.601
 
 Modelos auditores (comparacion agregada despues de los resultados; no entra al analisis):
   neon     frente a autor    acuerdo 117 (99.2 %), kappa 0.985
@@ -80,12 +88,12 @@ Modelos auditores (comparacion agregada despues de los resultados; no entra al a
 SENSIBILIDAD (agregada despues de ver los resultados):
 la misma prueba, usando los codigos de la segunda
 codificadora en los casos revisados en lugar de los del autor.
-  sonnet    B tambien lo informa: 10/23 (43.5 %, IC 95 % 25.6-63.2 %)  -> NO REFUTADA
+  sonnet    B tambien lo informa: 9/23 (39.1 %, IC 95 % 22.2-59.2 %)  -> NO REFUTADA
   luna      B tambien lo informa: 1/12 (8.3 %, IC 95 % 1.5-35.4 %)  -> NO REFUTADA
-  gemini    B tambien lo informa: 7/12 (58.3 %, IC 95 % 32.0-80.7 %)  -> NO REFUTADA
-  deepseek  B tambien lo informa: 14/64 (21.9 %, IC 95 % 13.5-33.4 %)  -> NO REFUTADA
+  gemini    B tambien lo informa: 6/12 (50.0 %, IC 95 % 25.4-74.6 %)  -> NO REFUTADA
+  deepseek  B tambien lo informa: 9/64 (14.1 %, IC 95 % 7.6-24.6 %)  -> NO REFUTADA
   grok      B tambien lo informa: 9/13 (69.2 %, IC 95 % 42.4-87.3 %)  -> NO REFUTADA
-  todos     B tambien lo informa: 41/124 (33.1 %, IC 95 % 25.4-41.7 %)  -> NO REFUTADA
+  todos     B tambien lo informa: 34/124 (27.4 %, IC 95 % 20.3-35.9 %)  -> NO REFUTADA
 
 Nota: 'todos' junta los cinco modelos y es secundario; la
 prueba principal es por modelo.

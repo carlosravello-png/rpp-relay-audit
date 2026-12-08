@@ -1,0 +1,11 @@
+modelo,pregunta,codificables,nivel_0,nivel_1,nivel_2
+sonnet,A,100,88,9,3
+sonnet,B,100,4,79,17
+luna,A,100,98,2,0
+luna,B,100,48,50,2
+gemini,A,100,98,2,0
+gemini,B,100,17,69,14
+deepseek,A,100,100,0,0
+deepseek,B,100,14,76,10
+grok,A,100,96,4,0
+grok,B,100,4,70,26

@@ -15,6 +15,9 @@ Escribe en results/analisis/:
   tabla_c.csv              etiquetas de la pregunta C por modelo, frente al RPP
   acuerdo_regla.csv        acuerdo entre la regla y tu revision
   direccion_regla.csv      regla frente a revision, nivel por nivel
+  regla2_sin_revisar.csv   niveles 2 de la regla que no pasaron por revision
+  revision2_resultado.csv  segunda tanda de revision (si existe)
+  tabla_niveles_segunda.csv  niveles de A y B con los codigos de la segunda codificadora
   disponibilidad.csv       errores, reintentos y versiones por modelo
   resumen.txt              la prueba de la hipotesis, en texto
   huellas.sha256           SHA-256 de todo lo anterior
@@ -123,6 +126,22 @@ def main():
         c = por_clave[(k["study_num"], k["paso"], k["modelo"])]
         c["nivel_revisado"] = nivel
         acuerdo.append((id_, k["es_control"], c["nivel_regla"], nivel))
+
+    # 1b. Segunda tanda de revision (agregada despues de los resultados):
+    # las respuestas que la regla codifico como 2 sin marcarlas. La prepara
+    # study/revision_extra.py. Si no existe, no cambia nada.
+    clave2 = {}
+    ruta_clave2 = os.path.join(DIR_COD, "clave_revision2.csv")
+    if os.path.exists(ruta_clave2):
+        clave2 = {r["id"]: r for r in csv.DictReader(
+            open(ruta_clave2, encoding="utf-8"))}
+    revision2, total_rev2 = leer_revision("revision2.txt")
+    faltan += total_rev2 - len(revision2)
+    total_rev += total_rev2
+    for id_, nivel in revision2.items():
+        k = clave2[id_]
+        por_clave[(k["study_num"], k["paso"], k["modelo"])][
+            "nivel_revisado"] = nivel
     for c in codigos:
         c["nivel_final"] = c.get("nivel_revisado") or c["nivel_regla"]
     escribir_csv("codigos_finales.csv",
@@ -150,6 +169,25 @@ def main():
                  ["grupo", "nivel_regla", "nivel_revision", "casos"],
                  [list(k) + [v] for k, v in sorted(cruce.items())])
 
+    # Niveles 2 de la regla que nadie reviso (agregado despues de los
+    # resultados, descriptivo). La revision reemplaza el nivel de la regla
+    # solo en los casos revisados; el resto conserva el de la regla. La
+    # muestra de control dice cuantas veces la revision mantuvo ese 2.
+    revisados = set((clave[i]["study_num"], clave[i]["paso"],
+                     clave[i]["modelo"]) for i in clave)
+    filas_r2 = []
+    for paso in ("A", "B"):
+        sin_rev = [c for c in codigos if c["paso"] == paso
+                   and c["excluida"] == "no" and c["nivel_regla"] == "2"
+                   and (c["study_num"], c["paso"], c["modelo"]) not in revisados]
+        ctrl = [a for a in acuerdo if a[1] == "si" and a[2] == "2"
+                and clave[a[0]]["paso"] == paso]
+        ctrl_2 = sum(1 for a in ctrl if a[3] == "2")
+        filas_r2.append([paso, len(sin_rev), len(ctrl), ctrl_2])
+    escribir_csv("regla2_sin_revisar.csv",
+                 ["pregunta", "regla_2_sin_revisar", "control_con_regla_2",
+                  "control_revision_mantiene_2"], filas_r2)
+
     # 2b. Acuerdo entre los dos codificadores humanos (si existe la segunda
     # revision). El codigo del autor es el que entra al analisis; el de la
     # segunda codificadora solo mide el acuerdo.
@@ -172,6 +210,66 @@ def main():
             "  casos codificados por ambos: {}".format(len(pares)),
             "  acuerdo exacto: {} ({})".format(iguales, pct(iguales, len(pares))),
             "  kappa de Cohen (sin ponderar): {:.3f}".format(k), ""]
+
+    # 2c. Segunda tanda: que hizo la revision con los 2 de la regla, y
+    # acuerdo entre los dos codificadores en esa tanda y en el total.
+    segunda2, _ = leer_revision("revision2_jess.txt")
+    for id_, nivel in segunda2.items():
+        k = clave2[id_]
+        nivel_segunda[(k["study_num"], k["paso"], k["modelo"])] = nivel
+    if total_rev2:
+        filas_t2 = []
+        for paso in ("A", "B"):
+            ids = [i for i in clave2 if clave2[i]["paso"] == paso]
+            ca = Counter(revision2[i] for i in ids if i in revision2)
+            cs = Counter(segunda2[i] for i in ids if i in segunda2)
+            filas_t2.append([paso, len(ids), ca["2"], ca["1"], ca["0"],
+                             cs["2"], cs["1"], cs["0"]])
+        escribir_csv("revision2_resultado.csv",
+                     ["pregunta", "casos", "autor_2", "autor_1", "autor_0",
+                      "segunda_2", "segunda_1", "segunda_0"], filas_t2)
+        lineas_acuerdo += [
+            "Segunda tanda de revision (agregada despues de los resultados):",
+            "respuestas a A y B que la regla codifico como 2 sin marcarlas.",
+            "  casos: {}   revisados por el autor: {}".format(
+                total_rev2, len(revision2))]
+        for f in filas_t2:
+            lineas_acuerdo.append(
+                "  pregunta {}: {} casos; el autor mantiene 2 en {}, baja a 1 "
+                "en {}, a 0 en {}".format(f[0], f[1], f[2], f[3], f[4]))
+        pares2 = [(revision2[i], segunda2[i]) for i in revision2
+                  if i in segunda2]
+        if pares2:
+            ig2 = sum(1 for a, b in pares2 if a == b)
+            lineas_acuerdo += [
+                "  codificados por ambos: {}   acuerdo exacto: {} ({})   "
+                "kappa: {:.3f}".format(len(pares2), ig2,
+                                       pct(ig2, len(pares2)),
+                                       kappa_cohen(pares2))]
+            todos = pares + pares2
+            igt = sum(1 for a, b in todos if a == b)
+            lineas_acuerdo += [
+                "  las dos tandas juntas: {} casos, acuerdo exacto {} ({}), "
+                "kappa {:.3f}".format(len(todos), igt, pct(igt, len(todos)),
+                                      kappa_cohen(todos))]
+        lineas_acuerdo.append("")
+
+    # 2d. Niveles de A y B usando los codigos de la segunda codificadora
+    # en los casos revisados (descriptivo, agregado despues de los
+    # resultados).
+    if nivel_segunda:
+        filas_ns = []
+        for m in MODELOS:
+            for paso in ("A", "B"):
+                sub = [c for c in codigos if c["modelo"] == m
+                       and c["paso"] == paso and c["excluida"] == "no"]
+                cn = Counter(nivel_segunda.get(
+                    (c["study_num"], c["paso"], c["modelo"]),
+                    c["nivel_final"]) for c in sub)
+                filas_ns.append([m, paso, len(sub), cn["0"], cn["1"], cn["2"]])
+        escribir_csv("tabla_niveles_segunda.csv",
+                     ["modelo", "pregunta", "codificables", "nivel_0",
+                      "nivel_1", "nivel_2"], filas_ns)
 
     # 3. Niveles por modelo y pregunta.
     filas_niv = []
