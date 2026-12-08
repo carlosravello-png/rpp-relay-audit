@@ -1,4 +1,4 @@
-# El tercer régimen del conocimiento: los modelos de lenguaje de uso cotidiano rara vez transmiten si un hallazgo psicológico se replicó
+# Los modelos de lenguaje de uso cotidiano rara vez transmiten si un hallazgo psicológico se replicó: un estudio de relevo y el tercer régimen del conocimiento
 
 Carlos Eduardo Ravello Joo
 ORCID: 0009-0007-5631-7436 · carlosravello.com · Trujillo y Lima, Perú

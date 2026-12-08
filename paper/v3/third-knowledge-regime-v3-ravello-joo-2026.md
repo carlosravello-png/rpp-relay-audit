@@ -1,4 +1,4 @@
-# The Third Knowledge Regime: Everyday Language Models Rarely Relay Whether a Psychological Finding Replicated
+# Everyday Language Models Rarely Relay Whether a Psychological Finding Replicated: A Relay Study and the Third Knowledge Regime
 
 Carlos Eduardo Ravello Joo
 ORCID: 0009-0007-5631-7436 · carlosravello.com · Trujillo and Lima, Peru
