@@ -2,7 +2,6 @@
 
 Carlos Eduardo Ravello Joo
 ORCID: 0009-0007-5631-7436 · carlosravello.com · Trujillo and Lima, Peru
-Zoovet Travel (ROR 04wdf5p60)
 
 December 2026
 
@@ -30,11 +29,11 @@ When people ask an everyday AI model about a published finding, they rarely lear
 
 As of March 24, 2025, Hugging Face hosted 1,533,973 artificial intelligence models (González et al., 2025). That number says little about quality. It says something about speed: knowledge, or something that looks like it, is now produced and moved faster than any human institution can review it.
 
-The earlier version of this article described three regimes through which knowledge travels: classical academia, open repositories and artificial intelligence. Each reviews for a different reason. The open regime reviews out of usefulness, the classical one out of obligation, and AI does not review at all: it summarizes by default. It argued that rigor cannot depend on the regime, and that slow review must remain where errors cannot be reversed.
+The earlier version of this article described three regimes through which knowledge travels: classical academia, open repositories and artificial intelligence. Each reviews for a different reason. The open regime reviews out of usefulness, the classical one out of obligation, and AI summarizes by default without reviewing. It argued that rigor cannot depend on the regime, and that slow review must remain where errors cannot be reversed.
 
 This version changes two things. It treats the third regime as the architecture in which people and AI systems now form knowledge together, at machine speed, and no longer only as AI used as a tool. And it tests one of its claims on a small scale instead of only stating it.
 
-The claim is this. In that architecture, slow human verification is not a friction to be removed. It is what holds the rest in place. If that is true, the verification status of a finding should not travel well through the fast path: a person who asks an everyday AI system about a published finding should get the finding, but not what is known about whether it held up. And when the fast path does report verification, it should be borrowing it from the slow one.
+The claim is that, in that architecture, slow human verification is not a friction to be removed. It is what holds the rest in place. If that is true, the verification status of a finding should not travel well through the fast path: a person who asks an everyday AI system about a published finding should get the finding, but not what is known about whether it held up. And when the fast path does report verification, it should be borrowing it from the slow one.
 
 Section 2 summarizes the three regimes, with the figures of the earlier version. Section 3 describes the third regime as an architecture. Section 4 marks where slow review has to stay. Sections 5 and 6 present the relay study. Section 7 discusses what the results support and what they do not. Section 8 lists the limitations and section 9 concludes.
 
@@ -44,7 +43,7 @@ I use "failure" in a precise sense: a system that worked for its era and cannot 
 
 ### 2.1 Classical academia: review as obligation
 
-Peer review was built for informational scarcity. Little knowledge was produced, and the problem was protecting it from contamination. Slowness was the reasonable price of reliability.
+Peer review was built for informational scarcity. Little knowledge was produced, and the problem was protecting it from contamination. Slowness was accepted as the price of reliability.
 
 The scale has changed. In 2024, nearly 90% of notable AI models came from industry (Maslej et al., 2025). On SWE-bench, a benchmark of real programming problems introduced in 2023, AI systems solved 4.4% of the problems in 2023 and 71.7% in 2024 (Maslej et al., 2025). In the United States, the median time to a research doctorate in 2022 was 7.2 years from graduate school entry and 5.7 years from the start of the doctoral program (NSF/NCSES, 2024). Gartenberg et al. (2026), using the full corpus of 6,957 initial submissions and 10,389 reviews handled by *Organization Science* since 2021, documented a 42% rise in submissions after the release of ChatGPT, with lower writing quality, and concluded that the system is shifting toward more research rather than better research.
 
@@ -58,7 +57,7 @@ That review is real but uneven. Carneiro et al. (2020) found that the difference
 
 ### 2.3 Artificial intelligence: no review, summary by default
 
-AI does not validate like academia, and it does not explore like the open internet. It synthesizes, compresses and recombines, and its quality depends on what it ingests. When a language model was paired with verifiable queries over Wikidata, a Stanford team obtained useful answers to 96% of the questions in a benchmark's development set, with strict accuracy of 76% on that set and 65% on the test set (Xu et al., 2023). The model was not self-sufficient; it worked better with something verified to lean on.
+AI does not validate like academia, and it does not explore like the open internet. It synthesizes, compresses and recombines, and its quality depends on what it ingests. When a language model was paired with verifiable queries over Wikidata, a Stanford team obtained useful answers to 96% of the questions in a benchmark's development set, with strict accuracy of 76% on that set and 65% on the test set (Xu et al., 2023). The model worked better with something verified to lean on.
 
 Summaries are where this matters most for science. In an analysis of 900 U.S. users, people clicked a link inside an AI summary in only 1% of visits to a page that showed one (Pew Research Center, 2025). Comparing LLM-generated and human-authored summaries of scientific research, Peters and Chin-Yee (2025) found that LLM summaries were nearly five times more likely to contain broad generalizations (OR = 4.85, 95% CI [3.06, 7.70]). If the summary is what people read, what the summary leaves out does not reach them.
 
@@ -95,7 +94,7 @@ One further claim belongs to this argument and is stated here without evidence. 
 
 ## 4. Where Slow Review Has to Stay
 
-There is a domain where the argument for speed has to stop. What has been said applies to knowledge that can be reversed: a badly measured benchmark is corrected in the next version, a broken package is withdrawn, a mistaken preprint is versioned. A diagnostic criterion, a psychological intervention or a drug do not work that way, and neither does a bridge. There, review is not a luxury: it requires people with experience and credentials, who answer for the harm if they are wrong. The error is paid not by the system but by a person, and for that person there is often no version 2.
+There is a domain where the argument for speed has to stop. What has been said applies to knowledge that can be reversed: a badly measured benchmark is corrected in the next version, a broken package is withdrawn, a mistaken preprint is versioned. A diagnostic criterion, a psychological intervention or a drug do not work that way, and neither does a bridge. There, review requires people with experience and credentials, who answer for the harm if they are wrong. A person pays for the error, and that person often gets no version 2.
 
 It is useful to separate candidate knowledge, which can circulate quickly and be exposed to refutation in plain sight, from evidence, which is used to make decisions about someone. The question that orders that boundary is who absorbs the error when it cannot be undone.
 
@@ -262,7 +261,7 @@ This is the asymmetry the third regime predicts. The verification in this study 
 
 Two high-end models coded the 118 cases of the first batch with very high agreement with the author (κ = .985 and .926) and with agreement with the second coder (κ = .744 and .720) similar to that between the two human coders on the same cases (κ = .730).
 
-What this shows is narrow. In one attempt each, two models applied a human-written coding rule to texts that were handed to them, and arrived at nearly the same codes as the author. That is a classification task, not verification. The auditors were never asked whether any study had been replicated, so this study says nothing about whether they could have answered.
+What this shows is narrow. In one attempt each, two models applied a human-written coding rule to texts that were handed to them, and arrived at nearly the same codes as the author. This was a classification task. It did not involve verifying anything. The auditors were never asked whether any study had been replicated, so this study says nothing about whether they could have answered.
 
 The result therefore qualifies the claim that auditing AI with AI leads to a loop, without testing it. In this task the criterion came from a person, the texts were supplied, and the output was checked against human coders. Under those conditions, these two models applied the rule consistently. Whether an AI system can audit another without such an anchor was not tested here.
 
@@ -312,9 +311,9 @@ All material is in the public repository https://github.com/carlosravello-png/rp
 
 ## Appendix A. Reproducible Verification of the Reproducibility Project: Psychology Figures
 
-This appendix is unchanged from the earlier version.
+This appendix reproduces the appendix of the earlier version.
 
-**What it is and what it is not.** The body of the article cites the replication rates of the Open Science Collaboration (2015). This appendix recalculates them from the project's public data. It is not a new finding: the RPP has been reanalyzed many times. It is a check done in plain sight: what the article cites, the author recalculated, and the code and data allow anyone to repeat it.
+**Scope.** The body of the article cites the replication rates of the Open Science Collaboration (2015). This appendix recalculates them from the project's public data. It is not a new finding: the RPP has been reanalyzed many times. It is a check done in plain sight: what the article cites, the author recalculated, and the code and data allow anyone to repeat it.
 
 **Data.** `rpp_data.csv`, "Analysis" component of the RPP project on OSF (https://osf.io/download/fgjvw/), CC0 1.0 license. File SHA-256: `4d87a2636181d8e31230422854cf0fabeaecd2f1b47a59627482c05a2b56d54d`, which matches the hash declared by OSF. The file has 168 rows, of which 100 are completed replications (Completion (R) = 1). It is encoded in latin-1, not UTF-8.
 

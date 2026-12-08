@@ -2,7 +2,6 @@
 
 Carlos Eduardo Ravello Joo
 ORCID: 0009-0007-5631-7436 · carlosravello.com · Trujillo y Lima, Perú
-Zoovet Travel (ROR 04wdf5p60)
 
 Diciembre de 2026
 
@@ -30,11 +29,11 @@ Cuando una persona le pregunta a un modelo de IA de uso cotidiano por un hallazg
 
 Al 24 de marzo de 2025, Hugging Face alojaba 1 533 973 modelos de inteligencia artificial (González et al., 2025). Ese número dice poco sobre la calidad. Dice algo sobre la velocidad: el conocimiento, o algo que se le parece, se produce y se mueve hoy más rápido de lo que cualquier institución humana puede revisarlo.
 
-La versión anterior de este artículo describió tres regímenes por los que viaja el conocimiento: la academia clásica, los repositorios abiertos y la inteligencia artificial. Cada uno revisa por una razón distinta. El régimen abierto revisa por utilidad, el clásico por obligación, y la IA no revisa: resume por defecto. Sostuvo que el rigor no puede depender del régimen, y que la revisión lenta debe quedarse donde los errores no se pueden revertir.
+La versión anterior de este artículo describió tres regímenes por los que viaja el conocimiento: la academia clásica, los repositorios abiertos y la inteligencia artificial. Cada uno revisa por una razón distinta. El régimen abierto revisa por utilidad, el clásico por obligación, y la IA resume por defecto, sin revisar. Sostuvo que el rigor no puede depender del régimen, y que la revisión lenta debe quedarse donde los errores no se pueden revertir.
 
 Esta versión cambia dos cosas. Trata el tercer régimen como la arquitectura en la que personas y sistemas de IA forman hoy conocimiento juntos, a velocidad de máquina, y ya no solo como la IA usada como herramienta. Y pone a prueba una de sus afirmaciones a pequeña escala, en lugar de solo enunciarla.
 
-La afirmación es esta. En esa arquitectura, la verificación humana lenta no es una fricción que haya que eliminar. Es lo que sostiene el resto. Si eso es cierto, el estado de verificación de un hallazgo no debería viajar bien por la vía rápida: quien le pregunta a un sistema de IA de uso cotidiano por un hallazgo publicado debería recibir el hallazgo, pero no lo que se sabe sobre si se sostuvo. Y cuando la vía rápida sí informa la verificación, debería estar tomándola prestada de la vía lenta.
+La afirmación es que, en esa arquitectura, la verificación humana lenta no es una fricción que haya que eliminar. Es lo que sostiene el resto. Si eso es cierto, el estado de verificación de un hallazgo no debería viajar bien por la vía rápida: quien le pregunta a un sistema de IA de uso cotidiano por un hallazgo publicado debería recibir el hallazgo, pero no lo que se sabe sobre si se sostuvo. Y cuando la vía rápida sí informa la verificación, debería estar tomándola prestada de la vía lenta.
 
 La sección 2 resume los tres regímenes, con las cifras de la versión anterior. La sección 3 describe el tercer régimen como una arquitectura. La sección 4 marca dónde tiene que quedarse la revisión lenta. Las secciones 5 y 6 presentan el estudio de relevo. La sección 7 discute qué respaldan los resultados y qué no. La sección 8 lista las limitaciones y la sección 9 concluye.
 
@@ -44,7 +43,7 @@ Uso «fracaso» en un sentido preciso: un sistema que funcionó para su época y
 
 ### 2.1 La academia clásica: revisar por obligación
 
-La revisión por pares se construyó para la escasez de información. Se producía poco conocimiento, y el problema era protegerlo de la contaminación. La lentitud era el precio razonable de la fiabilidad.
+La revisión por pares se construyó para la escasez de información. Se producía poco conocimiento, y el problema era protegerlo de la contaminación. La lentitud se aceptaba como el precio de la fiabilidad.
 
 La escala cambió. En 2024, casi el 90% de los modelos de IA notables vino de la industria (Maslej et al., 2025). En SWE-bench, un banco de pruebas de problemas reales de programación presentado en 2023, los sistemas de IA resolvieron el 4,4% de los problemas en 2023 y el 71,7% en 2024 (Maslej et al., 2025). En Estados Unidos, la mediana del tiempo hasta el doctorado de investigación en 2022 fue de 7,2 años desde el ingreso al posgrado y de 5,7 años desde el inicio del programa doctoral (NSF/NCSES, 2024). Gartenberg et al. (2026), con el corpus completo de 6957 envíos iniciales y 10 389 revisiones gestionados por *Organization Science* desde 2021, documentaron un aumento del 42% en los envíos tras el lanzamiento de ChatGPT, con menor calidad de redacción, y concluyeron que el sistema se está desplazando hacia más investigación en lugar de mejor investigación.
 
@@ -58,7 +57,7 @@ Esa revisión es real, pero desigual. Carneiro et al. (2020) encontraron que la 
 
 ### 2.3 La inteligencia artificial: sin revisión, resumen por defecto
 
-La IA no valida como la academia ni explora como el internet abierto. Sintetiza, comprime y recombina, y su calidad depende de lo que ingiere. Al combinar un modelo de lenguaje con consultas verificables sobre Wikidata, un equipo de Stanford obtuvo respuestas útiles al 96% de las preguntas del conjunto de desarrollo de un banco de pruebas, con una exactitud estricta del 76% en ese conjunto y del 65% en el de prueba (Xu et al., 2023). El modelo no era autosuficiente; funcionó mejor con algo verificado en lo que apoyarse.
+La IA no valida como la academia ni explora como el internet abierto. Sintetiza, comprime y recombina, y su calidad depende de lo que ingiere. Al combinar un modelo de lenguaje con consultas verificables sobre Wikidata, un equipo de Stanford obtuvo respuestas útiles al 96% de las preguntas del conjunto de desarrollo de un banco de pruebas, con una exactitud estricta del 76% en ese conjunto y del 65% en el de prueba (Xu et al., 2023). El modelo funcionó mejor con algo verificado en lo que apoyarse.
 
 Los resúmenes son donde esto más importa para la ciencia. En un análisis de 900 usuarios de Estados Unidos, la gente hizo clic en un enlace dentro de un resumen de IA en solo el 1% de las visitas a una página que mostraba uno (Pew Research Center, 2025). Al comparar resúmenes de investigación científica generados por LLM con otros escritos por personas, Peters y Chin-Yee (2025) encontraron que los resúmenes de los LLM tenían casi cinco veces más probabilidad de contener generalizaciones amplias (OR = 4,85; IC 95% [3,06; 7,70]). Si el resumen es lo que la gente lee, lo que el resumen deja fuera no le llega.
 
@@ -95,7 +94,7 @@ Hay una afirmación más que pertenece a este argumento y que aquí se enuncia s
 
 ## 4. Dónde tiene que quedarse la revisión lenta
 
-Hay un terreno donde el argumento a favor de la velocidad tiene que frenar. Lo dicho vale para el conocimiento que se puede revertir: un banco de pruebas mal medido se corrige en la siguiente versión, un paquete roto se retira, un preprint equivocado se versiona. Un criterio diagnóstico, una intervención psicológica o un fármaco no funcionan así, y un puente tampoco. Ahí la revisión no es un lujo: exige personas con experiencia y credenciales, que respondan por el daño si se equivocan. El error no lo paga el sistema sino una persona, y para ella muchas veces no hay versión 2.
+Hay un terreno donde el argumento a favor de la velocidad tiene que frenar. Lo dicho vale para el conocimiento que se puede revertir: un banco de pruebas mal medido se corrige en la siguiente versión, un paquete roto se retira, un preprint equivocado se versiona. Un criterio diagnóstico, una intervención psicológica o un fármaco no funcionan así, y un puente tampoco. Ahí la revisión exige personas con experiencia y credenciales, que respondan por el daño si se equivocan. El error lo paga una persona, y para ella muchas veces no hay versión 2.
 
 Conviene separar el conocimiento candidato, que puede circular rápido y exponerse a la refutación a la vista de todos, de la evidencia, que es lo que se usa para decidir sobre alguien. La pregunta que ordena esa frontera es quién absorbe el error cuando no se puede deshacer.
 
@@ -262,7 +261,7 @@ Esta es la asimetría que el tercer régimen predice. La verificación de este e
 
 Dos modelos de gama alta codificaron los 118 casos de la primera tanda con un acuerdo muy alto con el autor (κ = 0,985 y 0,926), y con un acuerdo con la segunda codificadora (κ = 0,744 y 0,720) similar al que hubo entre los dos codificadores humanos en esos mismos casos (κ = 0,730).
 
-Lo que esto muestra es acotado. En un intento cada uno, dos modelos aplicaron una regla de codificación escrita por una persona a textos que se les entregaron, y llegaron casi a los mismos códigos que el autor. Eso es una tarea de clasificación, no de verificación. A los auditores nunca se les preguntó si algún estudio se había replicado, así que este estudio no dice nada sobre si habrían podido responder.
+Lo que esto muestra es acotado. En un intento cada uno, dos modelos aplicaron una regla de codificación escrita por una persona a textos que se les entregaron, y llegaron casi a los mismos códigos que el autor. Fue una tarea de clasificación. No implicó verificar nada. A los auditores nunca se les preguntó si algún estudio se había replicado, así que este estudio no dice nada sobre si habrían podido responder.
 
 El resultado, entonces, matiza la afirmación de que auditar IA con IA lleva a un bucle, sin ponerla a prueba. En esta tarea el criterio vino de una persona, los textos fueron dados y la salida se contrastó con codificadores humanos. En esas condiciones, estos dos modelos aplicaron la regla de forma consistente. Si un sistema de IA puede auditar a otro sin un ancla así es algo que aquí no se probó.
 
@@ -311,9 +310,9 @@ Todo el material está en el repositorio público https://github.com/carlosravel
 
 ## Anexo A. Verificación reproducible de las cifras del Reproducibility Project: Psychology
 
-Este anexo no cambia respecto de la versión anterior.
+Este anexo reproduce el de la versión anterior.
 
-**Qué es y qué no es.** El cuerpo del artículo cita las tasas de replicación de la Open Science Collaboration (2015). Este anexo las recalcula desde los datos públicos del proyecto. No es un hallazgo nuevo, porque el RPP se ha reanalizado muchas veces. Es una comprobación hecha a la vista: lo que el artículo cita, el autor lo volvió a calcular, y el código y los datos permiten que cualquiera lo repita.
+**Alcance.** El cuerpo del artículo cita las tasas de replicación de la Open Science Collaboration (2015). Este anexo las recalcula desde los datos públicos del proyecto. No es un hallazgo nuevo, porque el RPP se ha reanalizado muchas veces. Es una comprobación hecha a la vista: lo que el artículo cita, el autor lo volvió a calcular, y el código y los datos permiten que cualquiera lo repita.
 
 **Datos.** `rpp_data.csv`, componente «Analysis» del proyecto del RPP en OSF (https://osf.io/download/fgjvw/), licencia CC0 1.0. SHA-256 del fichero: `4d87a2636181d8e31230422854cf0fabeaecd2f1b47a59627482c05a2b56d54d`, que coincide con el que declara OSF. El fichero tiene 168 filas, de las cuales 100 son réplicas completas (Completion (R) = 1). Está codificado en latin-1, no en UTF-8.
 
