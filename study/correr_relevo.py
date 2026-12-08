@@ -134,17 +134,21 @@ def agregar_linea(ruta, objeto):
 
 
 def mantener_despierto(activo):
-    """En Windows, pide al sistema que no se suspenda mientras corre."""
+    """En Windows, pide al sistema que no se suspenda mientras corre.
+    Devuelve False si no lo consiguio, para poder avisar."""
     if sys.platform != "win32":
-        return
+        return True
     try:
         import ctypes
+        f = ctypes.windll.kernel32.SetThreadExecutionState
+        f.argtypes = [ctypes.c_uint32]
+        f.restype = ctypes.c_uint32
         ES_CONTINUOUS = 0x80000000
         ES_SYSTEM_REQUIRED = 0x00000001
         valor = ES_CONTINUOUS | (ES_SYSTEM_REQUIRED if activo else 0)
-        ctypes.windll.kernel32.SetThreadExecutionState(valor)
+        return f(valor) != 0
     except Exception:
-        pass
+        return False
 
 
 def resumen_error(cuerpo):
@@ -217,47 +221,88 @@ def leer_respuesta(modelo, cuerpo):
     """Saca del cuerpo de la API: texto, motivo de fin, modelo y huella, uso."""
     prov = modelo["proveedor"]
     texto, fin, reportado, huella, uso = "", None, None, None, {}
+    # Un HTTP 200 sin texto (bloqueo, filtro, salida vacia) no es un error:
+    # es un resultado y se guarda marcado como vacio. Por eso cada campo que
+    # puede venir ausente o en None se lee con "or".
+    def dicc(x):
+        return x if isinstance(x, dict) else {}
+
+    def lista(x):
+        return x if isinstance(x, list) else []
+
     try:
         if prov == "anthropic":
-            texto = "".join(b.get("text", "") for b in cuerpo.get("content", [])
-                            if b.get("type") == "text")
+            texto = "".join(dicc(b).get("text") or ""
+                            for b in lista(cuerpo.get("content"))
+                            if dicc(b).get("type") == "text")
             fin = cuerpo.get("stop_reason")
             reportado = cuerpo.get("model")
-            uso = cuerpo.get("usage", {})
+            uso = dicc(cuerpo.get("usage"))
             cortada = fin == "max_tokens"
         elif prov in ("openai", "groq"):
-            opcion = cuerpo["choices"][0]
-            texto = opcion.get("message", {}).get("content") or ""
-            fin = opcion.get("finish_reason")
+            opciones = lista(cuerpo.get("choices"))
+            opcion = dicc(opciones[0]) if opciones else {}
+            texto = dicc(opcion.get("message")).get("content") or ""
+            fin = opcion.get("finish_reason") if opciones else "SIN_CHOICES"
             reportado = cuerpo.get("model")
             huella = cuerpo.get("system_fingerprint")
-            uso = cuerpo.get("usage", {})
+            uso = dicc(cuerpo.get("usage"))
             cortada = fin == "length"
         else:   # gemini
-            cand = cuerpo["candidates"][0]
-            partes = cand.get("content", {}).get("parts", [])
-            texto = "".join(p.get("text", "") for p in partes
-                            if not p.get("thought"))
-            fin = cand.get("finishReason")
+            candidatos = lista(cuerpo.get("candidates"))
+            if candidatos:
+                cand = dicc(candidatos[0])
+                partes = lista(dicc(cand.get("content")).get("parts"))
+                texto = "".join(dicc(p).get("text") or "" for p in partes
+                                if not dicc(p).get("thought"))
+                fin = cand.get("finishReason")
+            else:
+                texto = ""
+                fin = (dicc(cuerpo.get("promptFeedback")).get("blockReason")
+                       or "SIN_CANDIDATOS")
             reportado = cuerpo.get("modelVersion")
-            uso = cuerpo.get("usageMetadata", {})
+            uso = dicc(cuerpo.get("usageMetadata"))
             cortada = fin == "MAX_TOKENS"
-    except (KeyError, IndexError, TypeError, AttributeError):
+        if not isinstance(texto, str):
+            texto = str(texto)
+    except Exception:
         return None
     # Algunos modelos abiertos devuelven su razonamiento entre <think> y
     # </think> dentro del texto. Se guarda el texto tal cual y, aparte, el
-    # texto sin ese bloque. No se interpreta nada.
-    sin_think = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip()
+    # texto sin ese bloque. Si la respuesta se corto antes de cerrar el
+    # bloque, se quita desde <think> hasta el final. No se interpreta nada.
+    sin_think = re.sub(r"<think>.*?</think>", "", texto, flags=re.S)
+    sin_think = re.sub(r"<think>.*\Z", "", sin_think, flags=re.S).strip()
     return {"texto": texto, "texto_sin_think": sin_think, "motivo_fin": fin,
             "cortada": bool(cortada), "vacia": sin_think == "",
             "modelo_reportado": reportado, "huella": huella, "uso": uso}
 
 
 def tokens_salida(uso):
-    for k in ("output_tokens", "completion_tokens", "candidatesTokenCount"):
-        if isinstance(uso, dict) and k in uso:
+    """Tokens de salida para mostrar en pantalla (en el archivo queda el uso
+    completo). En Gemini suma el razonamiento, que se cobra aparte."""
+    if not isinstance(uso, dict):
+        return "?"
+    if "candidatesTokenCount" in uso or "thoughtsTokenCount" in uso:
+        return (uso.get("candidatesTokenCount") or 0) + (
+            uso.get("thoughtsTokenCount") or 0)
+    for k in ("output_tokens", "completion_tokens"):
+        if k in uso:
             return uso[k]
     return "?"
+
+
+def esperar_turno(modelo, ultima):
+    """Cadencia: al menos PAUSA_S segundos entre el inicio de dos llamadas
+    cualesquiera, y al menos MIN_POR_MODELO_S entre dos llamadas al mismo
+    modelo. Vale tambien para los reintentos."""
+    ahora = time.monotonic()
+    falta = max(
+        MIN_POR_MODELO_S - (ahora - ultima.get(modelo["clave"], -1e9)),
+        PAUSA_S - (ahora - ultima.get("_cualquiera", -1e9)))
+    if falta > 0:
+        time.sleep(falta)
+    ultima[modelo["clave"]] = ultima["_cualquiera"] = time.monotonic()
 
 
 # --------------------------------------------------------------- DATOS
@@ -324,8 +369,10 @@ def cargar_hechas():
             try:
                 r = json.loads(linea)
             except ValueError:
-                sys.exit("ALTO: la linea {} de respuestas.jsonl esta danada. "
-                         "No sigo para no pisar nada.".format(n))
+                sys.exit("ALTO: la linea {} de results/respuestas.jsonl esta "
+                         "danada (probablemente un corte de luz a mitad de "
+                         "escritura).\nNo sigo para no pisar nada. Avisa antes "
+                         "de tocar el archivo.".format(n))
             hechas.add((r["study_num"], r["paso"], r["modelo_clave"]))
     return hechas
 
@@ -346,12 +393,13 @@ def leer_claves():
 
 
 # ------------------------------------------------------------- CORRIDA
-def una_llamada(estudio, paso, modelo, claves, estado, contador):
+def una_llamada(estudio, paso, modelo, claves, estado, contador, ultima):
     """Hace una llamada con sus reintentos. Devuelve True si quedo guardada."""
     prompt = armar_prompt(estudio, paso)
     intento = 0
     while True:
         intento += 1
+        esperar_turno(modelo, ultima)
         inicio_utc = ahora_utc()
         t0 = time.time()
         codigo, cuerpo = llamar(modelo, prompt, claves)
@@ -368,7 +416,6 @@ def una_llamada(estudio, paso, modelo, claves, estado, contador):
             "ok": datos is not None,
             "error": None if datos is not None else resumen_error(cuerpo),
         }
-        agregar_linea(RUTA_INTENTOS, registro_intento)
 
         if datos is not None:
             fila = {
@@ -398,7 +445,9 @@ def una_llamada(estudio, paso, modelo, claves, estado, contador):
                     "rpp_p_value_r")},
                 "respuesta_api": cuerpo,
             }
+            # Primero la respuesta (lo que cuesta dinero), luego el registro.
             agregar_linea(RUTA_RESPUESTAS, fila)
+            agregar_linea(RUTA_INTENTOS, registro_intento)
             estado["seguidos"][modelo["clave"]] = 0
             aviso = ""
             if datos["cortada"]:
@@ -411,6 +460,7 @@ def una_llamada(estudio, paso, modelo, claves, estado, contador):
             return True
 
         # No hubo respuesta valida.
+        agregar_linea(RUTA_INTENTOS, registro_intento)
         if codigo in CODIGOS_CLAVE:
             estado["suspendidos"][modelo["clave"]] = (
                 "clave rechazada (codigo {})".format(codigo))
@@ -525,7 +575,11 @@ def main():
 
     estado = {"seguidos": {m["clave"]: 0 for m in MODELOS}, "suspendidos": {}}
     ultima = {}     # momento de la ultima llamada a cada modelo
-    mantener_despierto(True)
+    if not mantener_despierto(True):
+        print("AVISO: no pude impedir que Windows se suspenda. Desactiva la")
+        print("suspension a mano (Configuracion > Sistema > Energia) mientras")
+        print("corre. Si se suspende, no se pierde nada: vuelve a lanzarlo.")
+        print()
     try:
         for vuelta in (1, 2):
             if vuelta == 2:
@@ -542,18 +596,8 @@ def main():
                 contador[0] += 1
                 if modelo["clave"] in estado["suspendidos"]:
                     continue
-                # Cadencia por modelo: aunque queden pocos modelos en la
-                # tanda, ninguno recibe mas de una llamada por minuto.
-                # Ademas, entre el inicio de una llamada y el de la
-                # siguiente pasan al menos PAUSA_S segundos.
-                ahora = time.monotonic()
-                falta = max(
-                    MIN_POR_MODELO_S - (ahora - ultima.get(modelo["clave"], -1e9)),
-                    PAUSA_S - (ahora - ultima.get("_cualquiera", -1e9)))
-                if falta > 0:
-                    time.sleep(falta)
-                ultima[modelo["clave"]] = ultima["_cualquiera"] = time.monotonic()
-                una_llamada(est, paso, modelo, claves, estado, contador)
+                una_llamada(est, paso, modelo, claves, estado, contador,
+                            ultima)
     except KeyboardInterrupt:
         print()
         print("Cortado a mano. Lo guardado esta a salvo.")

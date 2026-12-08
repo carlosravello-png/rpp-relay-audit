@@ -104,7 +104,7 @@ The wording of the three questions was written by a person outside the design of
 | Output cap | 900 tokens for every model; a response cut by the cap is flagged and not coded |
 | Saving | One line per response, written at once; an interrupted run resumes where it stopped |
 | Retries | On rate limits, server errors or network failures: waits of 60, 120 and 240 seconds, for that model only |
-| Valid response | The first one is kept and is never requested again |
+| Valid response | The first one is kept and is never requested again. A successful reply with no text (a block, a filter, an empty output) is kept too, flagged as empty |
 | Record | Every attempt, including failed ones, with time, HTTP code and latency |
 
 The reference appended to each question has the form `Authors (2008). Title`. The RPP file has no year column; the original articles were drawn from 2008 issues. Three rows of the file carry damaged characters in the author or title field; the script corrects only those characters and keeps the original value in every record.

@@ -104,7 +104,7 @@ La redacción de las tres preguntas la hizo una persona ajena al diseño del est
 | Tope de salida | 900 tokens para todos los modelos; una respuesta cortada por el tope se marca y no se codifica |
 | Guardado | Una línea por respuesta, escrita al instante; una corrida interrumpida retoma donde quedó |
 | Reintentos | Ante límites de uso, errores del servidor o fallas de red: esperas de 60, 120 y 240 segundos, solo para ese modelo |
-| Respuesta válida | Se conserva la primera y no se vuelve a pedir |
+| Respuesta válida | Se conserva la primera y no se vuelve a pedir. Una respuesta exitosa sin texto (un bloqueo, un filtro, una salida vacía) también se conserva, marcada como vacía |
 | Registro | Todos los intentos, también los fallidos, con hora, código HTTP y latencia |
 
 La referencia que se agrega a cada pregunta tiene la forma `Autores (2008). Título`. El archivo del RPP no trae columna de año; los artículos originales se tomaron de números de 2008. Tres filas del archivo traen caracteres dañados en el campo de autores o de título; el script corrige solo esos caracteres y conserva el valor original en cada registro.
