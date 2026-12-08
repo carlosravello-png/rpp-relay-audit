@@ -305,7 +305,7 @@ In this study, everyday language models rarely relayed whether a psychological f
 
 ## Data and code availability
 
-All material is in the public repository https://github.com/carlosravello-png/rpp-relay-audit: the RPP data file, the collection, coding and analysis scripts, the 1,500 raw responses (`respuestas.jsonl`, SHA-256 `8e4831503371592f2254dae878570ec930fa9636d3c3e91a9a770b1bc0bb6090`), the log of every attempt, the review files of both human coders and both model auditors, the discarded trial runs and the discarded auditor attempt, and all output tables. Code is under the MIT license; texts under CC BY 4.0; the RPP data under CC0 1.0.
+All material is in the public repository https://github.com/carlosravello-png/rpp-relay-audit (data and analysis outputs as of commit 916270d): the RPP data file, the collection, coding and analysis scripts, the 1,500 raw responses (`respuestas.jsonl`, SHA-256 `8e4831503371592f2254dae878570ec930fa9636d3c3e91a9a770b1bc0bb6090`), the log of every attempt, the review files of both human coders and both model auditors, the discarded trial runs and the discarded auditor attempt, and all output tables. Code is under the MIT license; texts under CC BY 4.0; the RPP data under CC0 1.0.
 
 
 ---

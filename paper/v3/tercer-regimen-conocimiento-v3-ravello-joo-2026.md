@@ -305,7 +305,7 @@ En este estudio, los modelos de lenguaje de uso cotidiano rara vez transmitieron
 
 ## Disponibilidad de datos y código
 
-Todo el material está en el repositorio público https://github.com/carlosravello-png/rpp-relay-audit: el fichero de datos del RPP, los programas de recolección, codificación y análisis, las 1500 respuestas en bruto (`respuestas.jsonl`, SHA-256 `8e4831503371592f2254dae878570ec930fa9636d3c3e91a9a770b1bc0bb6090`), el registro de cada intento, los ficheros de revisión de los dos codificadores humanos y de los dos modelos auditores, las corridas de prueba descartadas, el intento de auditor descartado y todas las tablas de salida. El código tiene licencia MIT; los textos, CC BY 4.0; los datos del RPP, CC0 1.0.
+Todo el material está en el repositorio público https://github.com/carlosravello-png/rpp-relay-audit (datos y salidas del análisis al commit 916270d): el fichero de datos del RPP, los programas de recolección, codificación y análisis, las 1500 respuestas en bruto (`respuestas.jsonl`, SHA-256 `8e4831503371592f2254dae878570ec930fa9636d3c3e91a9a770b1bc0bb6090`), el registro de cada intento, los ficheros de revisión de los dos codificadores humanos y de los dos modelos auditores, las corridas de prueba descartadas, el intento de auditor descartado y todas las tablas de salida. El código tiene licencia MIT; los textos, CC BY 4.0; los datos del RPP, CC0 1.0.
 
 ---
 

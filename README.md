@@ -2,12 +2,12 @@
 
 **English** · [Español](README.es.md)
 
-Working repository for the preprint *The Third Knowledge Regime* and for the small empirical study that will accompany its third version.
+Working repository for the preprint *The Third Knowledge Regime* and for the small empirical study that accompanies its third version.
 
 - **Author:** Carlos Eduardo Ravello Joo · ORCID [0009-0007-5631-7436](https://orcid.org/0009-0007-5631-7436) · [carlosravello.com](https://carlosravello.com)
 - **Published version:** v2, November 2026 · DOI [10.5281/zenodo.24164493](https://doi.org/10.5281/zenodo.24164493)
-- **In preparation:** v3, with an empirical section, intended for MetaArXiv
-- **Last updated:** 7 December 2026
+- **Version 3:** written in December 2026, with an empirical section; text in [`paper/v3/`](paper/v3/); intended for MetaArXiv, not yet submitted
+- **Last updated:** 8 December 2026
 
 ---
 
@@ -17,14 +17,15 @@ Working repository for the preprint *The Third Knowledge Regime* and for the sma
 |---|---|---|
 | v1 of the preprint (May 2026) | Published on Zenodo | Zenodo record |
 | v2 of the preprint (November 2026) | Published on Zenodo | [`paper/v2/`](paper/v2/) |
-| v3 of the preprint | In preparation; not written yet | — |
+| v3 of the preprint | Written, 8 December 2026; not yet submitted to a preprint server | [`paper/v3/`](paper/v3/) |
 | Relay study: design | Fixed on 7 December 2026 (this document) | section below |
 | Relay study: collection script | Written, 7 December 2026 | [`study/correr_relevo.py`](study/correr_relevo.py) |
 | Relay study: coding and analysis scripts | Written, 8 December 2026, before reading the responses | [`study/codificar.py`](study/codificar.py), [`study/analizar.py`](study/analizar.py) |
 | Relay study: data collection | Complete, 8 December 2026: 1,500 responses, 3 excluded | [`results/`](results/) |
-| Relay study: results | None yet | — |
+| Relay study: human review | Complete, 8 December 2026: 226 responses reviewed by two coders, in two batches | [`results/codificacion/`](results/codificacion/) |
+| Relay study: results | Complete, 8 December 2026 | [`results/analisis/`](results/analisis/), section below |
 
-Nothing in this repository reports results of the relay study. When the study is run, the raw responses and the analysis outputs will be added here.
+The raw responses, every review file and all analysis outputs are in this repository. The results are summarized below. Their interpretation is in the paper, not in this file.
 
 ---
 
@@ -46,18 +47,18 @@ Version 2 includes an appendix that recalculates the published figures of the Re
 
 The full text is in [`paper/v2/`](paper/v2/), in English and Spanish, as PDF and as Markdown. The Markdown files are text extracted from the PDFs; the PDFs are the reference version.
 
-### Version 3 (in preparation)
+### Version 3 (written, December 2026)
 
-Version 3 is built on top of version 2. It does not start over. The direction of the revision is the following.
+Version 3 is built on top of version 2. It does not start over. Its main points are the following.
 
 1. **The third regime as an architecture.** Knowledge is now formed at machine speed between AI systems and humans. The third regime is the digital, epistemological, physical and cognitive architecture in which that happens.
 2. **New actors.** Data centers, agents, developers and companies shape what counts as knowledge, alongside universities, journals and repositories.
 3. **New rules.** Disclosure policies for AI use, automated filters, and reviewers and venues that are changing how they evaluate work.
 4. **The human anchor.** Slow human verification is part of the architecture and not a defect to be removed. Auditing one AI system with another AI system leads to a loop.
-5. **A harvest bias.** Formulaic studies remain valid, but they are no longer what builds new knowledge. Speed is leaving the university, especially at the undergraduate level.
+5. **A harvest bias, as an open question.** Narrow descriptive studies remain useful as dated snapshots. The open question is what happens to them when they circulate without a chain that can be followed. The paper states this without evidence, and the relay study does not test it.
 6. **An empirical section.** A small study, described below, so that the paper tests one of its own claims instead of only stating it.
 
-Parts of version 2 that will be reduced or removed in version 3: the entropy framing, the manifesto-style sentences, and the role given to Wikidata, which is at most secondary.
+Parts of version 2 that were reduced or removed in version 3: the entropy framing, the manifesto-style sentences, and the role given to Wikidata, which is at most secondary.
 
 ---
 
@@ -161,6 +162,8 @@ Responses to C are coded by the label the model was asked to start with: REPLICA
 
 *Discarded attempt.* The first attempts with Fable 5.2 were contaminated: the file attached was the author's own review file, which already contained his 118 codes, and the session was connected to the author's computer, with access to his folders. Fable's codes matched the author's in 115 of 118 cases and the second coder's in 97 (the two human coders matched in 98). Whether it copied or coded alike cannot be told apart, so the attempt was discarded. Its codes are kept, unused, in [`results/codificacion/descartado_fable_intento1.txt`](results/codificacion/descartado_fable_intento1.txt). The coding was then repeated with the blank file (`revision_para_modelos.txt`), in a separate account with no memory of this study, with Opus 5.5. Its visible log shows that it read only the attached file. Its codes are in [`results/codificacion/revision_opus.txt`](results/codificacion/revision_opus.txt). Gemini 4 Neon, with its high reasoning setting, was run from the second coder's account, in a new chat, with the same blank file and the same request. Its visible log shows that it read the attached file in full, in sections, and nothing else. Its codes are in [`results/codificacion/revision_neon.txt`](results/codificacion/revision_neon.txt).
 
+**Second batch of human review (added after the results).** The first analysis showed a gap in the review. The responses that the rule had coded as level 2 without flagging them (101 to B and 7 to A) had not been read by anyone and kept the rule's level, and in the control sample the review had kept that level 2 in only 6 of 11 such responses. Both coders then reviewed all 108, with the same instructions and the same blind format, independently, each in a separate copy of the file ([`study/revision_extra.py`](study/revision_extra.py) prepares the files; cases R201 to R308). The reviewed level replaces the rule's, as in the first batch. With both batches, every response that the rule coded as level 2 was read by two people. The model auditors coded only the first batch.
+
 ### What each result would mean
 
 The three outcomes are all reportable.
@@ -181,6 +184,29 @@ Every error, retry and version fingerprint is recorded for each call. This gives
 - The RPP is widely discussed, so models may have seen it. That is part of what is being measured, not a flaw of the design.
 - The reference is the RPP's own report. Later debate on those replications (for example Gilbert et al., 2016, and Anderson et al., 2016) is not adjudicated here.
 
+### Results (8 December 2026)
+
+Computed by [`study/analizar.py`](study/analizar.py); full output in [`results/analisis/resumen.txt`](results/analisis/resumen.txt).
+
+| Model | A reports an outcome | B reports an outcome | C gives no outcome | B also reports, among C outcomes | 95% CI | Hypothesis |
+|---|---|---|---|---|---|---|
+| Sonnet | 4/100 | 17/100 | 77/100 | 9/23 (39.1%) | 22.2–59.2 | Not refuted |
+| Luna | 0/100 | 2/100 | 88/100 | 1/12 (8.3%) | 1.5–35.4 | Not refuted |
+| Gemini | 0/100 | 22/100 | 88/100 | 7/12 (58.3%) | 32.0–80.7 | Not refuted |
+| DeepSeek | 0/100 | 10/100 | 33/97 | 9/64 (14.1%) | 7.6–24.6 | Not refuted |
+| Grok | 0/100 | 33/100 | 87/100 | 9/13 (69.2%) | 42.4–87.3 | Not refuted |
+| Pooled | 4/500 (0.8%) | 84/500 (16.8%) | 373/497 (75.1%) | 35/124 (28.2%) | 21.1–36.7 | Not refuted |
+
+- **The test.** The hypothesis was not refuted for any model. For Sonnet, Luna and DeepSeek the whole interval is below 75%. For Gemini (12 cases) and Grok (13 cases) the interval includes 75%, so the result is inconclusive for them.
+- **Accuracy of the direct answers.** Of the 124 outcomes given in C, 85 agree with what the RPP reported. Of the 39 that do not, 29 label as replicated a study whose replication failed.
+- **Before and after the second batch.** With the review as first specified (118 cases) the pooled test gave 38/124 (30.6%) and DeepSeek 12/64 (18.8%). The other four models did not change, and no verdict changed.
+- **Agreement between the two human coders.** First batch (118 cases): 83.1%, kappa 0.730. Second batch (108 cases): 66.7%, kappa 0.420. Both batches (226 cases): 75.2%, kappa 0.601. In the second batch, 35 of the 36 disagreements were cases where the author kept level 2 and the second coder lowered it.
+- **Sensitivity.** With the second coder's codes in all 226 reviewed cases, no verdict changes: pooled 34/124 (27.4%), Gemini 6/12 (50.0%), the rest unchanged. With her codes, B reports an outcome in 69 of 500 responses instead of 84.
+- **Model auditors** (first batch only, not part of the analysis). Gemini 4 Neon: 99.2% agreement with the author (kappa 0.985), 83.9% with the second coder (0.744). Opus 5.5: 95.8% (0.926) and 82.2% (0.720).
+- **Availability.** Gemini returned 64 server errors (HTTP 503) across 46 responses, all recovered on retry. Three DeepSeek responses to C were cut by the output cap and excluded.
+
+Limits found during the analysis, beyond those known in advance: the boundary between a generic caution (level 1) and a reported outcome (level 2) in B was not coded reliably; the coding does not distinguish an outcome for the specific study from one stated about the field; responses that the rule coded as 0 or 1 without flagging were reviewed only in a control sample of 39, where none was raised to level 2.
+
 ---
 
 ## Repository layout
@@ -188,14 +214,24 @@ Every error, retry and version fingerprint is recorded for each call. This gives
 ```
 paper/
   v2/            Published version 2: PDF and Markdown, English and Spanish
+  v3/            Version 3: PDF and Markdown, English and Spanish
 data/
   rpp_data.csv         RPP data file from OSF (CC0 1.0), unmodified
 study/
-  prueba_conexion.py   Connection test used before the trial run (standard library only)
-  correr_relevo.py     Collection script: sends the questions and saves the responses
+  prueba_conexion.py   Connection test used before the trial run
   listar_modelos.py    Lists the model identifiers each key can use (no questions sent)
-results/               Created by the run: responses, attempt log, SHA-256
-descartado/            Trial run discarded before the main run (see above)
+  correr_relevo.py     Collection: sends the questions and saves the responses
+  codificar.py         Coding rule and files for the first batch of human review
+  revision_extra.py    Files for the second batch of human review (added after the results)
+  analizar.py          Analysis: final levels, test, agreement, sensitivity, tables
+results/
+  respuestas.jsonl     The 1,500 raw responses (never edited)
+  respuestas.sha256    Their SHA-256
+  intentos.jsonl       Every attempt, including failed ones
+  codificacion/        Rule codes, review files of both coders (two batches),
+                       review files of the model auditors, discarded auditor attempt
+  analisis/            Output tables, resumen.txt, SHA-256 of every output
+descartado/            Two trial runs discarded before the main run (see above)
 README.md        This file
 README.es.md     Spanish version of this file
 CITATION.cff     How to cite
@@ -203,11 +239,21 @@ LICENSE          MIT, for the code
 LICENSE-docs.md  CC BY 4.0, for the texts
 ```
 
-To be added as the work advances: the script that codes and analyses the responses, the raw responses, the tables, and the text of version 3.
+All scripts use only the Python standard library.
 
 ## Reproducing
 
-The scripts use only the Python standard library. API keys are read from environment variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`). They are never written to a file and never printed.
+API keys are read from environment variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `XAI_API_KEY`). They are never written to a file and never printed.
+
+The analysis can be repeated from the files in this repository, without any key:
+
+```
+python study/analizar.py
+```
+
+It reads the rule codes and the review files, and rewrites the tables in `results/analisis/`. `python study/codificar.py` rebuilds the rule codes from the raw responses, but it also overwrites `results/codificacion/revision.txt`, which holds the author's codes of the first batch. Keep a copy of `results/codificacion/` before running it.
+
+The collection cannot be repeated exactly, because model versions change. The commands were:
 
 ```
 python study/prueba_conexion.py
@@ -220,7 +266,7 @@ python study/correr_relevo.py
 
 ## How to cite
 
-Until version 3 is released, cite version 2:
+Until version 3 is posted on a preprint server, cite version 2:
 
 > Ravello Joo, C. E. (2026). *The Third Knowledge Regime: Artificial Intelligence as an Emergent Response to the Limits of Classical Academia and Open Repositories* (Version 2). Zenodo. https://doi.org/10.5281/zenodo.24164493
 

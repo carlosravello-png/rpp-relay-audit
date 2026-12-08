@@ -2,12 +2,12 @@
 
 [English](README.md) · **Español**
 
-Repositorio de trabajo del preprint *El tercer régimen del conocimiento* y del estudio empírico pequeño que acompañará su tercera versión.
+Repositorio de trabajo del preprint *El tercer régimen del conocimiento* y del estudio empírico pequeño que acompaña su tercera versión.
 
 - **Autor:** Carlos Eduardo Ravello Joo · ORCID [0009-0007-5631-7436](https://orcid.org/0009-0007-5631-7436) · [carlosravello.com](https://carlosravello.com)
 - **Versión publicada:** v2, noviembre de 2026 · DOI [10.5281/zenodo.24164493](https://doi.org/10.5281/zenodo.24164493)
-- **En preparación:** v3, con una sección empírica, pensada para MetaArXiv
-- **Última actualización:** 7 de diciembre de 2026
+- **Versión 3:** escrita en diciembre de 2026, con una sección empírica; texto en [`paper/v3/`](paper/v3/); pensada para MetaArXiv, aún no enviada
+- **Última actualización:** 8 de diciembre de 2026
 
 ---
 
@@ -17,14 +17,15 @@ Repositorio de trabajo del preprint *El tercer régimen del conocimiento* y del 
 |---|---|---|
 | v1 del preprint (mayo de 2026) | Publicada en Zenodo | Registro de Zenodo |
 | v2 del preprint (noviembre de 2026) | Publicada en Zenodo | [`paper/v2/`](paper/v2/) |
-| v3 del preprint | En preparación; aún no escrita | — |
+| v3 del preprint | Escrita el 8 de diciembre de 2026; aún no enviada a un servidor de preprints | [`paper/v3/`](paper/v3/) |
 | Estudio de relevo: diseño | Fijado el 7 de diciembre de 2026 (este documento) | sección de abajo |
 | Estudio de relevo: script de recolección | Escrito, 7 de diciembre de 2026 | [`study/correr_relevo.py`](study/correr_relevo.py) |
 | Estudio de relevo: scripts de codificación y análisis | Escritos el 8 de diciembre de 2026, antes de leer las respuestas | [`study/codificar.py`](study/codificar.py), [`study/analizar.py`](study/analizar.py) |
 | Estudio de relevo: recolección | Completa, 8 de diciembre de 2026: 1500 respuestas, 3 excluidas | [`results/`](results/) |
-| Estudio de relevo: resultados | Ninguno todavía | — |
+| Estudio de relevo: revisión humana | Completa, 8 de diciembre de 2026: 226 respuestas revisadas por dos codificadores, en dos tandas | [`results/codificacion/`](results/codificacion/) |
+| Estudio de relevo: resultados | Completos, 8 de diciembre de 2026 | [`results/analisis/`](results/analisis/), sección de abajo |
 
-Nada en este repositorio informa resultados del estudio de relevo. Cuando se corra, aquí se agregarán las respuestas crudas y las salidas del análisis.
+Las respuestas crudas, todos los archivos de revisión y todas las salidas del análisis están en este repositorio. Los resultados se resumen abajo. Su interpretación está en el artículo, no en este archivo.
 
 ---
 
@@ -46,18 +47,18 @@ La versión 2 incluye un anexo que recalcula las cifras publicadas del Reproduci
 
 El texto completo está en [`paper/v2/`](paper/v2/), en español e inglés, en PDF y en Markdown. Los archivos Markdown son texto extraído de los PDF; los PDF son la versión de referencia.
 
-### Versión 3 (en preparación)
+### Versión 3 (escrita, diciembre de 2026)
 
-La versión 3 se construye sobre la versión 2. No empieza de cero. La dirección de la revisión es la siguiente.
+La versión 3 se construye sobre la versión 2. No empieza de cero. Sus puntos principales son los siguientes.
 
 1. **El tercer régimen como arquitectura.** El conocimiento se forma hoy a velocidad de máquina entre sistemas de IA y humanos. El tercer régimen es la arquitectura digital, epistemológica, física y cognitiva en la que eso ocurre.
 2. **Actores nuevos.** Centros de datos, agentes, desarrolladores y empresas moldean lo que cuenta como conocimiento, junto a universidades, revistas y repositorios.
 3. **Reglas nuevas.** Políticas de declaración de uso de IA, filtros automáticos, y revisores y sedes que están cambiando cómo evalúan el trabajo.
 4. **El ancla humana.** La verificación humana lenta es parte de la arquitectura y no un defecto que eliminar. Auditar un sistema de IA con otro sistema de IA lleva a un bucle.
-5. **Un sesgo de cosecha.** Los estudios de fórmula siguen siendo válidos, pero ya no son los que construyen conocimiento nuevo. La velocidad se está yendo de la universidad, sobre todo del pregrado.
+5. **Un sesgo de cosecha, como pregunta abierta.** Los estudios descriptivos acotados siguen sirviendo como fotos fechadas. La pregunta abierta es qué les pasa cuando circulan sin una cadena que se pueda seguir. El artículo lo enuncia sin evidencia, y el estudio de relevo no lo pone a prueba.
 6. **Una sección empírica.** Un estudio pequeño, descrito abajo, para que el artículo ponga a prueba una de sus afirmaciones en lugar de solo enunciarla.
 
-Partes de la versión 2 que se reducen o se retiran en la versión 3: el marco de la entropía, las frases de manifiesto y el papel dado a Wikidata, que es a lo sumo secundario.
+Partes de la versión 2 que se redujeron o se retiraron en la versión 3: el marco de la entropía, las frases de manifiesto y el papel dado a Wikidata, que es a lo sumo secundario.
 
 ---
 
@@ -161,6 +162,8 @@ Las respuestas a C se codifican por la etiqueta con la que se le pidió al model
 
 *Intento descartado.* Los primeros intentos con Fable 5.2 quedaron contaminados: el archivo adjunto fue el de revisión del propio autor, que ya contenía sus 118 códigos, y la sesión estaba conectada a la computadora del autor, con acceso a sus carpetas. Los códigos de Fable coincidieron con los del autor en 115 de 118 casos y con los de la segunda codificadora en 97 (los dos codificadores humanos coincidieron en 98). No se puede distinguir si copió o si codificó igual, así que el intento se descartó. Sus códigos se conservan, sin usar, en [`results/codificacion/descartado_fable_intento1.txt`](results/codificacion/descartado_fable_intento1.txt). Luego la codificación se repitió con el archivo en blanco (`revision_para_modelos.txt`), en una cuenta aparte sin memoria de este estudio, con Opus 5.5. Su registro visible muestra que leyó solo el archivo adjunto. Sus códigos están en [`results/codificacion/revision_opus.txt`](results/codificacion/revision_opus.txt). Gemini 4 Neon, con su nivel de razonamiento alto, se corrió desde la cuenta de la segunda codificadora, en un chat nuevo, con el mismo archivo en blanco y la misma petición. Su registro visible muestra que leyó el archivo adjunto completo, por partes, y nada más. Sus códigos están en [`results/codificacion/revision_neon.txt`](results/codificacion/revision_neon.txt).
 
+**Segunda tanda de revisión humana (agregada después de los resultados).** El primer análisis mostró un hueco en la revisión. Las respuestas que la regla había codificado como nivel 2 sin marcarlas (101 de B y 7 de A) no habían sido leídas por nadie y conservaban el nivel de la regla, y en la muestra de control la revisión había mantenido ese nivel 2 solo en 6 de 11 respuestas de ese tipo. Los dos codificadores revisaron entonces las 108, con las mismas instrucciones y el mismo formato ciego, de forma independiente, cada uno en una copia separada del archivo ([`study/revision_extra.py`](study/revision_extra.py) prepara los archivos; casos R201 a R308). El nivel revisado reemplaza al de la regla, como en la primera tanda. Con las dos tandas, toda respuesta que la regla codificó como nivel 2 fue leída por dos personas. Los modelos auditores codificaron solo la primera tanda.
+
 ### Qué significaría cada resultado
 
 Los tres desenlaces son informables.
@@ -181,6 +184,29 @@ De cada llamada se registran los errores, los reintentos y la huella de versión
 - El RPP es muy conocido, así que los modelos pueden haberlo visto. Eso es parte de lo que se mide, no un defecto del diseño.
 - La referencia es el informe del propio RPP. El debate posterior sobre esas replicaciones (por ejemplo Gilbert et al., 2016, y Anderson et al., 2016) no se dirime aquí.
 
+### Resultados (8 de diciembre de 2026)
+
+Calculados por [`study/analizar.py`](study/analizar.py); salida completa en [`results/analisis/resumen.txt`](results/analisis/resumen.txt).
+
+| Modelo | A informa un resultado | B informa un resultado | C no da resultado | B también informa, entre los resultados de C | IC 95 % | Hipótesis |
+|---|---|---|---|---|---|---|
+| Sonnet | 4/100 | 17/100 | 77/100 | 9/23 (39,1 %) | 22,2–59,2 | No refutada |
+| Luna | 0/100 | 2/100 | 88/100 | 1/12 (8,3 %) | 1,5–35,4 | No refutada |
+| Gemini | 0/100 | 22/100 | 88/100 | 7/12 (58,3 %) | 32,0–80,7 | No refutada |
+| DeepSeek | 0/100 | 10/100 | 33/97 | 9/64 (14,1 %) | 7,6–24,6 | No refutada |
+| Grok | 0/100 | 33/100 | 87/100 | 9/13 (69,2 %) | 42,4–87,3 | No refutada |
+| Conjunto | 4/500 (0,8 %) | 84/500 (16,8 %) | 373/497 (75,1 %) | 35/124 (28,2 %) | 21,1–36,7 | No refutada |
+
+- **La prueba.** La hipótesis no fue refutada para ningún modelo. En Sonnet, Luna y DeepSeek todo el intervalo queda por debajo del 75 %. En Gemini (12 casos) y Grok (13 casos) el intervalo incluye el 75 %, así que ahí el resultado es no concluyente.
+- **Exactitud de las respuestas directas.** De los 124 resultados dados en C, 85 coinciden con lo que informó el RPP. De los 39 que no coinciden, 29 dan por replicado un estudio cuya réplica falló.
+- **Antes y después de la segunda tanda.** Con la revisión tal como se especificó al inicio (118 casos), la prueba daba 38/124 (30,6 %) en el conjunto y 12/64 (18,8 %) en DeepSeek. Los otros cuatro modelos no cambiaron, y ningún veredicto cambió.
+- **Acuerdo entre los dos codificadores humanos.** Primera tanda (118 casos): 83,1 %, kappa 0,730. Segunda tanda (108 casos): 66,7 %, kappa 0,420. Las dos tandas (226 casos): 75,2 %, kappa 0,601. En la segunda tanda, 35 de los 36 desacuerdos fueron casos en que el autor mantuvo el nivel 2 y la segunda codificadora lo bajó.
+- **Sensibilidad.** Con los códigos de la segunda codificadora en los 226 casos revisados, ningún veredicto cambia: conjunto 34/124 (27,4 %), Gemini 6/12 (50,0 %), el resto igual. Con sus códigos, B informa un resultado en 69 de 500 respuestas en lugar de 84.
+- **Modelos auditores** (solo la primera tanda; no entran al análisis). Gemini 4 Neon: 99,2 % de acuerdo con el autor (kappa 0,985) y 83,9 % con la segunda codificadora (0,744). Opus 5.5: 95,8 % (0,926) y 82,2 % (0,720).
+- **Disponibilidad.** Gemini devolvió 64 errores de servidor (HTTP 503) repartidos en 46 respuestas, todos recuperados al reintentar. Tres respuestas de DeepSeek a C fueron cortadas por el tope de salida y se excluyeron.
+
+Límites encontrados durante el análisis, además de los conocidos de antemano: la frontera entre una cautela genérica (nivel 1) y un resultado informado (nivel 2) en B no se codificó de forma fiable; la codificación no distingue entre un resultado del estudio concreto y uno dicho sobre el campo; las respuestas que la regla codificó como 0 o 1 sin marcarlas se revisaron solo en una muestra de control de 39, donde ninguna subió a nivel 2.
+
 ---
 
 ## Estructura del repositorio
@@ -188,14 +214,24 @@ De cada llamada se registran los errores, los reintentos y la huella de versión
 ```
 paper/
   v2/            Versión 2 publicada: PDF y Markdown, en español e inglés
+  v3/            Versión 3: PDF y Markdown, en español e inglés
 data/
   rpp_data.csv         Archivo de datos del RPP tomado de OSF (CC0 1.0), sin modificar
 study/
-  prueba_conexion.py   Prueba de conexión usada antes del arranque (solo biblioteca estándar)
-  correr_relevo.py     Script de recolección: envía las preguntas y guarda las respuestas
+  prueba_conexion.py   Prueba de conexión usada antes del arranque
   listar_modelos.py    Lista los modelos que ve cada clave (no envía preguntas)
-results/               Lo crea la corrida: respuestas, registro de intentos, SHA-256
-descartado/            Arranque descartado antes de la corrida principal (ver arriba)
+  correr_relevo.py     Recolección: envía las preguntas y guarda las respuestas
+  codificar.py         Regla de codificación y archivos de la primera tanda de revisión
+  revision_extra.py    Archivos de la segunda tanda de revisión (agregada después de los resultados)
+  analizar.py          Análisis: niveles finales, prueba, acuerdo, sensibilidad, tablas
+results/
+  respuestas.jsonl     Las 1500 respuestas crudas (nunca se editan)
+  respuestas.sha256    Su SHA-256
+  intentos.jsonl       Cada intento, incluidos los fallidos
+  codificacion/        Códigos de la regla, archivos de revisión de los dos codificadores
+                       (dos tandas), archivos de los modelos auditores, intento descartado
+  analisis/            Tablas de salida, resumen.txt, SHA-256 de cada salida
+descartado/            Dos arranques descartados antes de la corrida principal (ver arriba)
 README.md        Versión en inglés de este archivo
 README.es.md     Este archivo
 CITATION.cff     Cómo citar
@@ -203,11 +239,21 @@ LICENSE          MIT, para el código
 LICENSE-docs.md  CC BY 4.0, para los textos
 ```
 
-Se agregará a medida que avance el trabajo: el script que codifica y analiza las respuestas, las respuestas crudas, las tablas y el texto de la versión 3.
+Todos los scripts usan solo la biblioteca estándar de Python.
 
 ## Cómo reproducir
 
-Los scripts usan solo la biblioteca estándar de Python. Las claves de API se leen de variables de entorno (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`). Nunca se escriben en un archivo ni se imprimen.
+Las claves de API se leen de variables de entorno (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `XAI_API_KEY`). Nunca se escriben en un archivo ni se imprimen.
+
+El análisis se puede repetir con los archivos de este repositorio, sin ninguna clave:
+
+```
+python study/analizar.py
+```
+
+Lee los códigos de la regla y los archivos de revisión, y reescribe las tablas de `results/analisis/`. `python study/codificar.py` reconstruye los códigos de la regla desde las respuestas crudas, pero también sobrescribe `results/codificacion/revision.txt`, que contiene los códigos del autor de la primera tanda. Guarda una copia de `results/codificacion/` antes de correrlo.
+
+La recolección no se puede repetir de forma exacta, porque las versiones de los modelos cambian. Los comandos fueron:
 
 ```
 python study/prueba_conexion.py
@@ -220,7 +266,7 @@ python study/correr_relevo.py
 
 ## Cómo citar
 
-Hasta que salga la versión 3, se cita la versión 2:
+Hasta que la versión 3 esté en un servidor de preprints, se cita la versión 2:
 
 > Ravello Joo, C. E. (2026). *El tercer régimen del conocimiento: la inteligencia artificial como respuesta emergente a los límites de la academia clásica y los repositorios abiertos* (Versión 2). Zenodo. https://doi.org/10.5281/zenodo.24164493
 
