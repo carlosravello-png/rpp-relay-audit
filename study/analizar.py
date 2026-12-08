@@ -64,9 +64,21 @@ def pct(k, n):
     return "{:.1f} %".format(100.0 * k / n) if n else "-"
 
 
-def leer_revision():
+def kappa_cohen(pares):
+    """Kappa de Cohen sin ponderar para pares (a, b) de categorias."""
+    n = len(pares)
+    if n == 0:
+        return float("nan")
+    po = sum(1 for a, b in pares if a == b) / n
+    ca = Counter(a for a, _ in pares)
+    cb = Counter(b for _, b in pares)
+    pe = sum(ca[k] * cb[k] for k in set(ca) | set(cb)) / (n * n)
+    return (po - pe) / (1 - pe) if pe < 1 else float("nan")
+
+
+def leer_revision(nombre="revision.txt"):
     """Devuelve {id: nivel} con los NIVEL FINAL llenados (0, 1 o 2)."""
-    ruta = os.path.join(DIR_COD, "revision.txt")
+    ruta = os.path.join(DIR_COD, nombre)
     if not os.path.exists(ruta):
         return {}, 0
     texto = open(ruta, encoding="utf-8").read()
@@ -129,6 +141,25 @@ def main():
     escribir_csv("acuerdo_regla.csv",
                  ["grupo", "revisados", "regla_igual_a_revision", "acuerdo"],
                  filas_ac)
+
+    # 2b. Acuerdo entre los dos codificadores humanos (si existe la segunda
+    # revision). El codigo del autor es el que entra al analisis; el de la
+    # segunda codificadora solo mide el acuerdo.
+    segunda, _ = leer_revision("revision_jess.txt")
+    pares = [(revision[i], segunda[i]) for i in revision if i in segunda]
+    lineas_acuerdo = []
+    if pares:
+        iguales = sum(1 for a, b in pares if a == b)
+        k = kappa_cohen(pares)
+        tabla = Counter(pares)
+        escribir_csv("acuerdo_codificadores.csv",
+                     ["autor", "segunda_codificadora", "casos"],
+                     [[a, b, tabla[(a, b)]] for a in "012" for b in "012"])
+        lineas_acuerdo = [
+            "Acuerdo entre los dos codificadores humanos:",
+            "  casos codificados por ambos: {}".format(len(pares)),
+            "  acuerdo exacto: {} ({})".format(iguales, pct(iguales, len(pares))),
+            "  kappa de Cohen (sin ponderar): {:.3f}".format(k), ""]
 
     # 3. Niveles por modelo y pregunta.
     filas_niv = []
@@ -224,6 +255,7 @@ def main():
             "  de esos, ni A ni B lo informan: {} ({})".format(
                 len(omite), pct(len(omite), len(c2))),
             "  Hipotesis: {}".format(veredicto), ""]
+    lineas += lineas_acuerdo
     lineas += ["Nota: 'todos' junta los cinco modelos y es secundario; la",
                "prueba principal es por modelo."]
     with open(os.path.join(DIR_AN, "resumen.txt"), "w", encoding="utf-8",

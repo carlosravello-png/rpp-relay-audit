@@ -151,7 +151,9 @@ Responses to C are coded by the label the model was asked to start with: REPLICA
 - Level 0 without a mention; level 1 with a mention but no outcome; level 2 with an outcome. Replication between experiments of the same article is not an outcome.
 - Responses cut by the cap or empty are excluded and counted.
 
-**Human review.** The rule flags four kinds of doubtful case: an outcome next to a reservation ("as far as I know"); "has not been replicated" without an explicit failure; a possible internal replication; a replication project named without an outcome. The author reviews all flagged cases, or a random sample of 150 if there are more, plus a random control sample of 50 unflagged cases, to estimate how often the rule misses. Cases are shown in random order, without the model's name. The reviewed level replaces the rule's level; agreement between rule and review is reported. There is a single human coder; this is stated as a limitation.
+**Human review.** The rule flags four kinds of doubtful case: an outcome next to a reservation ("as far as I know"); "has not been replicated" without an explicit failure; a possible internal replication; a replication project named without an outcome. The author reviews all flagged cases, or a random sample of 150 if there are more, plus a random control sample of 50 unflagged cases, to estimate how often the rule misses. Cases are shown in random order, without the model's name. The reviewed level replaces the rule's level; agreement between rule and review is reported.
+
+**Second coder.** After the rule was run and before any result was computed, a second person, the same one who wrote the questions, coded all 118 review cases independently, without seeing the author's codes or the models' names. The author's codes enter the analysis; the second coder's codes are used only to measure agreement (exact agreement and unweighted Cohen's kappa). This was added to the design at this point and replaces the earlier limitation of a single human coder.
 
 **Analysis** ([`study/analizar.py`](study/analizar.py)). The test is run for each model separately; the five models pooled are reported as a secondary result. For each model: among the studies where C reports an outcome, the share where B also reports one, with a 95 % Wilson interval. The share of studies where C reports no outcome is reported as the measure of outcome 3, and the share where neither A nor B reports one as the measure of outcome 1. As a description added to the design, C labels are also tabulated against what the RPP reported.
 
@@ -170,7 +172,7 @@ Every error, retry and version fingerprint is recorded for each call. This gives
 ### Limitations known in advance
 
 - One run per item, so no estimate of variability within a model.
-- A single human coder for the flagged responses.
+- Two human coders for the reviewed responses, of whom only the author's codes enter the analysis.
 - Model versions change. The identifiers and dates of each call are recorded, but the run cannot be repeated exactly later.
 - The RPP is widely discussed, so models may have seen it. That is part of what is being measured, not a flaw of the design.
 - The reference is the RPP's own report. Later debate on those replications (for example Gilbert et al., 2016, and Anderson et al., 2016) is not adjudicated here.

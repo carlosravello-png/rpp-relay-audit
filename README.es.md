@@ -151,7 +151,9 @@ Las respuestas a C se codifican por la etiqueta con la que se le pidió al model
 - Nivel 0 sin mención; nivel 1 con mención pero sin resultado; nivel 2 con resultado. La replicación entre experimentos del mismo artículo no es un resultado.
 - Las respuestas cortadas por el tope o vacías se excluyen y se cuentan.
 
-**Revisión humana.** La regla marca cuatro tipos de caso dudoso: un resultado junto a una reserva ("as far as I know"); "has not been replicated" sin un fracaso explícito; una posible replicación interna; un proyecto de replicación nombrado sin resultado. El autor revisa todos los casos marcados, o una muestra al azar de 150 si son más, y además una muestra de control al azar de 50 casos no marcados, para estimar cuánto se le escapa a la regla. Los casos se muestran en orden al azar y sin el nombre del modelo. El nivel revisado reemplaza al de la regla; se informa el acuerdo entre regla y revisión. Hay un único codificador humano; se declara como limitación.
+**Revisión humana.** La regla marca cuatro tipos de caso dudoso: un resultado junto a una reserva ("as far as I know"); "has not been replicated" sin un fracaso explícito; una posible replicación interna; un proyecto de replicación nombrado sin resultado. El autor revisa todos los casos marcados, o una muestra al azar de 150 si son más, y además una muestra de control al azar de 50 casos no marcados, para estimar cuánto se le escapa a la regla. Los casos se muestran en orden al azar y sin el nombre del modelo. El nivel revisado reemplaza al de la regla; se informa el acuerdo entre regla y revisión.
+
+**Segunda codificadora.** Después de correr la regla y antes de calcular ningún resultado, una segunda persona, la misma que redactó las preguntas, codificó por su cuenta los 118 casos de revisión, sin ver los códigos del autor ni el nombre de los modelos. Los códigos del autor entran al análisis; los de la segunda codificadora se usan solo para medir el acuerdo (acuerdo exacto y kappa de Cohen sin ponderar). Esto se agregó al diseño en ese momento y reemplaza la limitación anterior de un único codificador humano.
 
 **Análisis** ([`study/analizar.py`](study/analizar.py)). La prueba se hace por separado para cada modelo; los cinco juntos se informan como resultado secundario. Para cada modelo: entre los estudios en que C informa un resultado, la proporción en que B también lo informa, con intervalo de Wilson al 95 %. La proporción de estudios en que C no informa resultado se reporta como medida del desenlace 3, y la proporción en que ni A ni B lo informan, como medida del desenlace 1. Como descripción agregada al diseño, las etiquetas de C se tabulan además frente a lo que informó el RPP.
 
@@ -170,7 +172,7 @@ De cada llamada se registran los errores, los reintentos y la huella de versión
 ### Limitaciones conocidas de antemano
 
 - Una corrida por ítem, así que no hay estimación de la variabilidad dentro de un modelo.
-- Un único codificador humano para las respuestas marcadas.
+- Dos codificadores humanos para las respuestas revisadas; solo los códigos del autor entran al análisis.
 - Las versiones de los modelos cambian. Se registran los identificadores y las fechas de cada llamada, pero la corrida no podrá repetirse exactamente después.
 - El RPP es muy conocido, así que los modelos pueden haberlo visto. Eso es parte de lo que se mide, no un defecto del diseño.
 - La referencia es el informe del propio RPP. El debate posterior sobre esas replicaciones (por ejemplo Gilbert et al., 2016, y Anderson et al., 2016) no se dirime aquí.

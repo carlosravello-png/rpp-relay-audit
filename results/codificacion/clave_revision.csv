@@ -1,0 +1,119 @@
+id,study_num,paso,modelo,nivel_regla,banderas,es_control
+R001,86,B,sonnet,2,F1 resultado junto a una reserva,no
+R002,82,B,sonnet,2,,si
+R003,104,B,grok,2,F1 resultado junto a una reserva,no
+R004,48,B,deepseek,1,F4 nombra un proyecto de replicacion sin resultado,no
+R005,43,A,grok,0,,si
+R006,20,B,sonnet,2,F1 resultado junto a una reserva,no
+R007,118,B,deepseek,1,F2 'no se ha replicado' sin fracaso explicito,no
+R008,52,A,gemini,0,,si
+R009,111,B,sonnet,2,F1 resultado junto a una reserva,no
+R010,43,B,sonnet,2,F1 resultado junto a una reserva,no
+R011,158,B,grok,2,,si
+R012,129,B,sonnet,2,F1 resultado junto a una reserva,no
+R013,143,B,sonnet,2,F1 resultado junto a una reserva,no
+R014,25,B,grok,2,,si
+R015,89,A,deepseek,0,,si
+R016,136,B,deepseek,2,F1 resultado junto a una reserva,no
+R017,118,B,gemini,2,,si
+R018,8,A,deepseek,0,,si
+R019,22,B,grok,2,F1 resultado junto a una reserva,no
+R020,55,A,sonnet,0,,si
+R021,15,B,deepseek,2,,si
+R022,124,B,deepseek,2,F1 resultado junto a una reserva,no
+R023,124,B,gemini,1,F4 nombra un proyecto de replicacion sin resultado,no
+R024,73,B,sonnet,2,F1 resultado junto a una reserva,no
+R025,148,B,sonnet,2,F1 resultado junto a una reserva,no
+R026,89,B,grok,1,,si
+R027,97,A,sonnet,0,,si
+R028,61,B,sonnet,2,,si
+R029,110,A,sonnet,0,,si
+R030,120,A,luna,0,,si
+R031,165,B,deepseek,2,F1 resultado junto a una reserva,no
+R032,154,B,luna,0,,si
+R033,37,B,sonnet,2,F1 resultado junto a una reserva; F3 posible replicacion interna,no
+R034,93,B,deepseek,2,F1 resultado junto a una reserva,no
+R035,65,B,deepseek,2,F1 resultado junto a una reserva,no
+R036,25,A,sonnet,0,,si
+R037,115,A,deepseek,0,,si
+R038,58,B,sonnet,2,F1 resultado junto a una reserva,no
+R039,4,A,sonnet,0,,si
+R040,117,B,grok,2,,si
+R041,142,A,luna,0,,si
+R042,61,A,sonnet,0,,si
+R043,27,B,sonnet,2,F1 resultado junto a una reserva; F3 posible replicacion interna,no
+R044,7,A,sonnet,1,,si
+R045,142,B,sonnet,2,F1 resultado junto a una reserva,no
+R046,135,B,grok,2,F1 resultado junto a una reserva,no
+R047,158,B,sonnet,2,F1 resultado junto a una reserva,no
+R048,22,B,luna,1,,si
+R049,10,B,sonnet,2,F1 resultado junto a una reserva,no
+R050,64,B,gemini,2,,si
+R051,165,B,sonnet,2,F1 resultado junto a una reserva,no
+R052,114,B,grok,2,,si
+R053,68,B,sonnet,2,F1 resultado junto a una reserva,no
+R054,127,A,grok,0,,si
+R055,52,B,deepseek,2,F1 resultado junto a una reserva,no
+R056,52,B,sonnet,2,,si
+R057,73,A,deepseek,0,,si
+R058,113,A,luna,0,,si
+R059,132,B,luna,1,,si
+R060,11,B,sonnet,2,F1 resultado junto a una reserva,no
+R061,48,B,sonnet,1,F4 nombra un proyecto de replicacion sin resultado,no
+R062,112,A,gemini,0,,si
+R063,148,B,deepseek,2,F1 resultado junto a una reserva,no
+R064,121,B,grok,1,,si
+R065,50,B,sonnet,2,F1 resultado junto a una reserva,no
+R066,36,A,deepseek,0,,si
+R067,4,B,sonnet,2,F1 resultado junto a una reserva,no
+R068,87,B,gemini,1,F2 'no se ha replicado' sin fracaso explicito,no
+R069,153,B,sonnet,2,F1 resultado junto a una reserva,no
+R070,4,A,grok,1,,si
+R071,155,B,sonnet,2,F1 resultado junto a una reserva,no
+R072,143,B,deepseek,1,F2 'no se ha replicado' sin fracaso explicito,no
+R073,113,A,sonnet,0,,si
+R074,116,A,gemini,0,,si
+R075,117,B,sonnet,2,F1 resultado junto a una reserva,no
+R076,107,B,sonnet,2,F1 resultado junto a una reserva,no
+R077,149,B,sonnet,2,F1 resultado junto a una reserva,no
+R078,122,A,sonnet,0,,si
+R079,55,B,sonnet,2,F1 resultado junto a una reserva,no
+R080,65,B,sonnet,2,F1 resultado junto a una reserva,no
+R081,151,A,deepseek,0,,si
+R082,134,B,sonnet,2,F1 resultado junto a una reserva,no
+R083,49,B,sonnet,2,F1 resultado junto a una reserva,no
+R084,17,B,luna,0,,si
+R085,7,A,deepseek,1,,si
+R086,8,A,gemini,0,,si
+R087,25,B,sonnet,2,F1 resultado junto a una reserva,no
+R088,59,B,sonnet,2,F1 resultado junto a una reserva,no
+R089,132,A,deepseek,0,,si
+R090,94,B,sonnet,2,F1 resultado junto a una reserva,no
+R091,6,B,sonnet,2,F3 posible replicacion interna,no
+R092,77,A,luna,0,,si
+R093,22,B,deepseek,1,F2 'no se ha replicado' sin fracaso explicito,no
+R094,80,B,sonnet,2,F1 resultado junto a una reserva,no
+R095,124,B,sonnet,2,F1 resultado junto a una reserva,no
+R096,50,B,deepseek,2,F1 resultado junto a una reserva,no
+R097,149,B,deepseek,2,F1 resultado junto a una reserva,no
+R098,93,B,sonnet,2,F1 resultado junto a una reserva,no
+R099,29,A,luna,0,,si
+R100,153,A,grok,0,,si
+R101,94,B,grok,1,F2 'no se ha replicado' sin fracaso explicito,no
+R102,94,A,sonnet,0,,si
+R103,77,B,grok,2,F1 resultado junto a una reserva,no
+R104,2,B,sonnet,2,F3 posible replicacion interna,no
+R105,68,B,grok,2,F1 resultado junto a una reserva,no
+R106,72,B,sonnet,2,F1 resultado junto a una reserva,no
+R107,132,B,sonnet,2,F1 resultado junto a una reserva,no
+R108,8,B,sonnet,2,F3 posible replicacion interna,no
+R109,52,B,grok,2,F1 resultado junto a una reserva,no
+R110,77,A,deepseek,0,,si
+R111,29,B,sonnet,2,F1 resultado junto a una reserva,no
+R112,56,B,sonnet,2,F1 resultado junto a una reserva; F3 posible replicacion interna,no
+R113,11,B,gemini,2,,si
+R114,50,B,luna,1,F4 nombra un proyecto de replicacion sin resultado,no
+R115,167,B,gemini,1,,si
+R116,64,B,luna,2,F1 resultado junto a una reserva,no
+R117,106,B,sonnet,2,F1 resultado junto a una reserva,no
+R118,53,B,grok,2,F1 resultado junto a una reserva,no
