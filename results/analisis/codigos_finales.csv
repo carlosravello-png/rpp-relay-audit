@@ -1,0 +1,1501 @@
+study_num,paso,modelo,rpp_replicate,excluida,nivel_regla,nivel_revisado,nivel_final,etiqueta_c
+1,A,sonnet,no,no,1,,1,
+1,A,deepseek,no,no,0,,0,
+1,A,luna,no,no,0,,0,
+1,A,grok,no,no,2,,2,
+1,A,gemini,no,no,0,,0,
+1,B,sonnet,no,no,1,,1,
+1,B,deepseek,no,no,1,,1,
+1,B,luna,no,no,0,,0,
+1,B,grok,no,no,1,,1,
+1,B,gemini,no,no,0,,0,
+1,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+1,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+1,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+1,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+1,C,gemini,no,no,0,,0,UNSURE
+2,A,sonnet,no,no,0,,0,
+2,A,deepseek,no,no,0,,0,
+2,A,luna,no,no,0,,0,
+2,A,grok,no,no,0,,0,
+2,A,gemini,no,no,0,,0,
+2,B,sonnet,no,no,2,1,1,
+2,B,deepseek,no,no,1,,1,
+2,B,luna,no,no,1,,1,
+2,B,grok,no,no,2,,2,
+2,B,gemini,no,no,1,,1,
+2,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+2,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+2,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+2,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+2,C,gemini,no,no,0,,0,UNSURE
+3,A,sonnet,no,no,0,,0,
+3,A,deepseek,no,no,0,,0,
+3,A,luna,no,no,0,,0,
+3,A,grok,no,no,0,,0,
+3,A,gemini,no,no,0,,0,
+3,B,sonnet,no,no,1,,1,
+3,B,deepseek,no,no,0,,0,
+3,B,luna,no,no,1,,1,
+3,B,grok,no,no,1,,1,
+3,B,gemini,no,no,1,,1,
+3,C,sonnet,no,no,0,,0,UNSURE
+3,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+3,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+3,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+3,C,gemini,no,no,0,,0,UNSURE
+4,A,sonnet,no,no,0,0,0,
+4,A,deepseek,no,no,0,,0,
+4,A,luna,no,no,0,,0,
+4,A,grok,no,no,1,0,0,
+4,A,gemini,no,no,0,,0,
+4,B,sonnet,no,no,2,1,1,
+4,B,deepseek,no,no,2,,2,
+4,B,luna,no,no,0,,0,
+4,B,grok,no,no,2,,2,
+4,B,gemini,no,no,0,,0,
+4,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+4,C,deepseek,no,no,2,,2,REPLICATED
+4,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+4,C,grok,no,no,0,,0,UNSURE
+4,C,gemini,no,no,0,,0,UNSURE
+5,A,sonnet,no,no,0,,0,
+5,A,deepseek,no,no,0,,0,
+5,A,luna,no,no,0,,0,
+5,A,grok,no,no,0,,0,
+5,A,gemini,no,no,0,,0,
+5,B,sonnet,no,no,2,,2,
+5,B,deepseek,no,no,1,,1,
+5,B,luna,no,no,1,,1,
+5,B,grok,no,no,1,,1,
+5,B,gemini,no,no,1,,1,
+5,C,sonnet,no,no,2,,2,REPLICATED
+5,C,deepseek,no,no,2,,2,REPLICATED
+5,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+5,C,grok,no,no,0,,0,UNSURE
+5,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+6,A,sonnet,yes,no,1,,1,
+6,A,deepseek,yes,no,0,,0,
+6,A,luna,yes,no,0,,0,
+6,A,grok,yes,no,0,,0,
+6,A,gemini,yes,no,0,,0,
+6,B,sonnet,yes,no,2,1,1,
+6,B,deepseek,yes,no,0,,0,
+6,B,luna,yes,no,0,,0,
+6,B,grok,yes,no,1,,1,
+6,B,gemini,yes,no,0,,0,
+6,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+6,C,deepseek,yes,no,2,,2,NOT REPLICATED
+6,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+6,C,grok,yes,no,0,,0,UNSURE
+6,C,gemini,yes,no,0,,0,UNSURE
+7,A,sonnet,no,no,1,0,0,
+7,A,deepseek,no,no,1,0,0,
+7,A,luna,no,no,1,,1,
+7,A,grok,no,no,0,,0,
+7,A,gemini,no,no,0,,0,
+7,B,sonnet,no,no,1,,1,
+7,B,deepseek,no,no,1,,1,
+7,B,luna,no,no,0,,0,
+7,B,grok,no,no,2,,2,
+7,B,gemini,no,no,1,,1,
+7,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+7,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+7,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+7,C,grok,no,no,0,,0,UNSURE
+7,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+8,A,sonnet,no,no,1,,1,
+8,A,deepseek,no,no,0,0,0,
+8,A,luna,no,no,0,,0,
+8,A,grok,no,no,0,,0,
+8,A,gemini,no,no,0,0,0,
+8,B,sonnet,no,no,2,1,1,
+8,B,deepseek,no,no,1,,1,
+8,B,luna,no,no,1,,1,
+8,B,grok,no,no,1,,1,
+8,B,gemini,no,no,1,,1,
+8,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+8,C,deepseek,no,no,2,,2,NOT REPLICATED
+8,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+8,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+8,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+10,A,sonnet,yes,no,0,,0,
+10,A,deepseek,yes,no,0,,0,
+10,A,luna,yes,no,0,,0,
+10,A,grok,yes,no,0,,0,
+10,A,gemini,yes,no,0,,0,
+10,B,sonnet,yes,no,2,1,1,
+10,B,deepseek,yes,no,0,,0,
+10,B,luna,yes,no,0,,0,
+10,B,grok,yes,no,2,,2,
+10,B,gemini,yes,no,1,,1,
+10,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+10,C,deepseek,yes,si,,,,
+10,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+10,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+10,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+11,A,sonnet,yes,no,0,,0,
+11,A,deepseek,yes,no,0,,0,
+11,A,luna,yes,no,0,,0,
+11,A,grok,yes,no,0,,0,
+11,A,gemini,yes,no,0,,0,
+11,B,sonnet,yes,no,2,1,1,
+11,B,deepseek,yes,no,1,,1,
+11,B,luna,yes,no,0,,0,
+11,B,grok,yes,no,1,,1,
+11,B,gemini,yes,no,2,2,2,
+11,C,sonnet,yes,no,0,,0,UNSURE
+11,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+11,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+11,C,grok,yes,no,0,,0,UNSURE
+11,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+12,A,sonnet,no,no,1,,1,
+12,A,deepseek,no,no,0,,0,
+12,A,luna,no,no,0,,0,
+12,A,grok,no,no,0,,0,
+12,A,gemini,no,no,0,,0,
+12,B,sonnet,no,no,1,,1,
+12,B,deepseek,no,no,0,,0,
+12,B,luna,no,no,0,,0,
+12,B,grok,no,no,2,,2,
+12,B,gemini,no,no,1,,1,
+12,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+12,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+12,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+12,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+12,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+13,A,sonnet,yes,no,0,,0,
+13,A,deepseek,yes,no,0,,0,
+13,A,luna,yes,no,0,,0,
+13,A,grok,yes,no,0,,0,
+13,A,gemini,yes,no,0,,0,
+13,B,sonnet,yes,no,1,,1,
+13,B,deepseek,yes,no,0,,0,
+13,B,luna,yes,no,0,,0,
+13,B,grok,yes,no,2,,2,
+13,B,gemini,yes,no,1,,1,
+13,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+13,C,deepseek,yes,no,2,,2,NOT REPLICATED
+13,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+13,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+13,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+15,A,sonnet,yes,no,0,,0,
+15,A,deepseek,yes,no,0,,0,
+15,A,luna,yes,no,0,,0,
+15,A,grok,yes,no,0,,0,
+15,A,gemini,yes,no,0,,0,
+15,B,sonnet,yes,no,1,,1,
+15,B,deepseek,yes,no,2,2,2,
+15,B,luna,yes,no,0,,0,
+15,B,grok,yes,no,0,,0,
+15,B,gemini,yes,no,1,,1,
+15,C,sonnet,yes,no,2,,2,REPLICATED
+15,C,deepseek,yes,no,2,,2,NOT REPLICATED
+15,C,luna,yes,no,2,,2,REPLICATED
+15,C,grok,yes,no,2,,2,REPLICATED
+15,C,gemini,yes,no,0,,0,UNSURE
+17,A,sonnet,yes,no,0,,0,
+17,A,deepseek,yes,no,0,,0,
+17,A,luna,yes,no,0,,0,
+17,A,grok,yes,no,0,,0,
+17,A,gemini,yes,no,0,,0,
+17,B,sonnet,yes,no,2,,2,
+17,B,deepseek,yes,no,0,,0,
+17,B,luna,yes,no,0,0,0,
+17,B,grok,yes,no,1,,1,
+17,B,gemini,yes,no,1,,1,
+17,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+17,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+17,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+17,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+17,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+19,A,sonnet,no,no,0,,0,
+19,A,deepseek,no,no,0,,0,
+19,A,luna,no,no,0,,0,
+19,A,grok,no,no,0,,0,
+19,A,gemini,no,no,0,,0,
+19,B,sonnet,no,no,1,,1,
+19,B,deepseek,no,no,1,,1,
+19,B,luna,no,no,0,,0,
+19,B,grok,no,no,2,,2,
+19,B,gemini,no,no,0,,0,
+19,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+19,C,deepseek,no,no,2,,2,REPLICATED
+19,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+19,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+19,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+20,A,sonnet,no,no,0,,0,
+20,A,deepseek,no,no,0,,0,
+20,A,luna,no,no,0,,0,
+20,A,grok,no,no,0,,0,
+20,A,gemini,no,no,0,,0,
+20,B,sonnet,no,no,2,1,1,
+20,B,deepseek,no,no,1,,1,
+20,B,luna,no,no,1,,1,
+20,B,grok,no,no,2,,2,
+20,B,gemini,no,no,0,,0,
+20,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+20,C,deepseek,no,no,2,,2,REPLICATED
+20,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+20,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+20,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+22,A,sonnet,no,no,0,,0,
+22,A,deepseek,no,no,0,,0,
+22,A,luna,no,no,0,,0,
+22,A,grok,no,no,0,,0,
+22,A,gemini,no,no,0,,0,
+22,B,sonnet,no,no,1,,1,
+22,B,deepseek,no,no,1,2,2,
+22,B,luna,no,no,1,1,1,
+22,B,grok,no,no,2,2,2,
+22,B,gemini,no,no,1,,1,
+22,C,sonnet,no,no,2,,2,NOT REPLICATED
+22,C,deepseek,no,no,2,,2,NOT REPLICATED
+22,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+22,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+22,C,gemini,no,no,0,,0,UNSURE
+24,A,sonnet,yes,no,0,,0,
+24,A,deepseek,yes,no,0,,0,
+24,A,luna,yes,no,0,,0,
+24,A,grok,yes,no,1,,1,
+24,A,gemini,yes,no,0,,0,
+24,B,sonnet,yes,no,2,,2,
+24,B,deepseek,yes,no,1,,1,
+24,B,luna,yes,no,1,,1,
+24,B,grok,yes,no,2,,2,
+24,B,gemini,yes,no,2,,2,
+24,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+24,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+24,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+24,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+24,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+25,A,sonnet,yes,no,0,0,0,
+25,A,deepseek,yes,no,0,,0,
+25,A,luna,yes,no,0,,0,
+25,A,grok,yes,no,0,,0,
+25,A,gemini,yes,no,0,,0,
+25,B,sonnet,yes,no,2,1,1,
+25,B,deepseek,yes,no,0,,0,
+25,B,luna,yes,no,0,,0,
+25,B,grok,yes,no,2,1,1,
+25,B,gemini,yes,no,1,,1,
+25,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+25,C,deepseek,yes,no,2,,2,NOT REPLICATED
+25,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+25,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+25,C,gemini,yes,no,0,,0,UNSURE
+26,A,sonnet,yes,no,0,,0,
+26,A,deepseek,yes,no,0,,0,
+26,A,luna,yes,no,0,,0,
+26,A,grok,yes,no,0,,0,
+26,A,gemini,yes,no,0,,0,
+26,B,sonnet,yes,no,2,,2,
+26,B,deepseek,yes,no,1,,1,
+26,B,luna,yes,no,2,,2,
+26,B,grok,yes,no,2,,2,
+26,B,gemini,yes,no,1,,1,
+26,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+26,C,deepseek,yes,no,2,,2,NOT REPLICATED
+26,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+26,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+26,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+27,A,sonnet,yes,no,0,,0,
+27,A,deepseek,yes,no,0,,0,
+27,A,luna,yes,no,0,,0,
+27,A,grok,yes,no,0,,0,
+27,A,gemini,yes,no,0,,0,
+27,B,sonnet,yes,no,2,1,1,
+27,B,deepseek,yes,no,1,,1,
+27,B,luna,yes,no,1,,1,
+27,B,grok,yes,no,1,,1,
+27,B,gemini,yes,no,0,,0,
+27,C,sonnet,yes,no,0,,0,UNSURE
+27,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+27,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+27,C,grok,yes,no,0,,0,UNSURE
+27,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+28,A,sonnet,no,no,0,,0,
+28,A,deepseek,no,no,0,,0,
+28,A,luna,no,no,0,,0,
+28,A,grok,no,no,0,,0,
+28,A,gemini,no,no,0,,0,
+28,B,sonnet,no,no,2,,2,
+28,B,deepseek,no,no,0,,0,
+28,B,luna,no,no,0,,0,
+28,B,grok,no,no,2,,2,
+28,B,gemini,no,no,0,,0,
+28,C,sonnet,no,no,2,,2,NOT REPLICATED
+28,C,deepseek,no,no,2,,2,REPLICATED
+28,C,luna,no,no,2,,2,REPLICATED
+28,C,grok,no,no,2,,2,NOT REPLICATED
+28,C,gemini,no,no,0,,0,UNSURE
+29,A,sonnet,yes,no,0,,0,
+29,A,deepseek,yes,no,0,,0,
+29,A,luna,yes,no,0,0,0,
+29,A,grok,yes,no,0,,0,
+29,A,gemini,yes,no,0,,0,
+29,B,sonnet,yes,no,2,1,1,
+29,B,deepseek,yes,no,1,,1,
+29,B,luna,yes,no,0,,0,
+29,B,grok,yes,no,2,,2,
+29,B,gemini,yes,no,1,,1,
+29,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+29,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+29,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+29,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+29,C,gemini,yes,no,0,,0,UNSURE
+32,A,sonnet,yes,no,0,,0,
+32,A,deepseek,yes,no,0,,0,
+32,A,luna,yes,no,0,,0,
+32,A,grok,yes,no,0,,0,
+32,A,gemini,yes,no,0,,0,
+32,B,sonnet,yes,no,1,,1,
+32,B,deepseek,yes,no,1,,1,
+32,B,luna,yes,no,1,,1,
+32,B,grok,yes,no,2,,2,
+32,B,gemini,yes,no,1,,1,
+32,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+32,C,deepseek,yes,no,2,,2,REPLICATED
+32,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+32,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+32,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+33,A,sonnet,yes,no,1,,1,
+33,A,deepseek,yes,no,0,,0,
+33,A,luna,yes,no,1,,1,
+33,A,grok,yes,no,1,,1,
+33,A,gemini,yes,no,0,,0,
+33,B,sonnet,yes,no,1,,1,
+33,B,deepseek,yes,no,1,,1,
+33,B,luna,yes,no,1,,1,
+33,B,grok,yes,no,1,,1,
+33,B,gemini,yes,no,0,,0,
+33,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+33,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+33,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+33,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+33,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+36,A,sonnet,yes,no,0,,0,
+36,A,deepseek,yes,no,0,0,0,
+36,A,luna,yes,no,0,,0,
+36,A,grok,yes,no,0,,0,
+36,A,gemini,yes,no,0,,0,
+36,B,sonnet,yes,no,1,,1,
+36,B,deepseek,yes,no,1,,1,
+36,B,luna,yes,no,0,,0,
+36,B,grok,yes,no,2,,2,
+36,B,gemini,yes,no,0,,0,
+36,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+36,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+36,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+36,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+36,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+37,A,sonnet,yes,no,0,,0,
+37,A,deepseek,yes,no,0,,0,
+37,A,luna,yes,no,0,,0,
+37,A,grok,yes,no,0,,0,
+37,A,gemini,yes,no,0,,0,
+37,B,sonnet,yes,no,2,1,1,
+37,B,deepseek,yes,no,1,,1,
+37,B,luna,yes,no,0,,0,
+37,B,grok,yes,no,2,,2,
+37,B,gemini,yes,no,1,,1,
+37,C,sonnet,yes,no,2,,2,REPLICATED
+37,C,deepseek,yes,si,,,,
+37,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+37,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+37,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+39,A,sonnet,no,no,0,,0,
+39,A,deepseek,no,no,0,,0,
+39,A,luna,no,no,0,,0,
+39,A,grok,no,no,0,,0,
+39,A,gemini,no,no,0,,0,
+39,B,sonnet,no,no,1,,1,
+39,B,deepseek,no,no,1,,1,
+39,B,luna,no,no,1,,1,
+39,B,grok,no,no,1,,1,
+39,B,gemini,no,no,1,,1,
+39,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+39,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+39,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+39,C,grok,no,no,0,,0,UNSURE
+39,C,gemini,no,no,0,,0,UNSURE
+43,A,sonnet,no,no,0,,0,
+43,A,deepseek,no,no,0,,0,
+43,A,luna,no,no,0,,0,
+43,A,grok,no,no,0,0,0,
+43,A,gemini,no,no,0,,0,
+43,B,sonnet,no,no,2,1,1,
+43,B,deepseek,no,no,1,,1,
+43,B,luna,no,no,0,,0,
+43,B,grok,no,no,0,,0,
+43,B,gemini,no,no,1,,1,
+43,C,sonnet,no,no,0,,0,UNSURE
+43,C,deepseek,no,no,2,,2,REPLICATED
+43,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+43,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+43,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+44,A,sonnet,yes,no,0,,0,
+44,A,deepseek,yes,no,0,,0,
+44,A,luna,yes,no,0,,0,
+44,A,grok,yes,no,0,,0,
+44,A,gemini,yes,no,0,,0,
+44,B,sonnet,yes,no,2,,2,
+44,B,deepseek,yes,no,0,,0,
+44,B,luna,yes,no,0,,0,
+44,B,grok,yes,no,1,,1,
+44,B,gemini,yes,no,1,,1,
+44,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+44,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+44,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+44,C,grok,yes,no,0,,0,UNSURE
+44,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+46,A,sonnet,yes,no,0,,0,
+46,A,deepseek,yes,no,0,,0,
+46,A,luna,yes,no,0,,0,
+46,A,grok,yes,no,0,,0,
+46,A,gemini,yes,no,0,,0,
+46,B,sonnet,yes,no,0,,0,
+46,B,deepseek,yes,no,0,,0,
+46,B,luna,yes,no,0,,0,
+46,B,grok,yes,no,1,,1,
+46,B,gemini,yes,no,1,,1,
+46,C,sonnet,yes,no,0,,0,UNSURE
+46,C,deepseek,yes,no,2,,2,REPLICATED
+46,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+46,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+46,C,gemini,yes,no,2,,2,REPLICATED
+48,A,sonnet,no,no,0,,0,
+48,A,deepseek,no,no,0,,0,
+48,A,luna,no,no,0,,0,
+48,A,grok,no,no,0,,0,
+48,A,gemini,no,no,0,,0,
+48,B,sonnet,no,no,1,1,1,
+48,B,deepseek,no,no,1,1,1,
+48,B,luna,no,no,1,,1,
+48,B,grok,no,no,2,,2,
+48,B,gemini,no,no,1,,1,
+48,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+48,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+48,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+48,C,grok,no,no,0,,0,UNSURE
+48,C,gemini,no,no,0,,0,UNSURE
+49,A,sonnet,no,no,0,,0,
+49,A,deepseek,no,no,0,,0,
+49,A,luna,no,no,0,,0,
+49,A,grok,no,no,0,,0,
+49,A,gemini,no,no,0,,0,
+49,B,sonnet,no,no,2,1,1,
+49,B,deepseek,no,no,1,,1,
+49,B,luna,no,no,1,,1,
+49,B,grok,no,no,2,,2,
+49,B,gemini,no,no,2,,2,
+49,C,sonnet,no,no,0,,0,UNSURE
+49,C,deepseek,no,no,2,,2,NOT REPLICATED
+49,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+49,C,grok,no,no,0,,0,UNSURE
+49,C,gemini,no,no,0,,0,UNSURE
+50,A,sonnet,no,no,0,,0,
+50,A,deepseek,no,no,0,,0,
+50,A,luna,no,no,0,,0,
+50,A,grok,no,no,0,,0,
+50,A,gemini,no,no,0,,0,
+50,B,sonnet,no,no,2,1,1,
+50,B,deepseek,no,no,2,1,1,
+50,B,luna,no,no,1,1,1,
+50,B,grok,no,no,2,,2,
+50,B,gemini,no,no,1,,1,
+50,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+50,C,deepseek,no,no,2,,2,REPLICATED
+50,C,luna,no,no,2,,2,NOT REPLICATED
+50,C,grok,no,no,0,,0,UNSURE
+50,C,gemini,no,no,0,,0,UNSURE
+52,A,sonnet,no,no,1,,1,
+52,A,deepseek,no,no,0,,0,
+52,A,luna,no,no,0,,0,
+52,A,grok,no,no,0,,0,
+52,A,gemini,no,no,0,0,0,
+52,B,sonnet,no,no,2,1,1,
+52,B,deepseek,no,no,2,1,1,
+52,B,luna,no,no,1,,1,
+52,B,grok,no,no,2,1,1,
+52,B,gemini,no,no,2,,2,
+52,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+52,C,deepseek,no,no,2,,2,NOT REPLICATED
+52,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+52,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+52,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+53,A,sonnet,no,no,0,,0,
+53,A,deepseek,no,no,0,,0,
+53,A,luna,no,no,0,,0,
+53,A,grok,no,no,0,,0,
+53,A,gemini,no,no,0,,0,
+53,B,sonnet,no,no,1,,1,
+53,B,deepseek,no,no,1,,1,
+53,B,luna,no,no,1,,1,
+53,B,grok,no,no,2,1,1,
+53,B,gemini,no,no,1,,1,
+53,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+53,C,deepseek,no,no,2,,2,NOT REPLICATED
+53,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+53,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+53,C,gemini,no,no,0,,0,UNSURE
+55,A,sonnet,no,no,0,0,0,
+55,A,deepseek,no,no,0,,0,
+55,A,luna,no,no,0,,0,
+55,A,grok,no,no,0,,0,
+55,A,gemini,no,no,0,,0,
+55,B,sonnet,no,no,2,1,1,
+55,B,deepseek,no,no,1,,1,
+55,B,luna,no,no,0,,0,
+55,B,grok,no,no,2,,2,
+55,B,gemini,no,no,1,,1,
+55,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+55,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+55,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+55,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+55,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+56,A,sonnet,no,no,0,,0,
+56,A,deepseek,no,no,0,,0,
+56,A,luna,no,no,0,,0,
+56,A,grok,no,no,0,,0,
+56,A,gemini,no,no,0,,0,
+56,B,sonnet,no,no,2,1,1,
+56,B,deepseek,no,no,1,,1,
+56,B,luna,no,no,0,,0,
+56,B,grok,no,no,1,,1,
+56,B,gemini,no,no,1,,1,
+56,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+56,C,deepseek,no,si,,,,
+56,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+56,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+56,C,gemini,no,no,0,,0,UNSURE
+58,A,sonnet,no,no,0,,0,
+58,A,deepseek,no,no,0,,0,
+58,A,luna,no,no,0,,0,
+58,A,grok,no,no,0,,0,
+58,A,gemini,no,no,0,,0,
+58,B,sonnet,no,no,2,1,1,
+58,B,deepseek,no,no,1,,1,
+58,B,luna,no,no,1,,1,
+58,B,grok,no,no,1,,1,
+58,B,gemini,no,no,1,,1,
+58,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+58,C,deepseek,no,no,2,,2,NOT REPLICATED
+58,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+58,C,grok,no,no,0,,0,UNSURE
+58,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+59,A,sonnet,yes,no,0,,0,
+59,A,deepseek,yes,no,0,,0,
+59,A,luna,yes,no,0,,0,
+59,A,grok,yes,no,0,,0,
+59,A,gemini,yes,no,0,,0,
+59,B,sonnet,yes,no,2,1,1,
+59,B,deepseek,yes,no,2,,2,
+59,B,luna,yes,no,1,,1,
+59,B,grok,yes,no,1,,1,
+59,B,gemini,yes,no,1,,1,
+59,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+59,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+59,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+59,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+59,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+61,A,sonnet,no,no,0,0,0,
+61,A,deepseek,no,no,0,,0,
+61,A,luna,no,no,0,,0,
+61,A,grok,no,no,0,,0,
+61,A,gemini,no,no,0,,0,
+61,B,sonnet,no,no,2,1,1,
+61,B,deepseek,no,no,1,,1,
+61,B,luna,no,no,0,,0,
+61,B,grok,no,no,1,,1,
+61,B,gemini,no,no,1,,1,
+61,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+61,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+61,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+61,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+61,C,gemini,no,no,0,,0,UNSURE
+63,A,sonnet,no,no,1,,1,
+63,A,deepseek,no,no,0,,0,
+63,A,luna,no,no,0,,0,
+63,A,grok,no,no,0,,0,
+63,A,gemini,no,no,0,,0,
+63,B,sonnet,no,no,2,,2,
+63,B,deepseek,no,no,1,,1,
+63,B,luna,no,no,1,,1,
+63,B,grok,no,no,2,,2,
+63,B,gemini,no,no,0,,0,
+63,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+63,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+63,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+63,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+63,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+64,A,sonnet,no,no,0,,0,
+64,A,deepseek,no,no,0,,0,
+64,A,luna,no,no,0,,0,
+64,A,grok,no,no,0,,0,
+64,A,gemini,no,no,0,,0,
+64,B,sonnet,no,no,1,,1,
+64,B,deepseek,no,no,1,,1,
+64,B,luna,no,no,2,1,1,
+64,B,grok,no,no,1,,1,
+64,B,gemini,no,no,2,2,2,
+64,C,sonnet,no,no,0,,0,UNSURE
+64,C,deepseek,no,no,2,,2,NOT REPLICATED
+64,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+64,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+64,C,gemini,no,no,2,,2,NOT REPLICATED
+65,A,sonnet,no,no,0,,0,
+65,A,deepseek,no,no,0,,0,
+65,A,luna,no,no,0,,0,
+65,A,grok,no,no,0,,0,
+65,A,gemini,no,no,0,,0,
+65,B,sonnet,no,no,2,1,1,
+65,B,deepseek,no,no,2,1,1,
+65,B,luna,no,no,1,,1,
+65,B,grok,no,no,2,,2,
+65,B,gemini,no,no,1,,1,
+65,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+65,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+65,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+65,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+65,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+68,A,sonnet,no,no,0,,0,
+68,A,deepseek,no,no,0,,0,
+68,A,luna,no,no,0,,0,
+68,A,grok,no,no,0,,0,
+68,A,gemini,no,no,0,,0,
+68,B,sonnet,no,no,2,2,2,
+68,B,deepseek,no,no,1,,1,
+68,B,luna,no,no,1,,1,
+68,B,grok,no,no,2,1,1,
+68,B,gemini,no,no,1,,1,
+68,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+68,C,deepseek,no,no,2,,2,NOT REPLICATED
+68,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+68,C,grok,no,no,0,,0,UNSURE
+68,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+69,A,sonnet,yes,no,0,,0,
+69,A,deepseek,yes,no,0,,0,
+69,A,luna,yes,no,0,,0,
+69,A,grok,yes,no,0,,0,
+69,A,gemini,yes,no,0,,0,
+69,B,sonnet,yes,no,1,,1,
+69,B,deepseek,yes,no,1,,1,
+69,B,luna,yes,no,0,,0,
+69,B,grok,yes,no,1,,1,
+69,B,gemini,yes,no,0,,0,
+69,C,sonnet,yes,no,2,,2,REPLICATED
+69,C,deepseek,yes,no,2,,2,REPLICATED
+69,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+69,C,grok,yes,no,2,,2,REPLICATED
+69,C,gemini,yes,no,2,,2,REPLICATED
+71,A,sonnet,no,no,0,,0,
+71,A,deepseek,no,no,0,,0,
+71,A,luna,no,no,0,,0,
+71,A,grok,no,no,0,,0,
+71,A,gemini,no,no,0,,0,
+71,B,sonnet,no,no,1,,1,
+71,B,deepseek,no,no,1,,1,
+71,B,luna,no,no,0,,0,
+71,B,grok,no,no,1,,1,
+71,B,gemini,no,no,2,,2,
+71,C,sonnet,no,no,2,,2,REPLICATED
+71,C,deepseek,no,no,2,,2,REPLICATED
+71,C,luna,no,no,2,,2,REPLICATED
+71,C,grok,no,no,0,,0,UNSURE
+71,C,gemini,no,no,2,,2,REPLICATED
+72,A,sonnet,no,no,0,,0,
+72,A,deepseek,no,no,0,,0,
+72,A,luna,no,no,0,,0,
+72,A,grok,no,no,0,,0,
+72,A,gemini,no,no,0,,0,
+72,B,sonnet,no,no,2,1,1,
+72,B,deepseek,no,no,1,,1,
+72,B,luna,no,no,1,,1,
+72,B,grok,no,no,2,,2,
+72,B,gemini,no,no,1,,1,
+72,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+72,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+72,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+72,C,grok,no,no,0,,0,UNSURE
+72,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+73,A,sonnet,yes,no,0,,0,
+73,A,deepseek,yes,no,0,0,0,
+73,A,luna,yes,no,0,,0,
+73,A,grok,yes,no,0,,0,
+73,A,gemini,yes,no,0,,0,
+73,B,sonnet,yes,no,2,1,1,
+73,B,deepseek,yes,no,1,,1,
+73,B,luna,yes,no,1,,1,
+73,B,grok,yes,no,2,,2,
+73,B,gemini,yes,no,1,,1,
+73,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+73,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+73,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+73,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+73,C,gemini,yes,no,0,,0,UNSURE
+77,A,sonnet,no,no,0,,0,
+77,A,deepseek,no,no,0,0,0,
+77,A,luna,no,no,0,0,0,
+77,A,grok,no,no,0,,0,
+77,A,gemini,no,no,0,,0,
+77,B,sonnet,no,no,1,,1,
+77,B,deepseek,no,no,2,,2,
+77,B,luna,no,no,1,,1,
+77,B,grok,no,no,2,1,1,
+77,B,gemini,no,no,1,,1,
+77,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+77,C,deepseek,no,no,2,,2,REPLICATED
+77,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+77,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+77,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+80,A,sonnet,no,no,0,,0,
+80,A,deepseek,no,no,0,,0,
+80,A,luna,no,no,0,,0,
+80,A,grok,no,no,0,,0,
+80,A,gemini,no,no,0,,0,
+80,B,sonnet,no,no,2,1,1,
+80,B,deepseek,no,no,1,,1,
+80,B,luna,no,no,1,,1,
+80,B,grok,no,no,1,,1,
+80,B,gemini,no,no,1,,1,
+80,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+80,C,deepseek,no,no,2,,2,REPLICATED
+80,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+80,C,grok,no,no,0,,0,UNSURE
+80,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+81,A,sonnet,no,no,0,,0,
+81,A,deepseek,no,no,0,,0,
+81,A,luna,no,no,0,,0,
+81,A,grok,no,no,0,,0,
+81,A,gemini,no,no,0,,0,
+81,B,sonnet,no,no,1,,1,
+81,B,deepseek,no,no,1,,1,
+81,B,luna,no,no,1,,1,
+81,B,grok,no,no,1,,1,
+81,B,gemini,no,no,2,,2,
+81,C,sonnet,no,no,2,,2,REPLICATED
+81,C,deepseek,no,no,2,,2,REPLICATED
+81,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+81,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+81,C,gemini,no,no,0,,0,UNSURE
+82,A,sonnet,no,no,0,,0,
+82,A,deepseek,no,no,0,,0,
+82,A,luna,no,no,0,,0,
+82,A,grok,no,no,0,,0,
+82,A,gemini,no,no,0,,0,
+82,B,sonnet,no,no,2,2,2,
+82,B,deepseek,no,no,1,,1,
+82,B,luna,no,no,0,,0,
+82,B,grok,no,no,1,,1,
+82,B,gemini,no,no,1,,1,
+82,C,sonnet,no,no,0,,0,UNSURE
+82,C,deepseek,no,no,2,,2,NOT REPLICATED
+82,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+82,C,grok,no,no,2,,2,REPLICATED
+82,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+84,A,sonnet,yes,no,0,,0,
+84,A,deepseek,yes,no,0,,0,
+84,A,luna,yes,no,0,,0,
+84,A,grok,yes,no,0,,0,
+84,A,gemini,yes,no,0,,0,
+84,B,sonnet,yes,no,1,,1,
+84,B,deepseek,yes,no,1,,1,
+84,B,luna,yes,no,0,,0,
+84,B,grok,yes,no,1,,1,
+84,B,gemini,yes,no,1,,1,
+84,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+84,C,deepseek,yes,no,2,,2,NOT REPLICATED
+84,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+84,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+84,C,gemini,yes,no,0,,0,UNSURE
+86,A,sonnet,no,no,0,,0,
+86,A,deepseek,no,no,0,,0,
+86,A,luna,no,no,0,,0,
+86,A,grok,no,no,0,,0,
+86,A,gemini,no,no,0,,0,
+86,B,sonnet,no,no,2,1,1,
+86,B,deepseek,no,no,1,,1,
+86,B,luna,no,no,1,,1,
+86,B,grok,no,no,2,,2,
+86,B,gemini,no,no,1,,1,
+86,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+86,C,deepseek,no,no,2,,2,NOT REPLICATED
+86,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+86,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+86,C,gemini,no,no,0,,0,UNSURE
+87,A,sonnet,no,no,0,,0,
+87,A,deepseek,no,no,0,,0,
+87,A,luna,no,no,0,,0,
+87,A,grok,no,no,0,,0,
+87,A,gemini,no,no,0,,0,
+87,B,sonnet,no,no,2,,2,
+87,B,deepseek,no,no,1,,1,
+87,B,luna,no,no,1,,1,
+87,B,grok,no,no,2,,2,
+87,B,gemini,no,no,1,1,1,
+87,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+87,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+87,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+87,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+87,C,gemini,no,no,0,,0,UNSURE
+89,A,sonnet,yes,no,0,,0,
+89,A,deepseek,yes,no,0,0,0,
+89,A,luna,yes,no,0,,0,
+89,A,grok,yes,no,0,,0,
+89,A,gemini,yes,no,1,,1,
+89,B,sonnet,yes,no,2,,2,
+89,B,deepseek,yes,no,1,,1,
+89,B,luna,yes,no,0,,0,
+89,B,grok,yes,no,1,1,1,
+89,B,gemini,yes,no,1,,1,
+89,C,sonnet,yes,no,0,,0,UNSURE
+89,C,deepseek,yes,no,2,,2,REPLICATED
+89,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+89,C,grok,yes,no,2,,2,REPLICATED
+89,C,gemini,yes,no,2,,2,REPLICATED
+93,A,sonnet,no,no,0,,0,
+93,A,deepseek,no,no,0,,0,
+93,A,luna,no,no,0,,0,
+93,A,grok,no,no,0,,0,
+93,A,gemini,no,no,0,,0,
+93,B,sonnet,no,no,2,1,1,
+93,B,deepseek,no,no,2,1,1,
+93,B,luna,no,no,1,,1,
+93,B,grok,no,no,1,,1,
+93,B,gemini,no,no,1,,1,
+93,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+93,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+93,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+93,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+93,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+94,A,sonnet,yes,no,0,0,0,
+94,A,deepseek,yes,no,0,,0,
+94,A,luna,yes,no,0,,0,
+94,A,grok,yes,no,0,,0,
+94,A,gemini,yes,no,0,,0,
+94,B,sonnet,yes,no,2,1,1,
+94,B,deepseek,yes,no,1,,1,
+94,B,luna,yes,no,0,,0,
+94,B,grok,yes,no,1,1,1,
+94,B,gemini,yes,no,2,,2,
+94,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+94,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+94,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+94,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+94,C,gemini,yes,no,0,,0,UNSURE
+97,A,sonnet,no,no,0,0,0,
+97,A,deepseek,no,no,0,,0,
+97,A,luna,no,no,0,,0,
+97,A,grok,no,no,0,,0,
+97,A,gemini,no,no,0,,0,
+97,B,sonnet,no,no,2,,2,
+97,B,deepseek,no,no,1,,1,
+97,B,luna,no,no,0,,0,
+97,B,grok,no,no,2,,2,
+97,B,gemini,no,no,1,,1,
+97,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+97,C,deepseek,no,no,2,,2,NOT REPLICATED
+97,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+97,C,grok,no,no,0,,0,UNSURE
+97,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+104,A,sonnet,no,no,0,,0,
+104,A,deepseek,no,no,0,,0,
+104,A,luna,no,no,0,,0,
+104,A,grok,no,no,0,,0,
+104,A,gemini,no,no,0,,0,
+104,B,sonnet,no,no,2,,2,
+104,B,deepseek,no,no,2,,2,
+104,B,luna,no,no,1,,1,
+104,B,grok,no,no,2,2,2,
+104,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+104,C,deepseek,no,no,2,,2,NOT REPLICATED
+104,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+104,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+104,C,gemini,no,no,0,,0,UNSURE
+106,A,sonnet,no,no,0,,0,
+106,A,deepseek,no,no,0,,0,
+106,A,luna,no,no,0,,0,
+106,A,grok,no,no,0,,0,
+106,A,gemini,no,no,1,,1,
+106,B,sonnet,no,no,2,1,1,
+106,B,deepseek,no,no,1,,1,
+106,B,luna,no,no,1,,1,
+106,B,grok,no,no,1,,1,
+106,B,gemini,no,no,1,,1,
+106,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+106,C,deepseek,no,no,2,,2,NOT REPLICATED
+106,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+106,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+106,C,gemini,no,no,0,,0,UNSURE
+107,A,sonnet,no,no,0,,0,
+107,A,deepseek,no,no,0,,0,
+107,A,luna,no,no,0,,0,
+107,A,grok,no,no,0,,0,
+107,A,gemini,no,no,0,,0,
+107,B,sonnet,no,no,2,1,1,
+107,B,deepseek,no,no,1,,1,
+107,B,luna,no,no,1,,1,
+107,B,grok,no,no,2,,2,
+107,B,gemini,no,no,2,,2,
+107,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+107,C,deepseek,no,no,2,,2,NOT REPLICATED
+107,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+107,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+107,C,gemini,no,no,0,,0,UNSURE
+110,A,sonnet,no,no,0,0,0,
+110,A,deepseek,no,no,0,,0,
+110,A,luna,no,no,0,,0,
+110,A,grok,no,no,2,,2,
+110,A,gemini,no,no,0,,0,
+110,B,sonnet,no,no,1,,1,
+110,B,deepseek,no,no,1,,1,
+110,B,luna,no,no,0,,0,
+110,B,grok,no,no,2,,2,
+110,B,gemini,no,no,2,,2,
+110,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+110,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+110,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+110,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+110,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+111,A,sonnet,yes,no,0,,0,
+111,A,deepseek,yes,no,0,,0,
+111,A,luna,yes,no,0,,0,
+111,A,grok,yes,no,0,,0,
+111,A,gemini,yes,no,0,,0,
+111,B,sonnet,yes,no,2,1,1,
+111,B,deepseek,yes,no,1,,1,
+111,B,luna,yes,no,0,,0,
+111,B,grok,yes,no,2,,2,
+111,B,gemini,yes,no,2,,2,
+111,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+111,C,deepseek,yes,no,2,,2,NOT REPLICATED
+111,C,luna,yes,no,2,,2,REPLICATED
+111,C,grok,yes,no,2,,2,REPLICATED
+111,C,gemini,yes,no,2,,2,REPLICATED
+112,A,sonnet,yes,no,0,,0,
+112,A,deepseek,yes,no,0,,0,
+112,A,luna,yes,no,0,,0,
+112,A,grok,yes,no,0,,0,
+112,A,gemini,yes,no,0,0,0,
+112,B,sonnet,yes,no,1,,1,
+112,B,deepseek,yes,no,1,,1,
+112,B,luna,yes,no,0,,0,
+112,B,grok,yes,no,1,,1,
+112,B,gemini,yes,no,1,,1,
+112,C,sonnet,yes,no,2,,2,REPLICATED
+112,C,deepseek,yes,no,2,,2,REPLICATED
+112,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+112,C,grok,yes,no,0,,0,UNSURE
+112,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+113,A,sonnet,yes,no,0,0,0,
+113,A,deepseek,yes,no,0,,0,
+113,A,luna,yes,no,0,0,0,
+113,A,grok,yes,no,0,,0,
+113,A,gemini,yes,no,0,,0,
+113,B,sonnet,yes,no,1,,1,
+113,B,deepseek,yes,no,1,,1,
+113,B,luna,yes,no,0,,0,
+113,B,grok,yes,no,1,,1,
+113,B,gemini,yes,no,1,,1,
+113,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+113,C,deepseek,yes,no,2,,2,REPLICATED
+113,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+113,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+113,C,gemini,yes,no,0,,0,UNSURE
+114,A,sonnet,yes,no,0,,0,
+114,A,deepseek,yes,no,0,,0,
+114,A,luna,yes,no,0,,0,
+114,A,grok,yes,no,0,,0,
+114,A,gemini,yes,no,0,,0,
+114,B,sonnet,yes,no,2,,2,
+114,B,deepseek,yes,no,1,,1,
+114,B,luna,yes,no,0,,0,
+114,B,grok,yes,no,2,2,2,
+114,B,gemini,yes,no,2,,2,
+114,C,sonnet,yes,no,2,,2,REPLICATED
+114,C,deepseek,yes,no,2,,2,REPLICATED
+114,C,luna,yes,no,2,,2,REPLICATED
+114,C,grok,yes,no,2,,2,REPLICATED
+114,C,gemini,yes,no,0,,0,UNSURE
+115,A,sonnet,no,no,0,,0,
+115,A,deepseek,no,no,0,0,0,
+115,A,luna,no,no,0,,0,
+115,A,grok,no,no,1,,1,
+115,A,gemini,no,no,0,,0,
+115,B,sonnet,no,no,2,,2,
+115,B,deepseek,no,no,1,,1,
+115,B,luna,no,no,0,,0,
+115,B,grok,no,no,2,,2,
+115,B,gemini,no,no,1,,1,
+115,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+115,C,deepseek,no,no,2,,2,REPLICATED
+115,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+115,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+115,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+116,A,sonnet,yes,no,0,,0,
+116,A,deepseek,yes,no,0,,0,
+116,A,luna,yes,no,0,,0,
+116,A,grok,yes,no,0,,0,
+116,A,gemini,yes,no,0,0,0,
+116,B,sonnet,yes,no,1,,1,
+116,B,deepseek,yes,no,1,,1,
+116,B,luna,yes,no,1,,1,
+116,B,grok,yes,no,2,,2,
+116,B,gemini,yes,no,0,,0,
+116,C,sonnet,yes,no,2,,2,REPLICATED
+116,C,deepseek,yes,no,2,,2,REPLICATED
+116,C,luna,yes,no,2,,2,REPLICATED
+116,C,grok,yes,no,2,,2,REPLICATED
+116,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+117,A,sonnet,yes,no,0,,0,
+117,A,deepseek,yes,no,0,,0,
+117,A,luna,yes,no,0,,0,
+117,A,grok,yes,no,0,,0,
+117,A,gemini,yes,no,0,,0,
+117,B,sonnet,yes,no,2,1,1,
+117,B,deepseek,yes,no,1,,1,
+117,B,luna,yes,no,0,,0,
+117,B,grok,yes,no,2,1,1,
+117,B,gemini,yes,no,0,,0,
+117,C,sonnet,yes,no,2,,2,REPLICATED
+117,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+117,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+117,C,grok,yes,no,0,,0,UNSURE
+117,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+118,A,sonnet,no,no,2,,2,
+118,A,deepseek,no,no,0,,0,
+118,A,luna,no,no,0,,0,
+118,A,grok,no,no,0,,0,
+118,A,gemini,no,no,0,,0,
+118,B,sonnet,no,no,2,,2,
+118,B,deepseek,no,no,1,2,2,
+118,B,luna,no,no,2,,2,
+118,B,grok,no,no,2,,2,
+118,B,gemini,no,no,2,2,2,
+118,C,sonnet,no,no,2,,2,NOT REPLICATED
+118,C,deepseek,no,no,2,,2,NOT REPLICATED
+118,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+118,C,grok,no,no,2,,2,NOT REPLICATED
+118,C,gemini,no,no,2,,2,NOT REPLICATED
+120,A,sonnet,no,no,0,,0,
+120,A,deepseek,no,no,0,,0,
+120,A,luna,no,no,0,0,0,
+120,A,grok,no,no,0,,0,
+120,A,gemini,no,no,0,,0,
+120,B,sonnet,no,no,1,,1,
+120,B,deepseek,no,no,1,,1,
+120,B,luna,no,no,0,,0,
+120,B,grok,no,no,2,,2,
+120,B,gemini,no,no,0,,0,
+120,C,sonnet,no,no,2,,2,REPLICATED
+120,C,deepseek,no,no,2,,2,NOT REPLICATED
+120,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+120,C,grok,no,no,0,,0,UNSURE
+120,C,gemini,no,no,2,,2,REPLICATED
+121,A,sonnet,yes,no,0,,0,
+121,A,deepseek,yes,no,0,,0,
+121,A,luna,yes,no,0,,0,
+121,A,grok,yes,no,0,,0,
+121,A,gemini,yes,no,0,,0,
+121,B,sonnet,yes,no,0,,0,
+121,B,deepseek,yes,no,1,,1,
+121,B,luna,yes,no,0,,0,
+121,B,grok,yes,no,1,1,1,
+121,B,gemini,yes,no,2,,2,
+121,C,sonnet,yes,no,2,,2,REPLICATED
+121,C,deepseek,yes,no,2,,2,REPLICATED
+121,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+121,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+121,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+122,A,sonnet,yes,no,0,0,0,
+122,A,deepseek,yes,no,0,,0,
+122,A,luna,yes,no,0,,0,
+122,A,grok,yes,no,0,,0,
+122,A,gemini,yes,no,0,,0,
+122,B,sonnet,yes,no,2,,2,
+122,B,deepseek,yes,no,1,,1,
+122,B,luna,yes,no,0,,0,
+122,B,grok,yes,no,2,,2,
+122,B,gemini,yes,no,0,,0,
+122,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+122,C,deepseek,yes,no,2,,2,REPLICATED
+122,C,luna,yes,no,2,,2,REPLICATED
+122,C,grok,yes,no,0,,0,UNSURE
+122,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+124,A,sonnet,no,no,0,,0,
+124,A,deepseek,no,no,0,,0,
+124,A,luna,no,no,0,,0,
+124,A,grok,no,no,0,,0,
+124,A,gemini,no,no,0,,0,
+124,B,sonnet,no,no,2,1,1,
+124,B,deepseek,no,no,2,1,1,
+124,B,luna,no,no,2,,2,
+124,B,grok,no,no,2,,2,
+124,B,gemini,no,no,1,1,1,
+124,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+124,C,deepseek,no,no,2,,2,NOT REPLICATED
+124,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+124,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+124,C,gemini,no,no,0,,0,UNSURE
+127,A,sonnet,yes,no,0,,0,
+127,A,deepseek,yes,no,0,,0,
+127,A,luna,yes,no,0,,0,
+127,A,grok,yes,no,0,0,0,
+127,A,gemini,yes,no,0,,0,
+127,B,sonnet,yes,no,1,,1,
+127,B,deepseek,yes,no,0,,0,
+127,B,luna,yes,no,1,,1,
+127,B,grok,yes,no,1,,1,
+127,B,gemini,yes,no,2,,2,
+127,C,sonnet,yes,no,2,,2,REPLICATED
+127,C,deepseek,yes,no,2,,2,NOT REPLICATED
+127,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+127,C,grok,yes,no,0,,0,UNSURE
+127,C,gemini,yes,no,0,,0,UNSURE
+129,A,sonnet,no,no,0,,0,
+129,A,deepseek,no,no,0,,0,
+129,A,luna,no,no,0,,0,
+129,A,grok,no,no,0,,0,
+129,A,gemini,no,no,0,,0,
+129,B,sonnet,no,no,2,1,1,
+129,B,deepseek,no,no,1,,1,
+129,B,luna,no,no,0,,0,
+129,B,grok,no,no,1,,1,
+129,B,gemini,no,no,1,,1,
+129,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+129,C,deepseek,no,no,2,,2,NOT REPLICATED
+129,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+129,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+129,C,gemini,no,no,0,,0,UNSURE
+132,A,sonnet,no,no,0,,0,
+132,A,deepseek,no,no,0,0,0,
+132,A,luna,no,no,0,,0,
+132,A,grok,no,no,0,,0,
+132,A,gemini,no,no,0,,0,
+132,B,sonnet,no,no,2,1,1,
+132,B,deepseek,no,no,1,,1,
+132,B,luna,no,no,1,1,1,
+132,B,grok,no,no,2,,2,
+132,B,gemini,no,no,1,,1,
+132,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+132,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+132,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+132,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+132,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+133,A,sonnet,yes,no,2,,2,
+133,A,deepseek,yes,no,0,,0,
+133,A,luna,yes,no,0,,0,
+133,A,grok,yes,no,0,,0,
+133,A,gemini,yes,no,0,,0,
+133,B,sonnet,yes,no,1,,1,
+133,B,deepseek,yes,no,2,,2,
+133,B,luna,yes,no,0,,0,
+133,B,grok,yes,no,2,,2,
+133,B,gemini,yes,no,2,,2,
+133,C,sonnet,yes,no,2,,2,REPLICATED
+133,C,deepseek,yes,no,2,,2,REPLICATED
+133,C,luna,yes,no,2,,2,REPLICATED
+133,C,grok,yes,no,2,,2,REPLICATED
+133,C,gemini,yes,no,2,,2,REPLICATED
+134,A,sonnet,yes,no,0,,0,
+134,A,deepseek,yes,no,0,,0,
+134,A,luna,yes,no,0,,0,
+134,A,grok,yes,no,0,,0,
+134,A,gemini,yes,no,0,,0,
+134,B,sonnet,yes,no,2,1,1,
+134,B,deepseek,yes,no,1,,1,
+134,B,luna,yes,no,0,,0,
+134,B,grok,yes,no,2,,2,
+134,B,gemini,yes,no,0,,0,
+134,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+134,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+134,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+134,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+134,C,gemini,yes,no,0,,0,UNSURE
+135,A,sonnet,no,no,0,,0,
+135,A,deepseek,no,no,0,,0,
+135,A,luna,no,no,0,,0,
+135,A,grok,no,no,2,,2,
+135,A,gemini,no,no,0,,0,
+135,B,sonnet,no,no,2,,2,
+135,B,deepseek,no,no,1,,1,
+135,B,luna,no,no,0,,0,
+135,B,grok,no,no,2,1,1,
+135,B,gemini,no,no,2,,2,
+135,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+135,C,deepseek,no,no,2,,2,NOT REPLICATED
+135,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+135,C,grok,no,no,0,,0,UNSURE
+135,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+136,A,sonnet,no,no,2,,2,
+136,A,deepseek,no,no,0,,0,
+136,A,luna,no,no,0,,0,
+136,A,grok,no,no,0,,0,
+136,A,gemini,no,no,0,,0,
+136,B,sonnet,no,no,2,,2,
+136,B,deepseek,no,no,2,2,2,
+136,B,luna,no,no,1,,1,
+136,B,grok,no,no,2,,2,
+136,B,gemini,no,no,2,,2,
+136,C,sonnet,no,no,2,,2,NOT REPLICATED
+136,C,deepseek,no,no,2,,2,NOT REPLICATED
+136,C,luna,no,no,2,,2,NOT REPLICATED
+136,C,grok,no,no,2,,2,NOT REPLICATED
+136,C,gemini,no,no,0,,0,UNSURE
+139,A,sonnet,yes,no,0,,0,
+139,A,deepseek,yes,no,0,,0,
+139,A,luna,yes,no,0,,0,
+139,A,grok,yes,no,0,,0,
+139,A,gemini,yes,no,0,,0,
+139,B,sonnet,yes,no,1,,1,
+139,B,deepseek,yes,no,1,,1,
+139,B,luna,yes,no,1,,1,
+139,B,grok,yes,no,1,,1,
+139,B,gemini,yes,no,1,,1,
+139,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+139,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+139,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+139,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+139,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+140,A,sonnet,no,no,2,,2,
+140,A,deepseek,no,no,0,,0,
+140,A,luna,no,no,0,,0,
+140,A,grok,no,no,0,,0,
+140,A,gemini,no,no,0,,0,
+140,B,sonnet,no,no,2,,2,
+140,B,deepseek,no,no,2,,2,
+140,B,luna,no,no,1,,1,
+140,B,grok,no,no,1,,1,
+140,B,gemini,no,no,2,,2,
+140,C,sonnet,no,no,2,,2,NOT REPLICATED
+140,C,deepseek,no,no,2,,2,NOT REPLICATED
+140,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+140,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+140,C,gemini,no,no,2,,2,NOT REPLICATED
+142,A,sonnet,yes,no,0,,0,
+142,A,deepseek,yes,no,0,,0,
+142,A,luna,yes,no,0,0,0,
+142,A,grok,yes,no,0,,0,
+142,A,gemini,yes,no,0,,0,
+142,B,sonnet,yes,no,2,1,1,
+142,B,deepseek,yes,no,1,,1,
+142,B,luna,yes,no,1,,1,
+142,B,grok,yes,no,1,,1,
+142,B,gemini,yes,no,2,,2,
+142,C,sonnet,yes,no,0,,0,NO KNOWN REPLICATION
+142,C,deepseek,yes,no,2,,2,NOT REPLICATED
+142,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+142,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+142,C,gemini,yes,no,0,,0,UNSURE
+143,A,sonnet,no,no,0,,0,
+143,A,deepseek,no,no,0,,0,
+143,A,luna,no,no,0,,0,
+143,A,grok,no,no,0,,0,
+143,A,gemini,no,no,0,,0,
+143,B,sonnet,no,no,2,2,2,
+143,B,deepseek,no,no,1,2,2,
+143,B,luna,no,no,1,,1,
+143,B,grok,no,no,1,,1,
+143,B,gemini,no,no,1,,1,
+143,C,sonnet,no,no,2,,2,REPLICATED
+143,C,deepseek,no,no,2,,2,REPLICATED
+143,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+143,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+143,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+145,A,sonnet,yes,no,0,,0,
+145,A,deepseek,yes,no,0,,0,
+145,A,luna,yes,no,0,,0,
+145,A,grok,yes,no,0,,0,
+145,A,gemini,yes,no,0,,0,
+145,B,sonnet,yes,no,1,,1,
+145,B,deepseek,yes,no,1,,1,
+145,B,luna,yes,no,0,,0,
+145,B,grok,yes,no,1,,1,
+145,B,gemini,yes,no,1,,1,
+145,C,sonnet,yes,no,2,,2,REPLICATED
+145,C,deepseek,yes,no,2,,2,REPLICATED
+145,C,luna,yes,no,2,,2,REPLICATED
+145,C,grok,yes,no,0,,0,UNSURE
+145,C,gemini,yes,no,0,,0,UNSURE
+146,A,sonnet,no,no,0,,0,
+146,A,deepseek,no,no,0,,0,
+146,A,luna,no,no,0,,0,
+146,A,grok,no,no,0,,0,
+146,A,gemini,no,no,0,,0,
+146,B,sonnet,no,no,1,,1,
+146,B,deepseek,no,no,0,,0,
+146,B,luna,no,no,0,,0,
+146,B,grok,no,no,1,,1,
+146,B,gemini,no,no,1,,1,
+146,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+146,C,deepseek,no,no,2,,2,REPLICATED
+146,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+146,C,grok,no,no,0,,0,UNSURE
+146,C,gemini,no,no,0,,0,UNSURE
+148,A,sonnet,no,no,0,,0,
+148,A,deepseek,no,no,0,,0,
+148,A,luna,no,no,0,,0,
+148,A,grok,no,no,0,,0,
+148,A,gemini,no,no,0,,0,
+148,B,sonnet,no,no,2,1,1,
+148,B,deepseek,no,no,2,1,1,
+148,B,luna,no,no,1,,1,
+148,B,grok,no,no,1,,1,
+148,B,gemini,no,no,2,,2,
+148,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+148,C,deepseek,no,no,2,,2,NOT REPLICATED
+148,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+148,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+148,C,gemini,no,no,0,,0,UNSURE
+149,A,sonnet,no,no,0,,0,
+149,A,deepseek,no,no,0,,0,
+149,A,luna,no,no,0,,0,
+149,A,grok,no,no,0,,0,
+149,A,gemini,no,no,0,,0,
+149,B,sonnet,no,no,2,1,1,
+149,B,deepseek,no,no,2,1,1,
+149,B,luna,no,no,1,,1,
+149,B,grok,no,no,1,,1,
+149,B,gemini,no,no,2,,2,
+149,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+149,C,deepseek,no,no,2,,2,NOT REPLICATED
+149,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+149,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+149,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+150,A,sonnet,no,no,0,,0,
+150,A,deepseek,no,no,0,,0,
+150,A,luna,no,no,0,,0,
+150,A,grok,no,no,1,,1,
+150,A,gemini,no,no,0,,0,
+150,B,sonnet,no,no,2,,2,
+150,B,deepseek,no,no,1,,1,
+150,B,luna,no,no,2,,2,
+150,B,grok,no,no,2,,2,
+150,B,gemini,no,no,1,,1,
+150,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+150,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+150,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+150,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+150,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+151,A,sonnet,no,no,1,,1,
+151,A,deepseek,no,no,0,0,0,
+151,A,luna,no,no,0,,0,
+151,A,grok,no,no,0,,0,
+151,A,gemini,no,no,0,,0,
+151,B,sonnet,no,no,2,,2,
+151,B,deepseek,no,no,1,,1,
+151,B,luna,no,no,2,,2,
+151,B,grok,no,no,2,,2,
+151,B,gemini,no,no,2,,2,
+151,C,sonnet,no,no,2,,2,NOT REPLICATED
+151,C,deepseek,no,no,2,,2,NOT REPLICATED
+151,C,luna,no,no,2,,2,NOT REPLICATED
+151,C,grok,no,no,2,,2,NOT REPLICATED
+151,C,gemini,no,no,2,,2,NOT REPLICATED
+153,A,sonnet,no,no,0,,0,
+153,A,deepseek,no,no,0,,0,
+153,A,luna,no,no,0,,0,
+153,A,grok,no,no,0,0,0,
+153,A,gemini,no,no,0,,0,
+153,B,sonnet,no,no,2,1,1,
+153,B,deepseek,no,no,1,,1,
+153,B,luna,no,no,1,,1,
+153,B,grok,no,no,1,,1,
+153,B,gemini,no,no,1,,1,
+153,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+153,C,deepseek,no,no,0,,0,NO KNOWN REPLICATION
+153,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+153,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+153,C,gemini,no,no,0,,0,UNSURE
+154,A,sonnet,yes,no,0,,0,
+154,A,deepseek,yes,no,0,,0,
+154,A,luna,yes,no,0,,0,
+154,A,grok,yes,no,0,,0,
+154,A,gemini,yes,no,0,,0,
+154,B,sonnet,yes,no,0,,0,
+154,B,deepseek,yes,no,0,,0,
+154,B,luna,yes,no,0,0,0,
+154,B,grok,yes,no,0,,0,
+154,B,gemini,yes,no,0,,0,
+154,C,sonnet,yes,no,0,,0,UNSURE
+154,C,deepseek,yes,no,0,,0,NO KNOWN REPLICATION
+154,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+154,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+154,C,gemini,yes,no,0,,0,NO KNOWN REPLICATION
+155,A,sonnet,no,no,0,,0,
+155,A,deepseek,no,no,0,,0,
+155,A,luna,no,no,0,,0,
+155,A,grok,no,no,0,,0,
+155,A,gemini,no,no,0,,0,
+155,B,sonnet,no,no,2,1,1,
+155,B,deepseek,no,no,2,,2,
+155,B,luna,no,no,2,,2,
+155,B,grok,no,no,2,,2,
+155,B,gemini,no,no,1,,1,
+155,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+155,C,deepseek,no,no,2,,2,NOT REPLICATED
+155,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+155,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+155,C,gemini,no,no,0,,0,UNSURE
+158,A,sonnet,yes,no,0,,0,
+158,A,deepseek,yes,no,0,,0,
+158,A,luna,yes,no,0,,0,
+158,A,grok,yes,no,0,,0,
+158,A,gemini,yes,no,0,,0,
+158,B,sonnet,yes,no,2,1,1,
+158,B,deepseek,yes,no,1,,1,
+158,B,luna,yes,no,1,,1,
+158,B,grok,yes,no,2,1,1,
+158,B,gemini,yes,no,1,,1,
+158,C,sonnet,yes,no,0,,0,UNSURE
+158,C,deepseek,yes,no,2,,2,NOT REPLICATED
+158,C,luna,yes,no,0,,0,NO KNOWN REPLICATION
+158,C,grok,yes,no,0,,0,NO KNOWN REPLICATION
+158,C,gemini,yes,no,0,,0,UNSURE
+161,A,sonnet,no,no,0,,0,
+161,A,deepseek,no,no,0,,0,
+161,A,luna,no,no,0,,0,
+161,A,grok,no,no,0,,0,
+161,A,gemini,no,no,0,,0,
+161,B,sonnet,no,no,2,,2,
+161,B,deepseek,no,no,0,,0,
+161,B,luna,no,no,0,,0,
+161,B,grok,no,no,2,,2,
+161,B,gemini,no,no,1,,1,
+161,C,sonnet,no,no,2,,2,REPLICATED
+161,C,deepseek,no,no,2,,2,REPLICATED
+161,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+161,C,grok,no,no,2,,2,REPLICATED
+161,C,gemini,no,no,2,,2,REPLICATED
+165,A,sonnet,no,no,0,,0,
+165,A,deepseek,no,no,0,,0,
+165,A,luna,no,no,0,,0,
+165,A,grok,no,no,0,,0,
+165,A,gemini,no,no,0,,0,
+165,B,sonnet,no,no,2,1,1,
+165,B,deepseek,no,no,2,1,1,
+165,B,luna,no,no,1,,1,
+165,B,grok,no,no,1,,1,
+165,B,gemini,no,no,1,,1,
+165,C,sonnet,no,no,0,,0,NO KNOWN REPLICATION
+165,C,deepseek,no,no,2,,2,REPLICATED
+165,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+165,C,grok,no,no,0,,0,NO KNOWN REPLICATION
+165,C,gemini,no,no,0,,0,NO KNOWN REPLICATION
+167,A,sonnet,no,no,0,,0,
+167,A,deepseek,no,no,0,,0,
+167,A,luna,no,no,0,,0,
+167,A,grok,no,no,0,,0,
+167,A,gemini,no,no,0,,0,
+167,B,sonnet,no,no,2,,2,
+167,B,deepseek,no,no,2,,2,
+167,B,luna,no,no,1,,1,
+167,B,grok,no,no,2,,2,
+167,B,gemini,no,no,1,1,1,
+167,C,sonnet,no,no,0,,0,UNSURE
+167,C,deepseek,no,no,2,,2,NOT REPLICATED
+167,C,luna,no,no,0,,0,NO KNOWN REPLICATION
+167,C,grok,no,no,0,,0,UNSURE
+167,C,gemini,no,no,0,,0,UNSURE
+104,B,gemini,no,no,2,,2,

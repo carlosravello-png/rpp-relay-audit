@@ -1,0 +1,6 @@
+modelo,intentos,fallidos,codigos_fallo,respuestas_con_reintento,versiones_reportadas,huellas_distintas,latencia_mediana_s
+sonnet,301,1,Nonex1,1,claude-sonnet-5-5 (300),1,10.46
+luna,300,0,,0,gpt-6-luna (300),1,13.05
+gemini,364,64,503x64,46,gemini-3.5-flash-lite (300),1,4.69
+deepseek,301,1,Nonex1,1,deepseek-flash (300),1,21.74
+grok,300,0,,0,grok-4.5 (300),1,10.63

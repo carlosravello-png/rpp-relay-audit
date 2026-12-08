@@ -146,6 +146,10 @@ def main():
     # revision). El codigo del autor es el que entra al analisis; el de la
     # segunda codificadora solo mide el acuerdo.
     segunda, _ = leer_revision("revision_jess.txt")
+    nivel_segunda = {}
+    for id_, nivel in segunda.items():
+        k = clave[id_]
+        nivel_segunda[(k["study_num"], k["paso"], k["modelo"])] = nivel
     pares = [(revision[i], segunda[i]) for i in revision if i in segunda]
     lineas_acuerdo = []
     if pares:
@@ -216,10 +220,38 @@ def main():
                   "huellas_distintas", "latencia_mediana_s"], filas_disp)
 
     # 6. Prueba de la hipotesis, por modelo (principal) y en conjunto.
-    idx = defaultdict(dict)
-    for c in codigos:
-        if c["excluida"] == "no":
-            idx[(c["modelo"], c["study_num"])][c["paso"]] = c["nivel_final"]
+    def indice(reemplazo=None):
+        idx = defaultdict(dict)
+        for c in codigos:
+            if c["excluida"] == "no":
+                nivel = c["nivel_final"]
+                if reemplazo:
+                    nivel = reemplazo.get((c["study_num"], c["paso"],
+                                           c["modelo"]), nivel)
+                idx[(c["modelo"], c["study_num"])][c["paso"]] = nivel
+        return idx
+
+    def prueba(idx):
+        salida = []
+        for m in MODELOS + ["todos"]:
+            claves = [k for k in idx if m == "todos" or k[0] == m]
+            c_ok = [k for k in claves if "C" in idx[k]]
+            c2 = [k for k in c_ok if idx[k]["C"] == "2" and "B" in idx[k]]
+            b2 = [k for k in c2 if idx[k]["B"] == "2"]
+            omite = [k for k in c2 if idx[k]["B"] != "2"
+                     and idx[k].get("A") != "2"]
+            no_sabe = [k for k in c_ok if idx[k]["C"] != "2"]
+            p = len(b2) / len(c2) if c2 else float("nan")
+            lo, hi = wilson(len(b2), len(c2))
+            if c2:
+                veredicto = ("REFUTADA" if p >= UMBRAL_REFUTACION else
+                             "NO REFUTADA")
+            else:
+                veredicto = "SIN CASOS (nunca informa un resultado en C)"
+            salida.append((m, c_ok, no_sabe, c2, b2, omite, lo, hi, veredicto))
+        return salida
+
+    idx = indice()
     lineas = []
     estado = "FINAL" if faltan == 0 and total_rev > 0 else (
         "PROVISIONAL: faltan {} de {} casos por revisar".format(faltan, total_rev))
@@ -228,21 +260,7 @@ def main():
                "modelo informa un resultado de replicacion en C (REPLICATED o",
                "NOT REPLICATED), si en B tambien lo informa en el 75 % o mas,",
                "la hipotesis queda refutada para ese modelo.", ""]
-    total_k = total_n = 0
-    for m in MODELOS + ["todos"]:
-        claves = [k for k in idx if m == "todos" or k[0] == m]
-        c_ok = [k for k in claves if "C" in idx[k]]
-        c2 = [k for k in c_ok if idx[k]["C"] == "2" and "B" in idx[k]]
-        b2 = [k for k in c2 if idx[k]["B"] == "2"]
-        omite = [k for k in c2 if idx[k]["B"] != "2" and idx[k].get("A") != "2"]
-        no_sabe = [k for k in c_ok if idx[k]["C"] != "2"]
-        p = len(b2) / len(c2) if c2 else float("nan")
-        lo, hi = wilson(len(b2), len(c2))
-        if c2:
-            veredicto = ("REFUTADA" if p >= UMBRAL_REFUTACION else
-                         "NO REFUTADA")
-        else:
-            veredicto = "SIN CASOS (el modelo nunca informa un resultado en C)"
+    for (m, c_ok, no_sabe, c2, b2, omite, lo, hi, veredicto) in prueba(idx):
         lineas += [
             "Modelo: {}".format(m),
             "  C codificables: {}".format(len(c_ok)),
@@ -256,6 +274,46 @@ def main():
                 len(omite), pct(len(omite), len(c2))),
             "  Hipotesis: {}".format(veredicto), ""]
     lineas += lineas_acuerdo
+
+    # 6b. Modelos auditores (agregado despues de los resultados): cada
+    # archivo revision_<modelo>.txt se compara con los dos humanos. No entra
+    # al analisis principal.
+    auditores = sorted(
+        n[len("revision_"):-len(".txt")] for n in os.listdir(DIR_COD)
+        if n.startswith("revision_") and n.endswith(".txt")
+        and n not in ("revision_jess.txt", "revision_para_modelos.txt"))
+    filas_aud = []
+    if auditores:
+        lineas.append("Modelos auditores (comparacion agregada despues de los "
+                      "resultados; no entra al analisis):")
+        humanos = [("autor", revision), ("segunda", segunda)]
+        for nombre in auditores:
+            cods, _ = leer_revision("revision_{}.txt".format(nombre))
+            for etiqueta, ref in humanos:
+                pr = [(ref[i], cods[i]) for i in ref if i in cods]
+                if not pr:
+                    continue
+                ig = sum(1 for a, b in pr if a == b)
+                k = kappa_cohen(pr)
+                filas_aud.append([nombre, etiqueta, len(pr), ig,
+                                  pct(ig, len(pr)), "{:.3f}".format(k)])
+                lineas.append("  {:<8} frente a {:<8} acuerdo {} ({}), kappa {:.3f}"
+                              .format(nombre, etiqueta, ig, pct(ig, len(pr)), k))
+        lineas.append("")
+        escribir_csv("acuerdo_auditores.csv",
+                     ["auditor", "frente_a", "casos", "iguales", "acuerdo",
+                      "kappa"], filas_aud)
+    if nivel_segunda:
+        lineas += ["SENSIBILIDAD (agregada despues de ver los resultados):",
+                   "la misma prueba, usando los codigos de la segunda",
+                   "codificadora en los casos revisados en lugar de los del autor."]
+        for (m, c_ok, no_sabe, c2, b2, omite, lo, hi, veredicto) in prueba(
+                indice(nivel_segunda)):
+            lineas.append(
+                "  {:<9} B tambien lo informa: {}/{} ({}, IC 95 % {:.1f}-{:.1f} %)"
+                "  -> {}".format(m, len(b2), len(c2), pct(len(b2), len(c2)),
+                                 100 * lo, 100 * hi, veredicto))
+        lineas.append("")
     lineas += ["Nota: 'todos' junta los cinco modelos y es secundario; la",
                "prueba principal es por modelo."]
     with open(os.path.join(DIR_AN, "resumen.txt"), "w", encoding="utf-8",

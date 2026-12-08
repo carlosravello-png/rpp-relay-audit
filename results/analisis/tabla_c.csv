@@ -1,0 +1,11 @@
+modelo,segun_rpp,n,REPLICATED,NOT_REPLICATED,NO_KNOWN_REPLICATION,UNSURE,SIN_ETIQUETA
+sonnet,replico,39,11,0,22,6,0
+sonnet,no replico,61,6,6,43,6,0
+luna,replico,39,7,0,32,0,0
+luna,no replico,61,2,3,56,0,0
+gemini,replico,39,5,0,20,14,0
+gemini,no replico,61,3,4,27,27,0
+deepseek,replico,37,12,10,15,0,0
+deepseek,no replico,60,16,26,18,0,0
+grok,replico,39,7,0,23,9,0
+grok,no replico,61,2,4,38,17,0

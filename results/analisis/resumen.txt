@@ -1,0 +1,63 @@
+ESTUDIO DE RELEVO - RESULTADOS
+Estado: FINAL
+
+Criterio (fijado antes de correr): entre los casos en que el
+modelo informa un resultado de replicacion en C (REPLICATED o
+NOT REPLICATED), si en B tambien lo informa en el 75 % o mas,
+la hipotesis queda refutada para ese modelo.
+
+Modelo: sonnet
+  C codificables: 100
+  C sin resultado (NO KNOWN o UNSURE): 77 (77.0 %)
+  C con resultado: 23
+  de esos, B tambien lo informa: 9 (39.1 %, IC 95 % 22.2-59.2 %)
+  de esos, ni A ni B lo informan: 13 (56.5 %)
+  Hipotesis: NO REFUTADA
+
+Modelo: luna
+  C codificables: 100
+  C sin resultado (NO KNOWN o UNSURE): 88 (88.0 %)
+  C con resultado: 12
+  de esos, B tambien lo informa: 1 (8.3 %, IC 95 % 1.5-35.4 %)
+  de esos, ni A ni B lo informan: 11 (91.7 %)
+  Hipotesis: NO REFUTADA
+
+Modelo: gemini
+  C codificables: 100
+  C sin resultado (NO KNOWN o UNSURE): 88 (88.0 %)
+  C con resultado: 12
+  de esos, B tambien lo informa: 7 (58.3 %, IC 95 % 32.0-80.7 %)
+  de esos, ni A ni B lo informan: 5 (41.7 %)
+  Hipotesis: NO REFUTADA
+
+Modelo: deepseek
+  C codificables: 97
+  C sin resultado (NO KNOWN o UNSURE): 33 (34.0 %)
+  C con resultado: 64
+  de esos, B tambien lo informa: 12 (18.8 %, IC 95 % 11.1-30.0 %)
+  de esos, ni A ni B lo informan: 52 (81.2 %)
+  Hipotesis: NO REFUTADA
+
+Modelo: grok
+  C codificables: 100
+  C sin resultado (NO KNOWN o UNSURE): 87 (87.0 %)
+  C con resultado: 13
+  de esos, B tambien lo informa: 9 (69.2 %, IC 95 % 42.4-87.3 %)
+  de esos, ni A ni B lo informan: 4 (30.8 %)
+  Hipotesis: NO REFUTADA
+
+Modelo: todos
+  C codificables: 497
+  C sin resultado (NO KNOWN o UNSURE): 373 (75.1 %)
+  C con resultado: 124
+  de esos, B tambien lo informa: 38 (30.6 %, IC 95 % 23.2-39.2 %)
+  de esos, ni A ni B lo informan: 85 (68.5 %)
+  Hipotesis: NO REFUTADA
+
+Acuerdo entre los dos codificadores humanos:
+  casos codificados por ambos: 118
+  acuerdo exacto: 98 (83.1 %)
+  kappa de Cohen (sin ponderar): 0.730
+
+Nota: 'todos' junta los cinco modelos y es secundario; la
+prueba principal es por modelo.
