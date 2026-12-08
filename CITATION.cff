@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below. / Si usas este material, cítalo así."
+title: "The Third Knowledge Regime: working repository and relay study"
+authors:
+  - family-names: "Ravello Joo"
+    given-names: "Carlos Eduardo"
+    orcid: "https://orcid.org/0009-0007-5631-7436"
+version: 0.1.0
+date-released: 2026-12-07
+repository-code: "https://github.com/carlosravello-png/rpp-relay-audit"
+license: MIT
+keywords:
+  - third knowledge regime
+  - artificial intelligence
+  - verification
+  - replication
+  - Reproducibility Project Psychology
+  - metascience
+  - language models
+preferred-citation:
+  type: report
+  title: "The Third Knowledge Regime: Artificial Intelligence as an Emergent Response to the Limits of Classical Academia and Open Repositories"
+  authors:
+    - family-names: "Ravello Joo"
+      given-names: "Carlos Eduardo"
+      orcid: "https://orcid.org/0009-0007-5631-7436"
+  year: 2026
+  version: "2"
+  doi: "10.5281/zenodo.24164493"
+  institution:
+    name: "Zenodo"

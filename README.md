@@ -1,0 +1,172 @@
+# The Third Knowledge Regime
+
+**English** · [Español](README.es.md)
+
+Working repository for the preprint *The Third Knowledge Regime* and for the small empirical study that will accompany its third version.
+
+- **Author:** Carlos Eduardo Ravello Joo · ORCID [0009-0007-5631-7436](https://orcid.org/0009-0007-5631-7436) · [carlosravello.com](https://carlosravello.com)
+- **Published version:** v2, November 2026 · DOI [10.5281/zenodo.24164493](https://doi.org/10.5281/zenodo.24164493)
+- **In preparation:** v3, with an empirical section, intended for MetaArXiv
+- **Last updated:** 7 December 2026
+
+---
+
+## Status
+
+| Item | State | Where |
+|---|---|---|
+| v1 of the preprint (May 2026) | Published on Zenodo | Zenodo record |
+| v2 of the preprint (November 2026) | Published on Zenodo | [`paper/v2/`](paper/v2/) |
+| v3 of the preprint | In preparation; not written yet | — |
+| Relay study: design | Fixed on 7 December 2026 (this document) | section below |
+| Relay study: code | Not written yet | [`study/`](study/) |
+| Relay study: data collection | **Not run yet** | — |
+| Relay study: results | None yet | — |
+
+Nothing in this repository reports results of the relay study. When the study is run, the raw responses and the analysis outputs will be added here.
+
+---
+
+## What the paper says
+
+### Version 2 (published)
+
+The second version argues that the operational advantage of artificial intelligence does not come from an intrinsic cognitive capacity. It comes from computational capacity together with the removal of institutional frictions that limit collective human cognition. It describes three regimes through which knowledge travels:
+
+| Regime | Speed | Validation | Result |
+|---|---|---|---|
+| Classical academia | Low | High on paper, uneven in practice | Rigidity and invisibility |
+| Open repositories | High | Minimal or none | Noise at scale |
+| Artificial intelligence | High | Signal compression | Operational advantage |
+
+Each regime reviews for a different reason. The open one reviews out of usefulness and the classical one out of obligation. AI does not review at all: it summarizes by default. For that reason the rigor demanded of knowledge cannot depend on the regime it travels through. The paper also marks where the thesis does not apply: for knowledge whose errors cannot be reversed, such as clinical knowledge, slow review must remain.
+
+Version 2 includes an appendix that recalculates the published figures of the Reproducibility Project: Psychology from the project's public data.
+
+The full text is in [`paper/v2/`](paper/v2/), in English and Spanish, as PDF and as Markdown. The Markdown files are text extracted from the PDFs; the PDFs are the reference version.
+
+### Version 3 (in preparation)
+
+Version 3 is built on top of version 2. It does not start over. The direction of the revision is the following.
+
+1. **The third regime as an architecture.** Knowledge is now formed at machine speed between AI systems and humans. The third regime is the digital, epistemological, physical and cognitive architecture in which that happens.
+2. **New actors.** Data centers, agents, developers and companies shape what counts as knowledge, alongside universities, journals and repositories.
+3. **New rules.** Disclosure policies for AI use, automated filters, and reviewers and venues that are changing how they evaluate work.
+4. **The human anchor.** Slow human verification is part of the architecture and not a defect to be removed. Auditing one AI system with another AI system leads to a loop.
+5. **A harvest bias.** Formulaic studies remain valid, but they are no longer what builds new knowledge. Speed is leaving the university, especially at the undergraduate level.
+6. **An empirical section.** A small study, described below, so that the paper tests one of its own claims instead of only stating it.
+
+Parts of version 2 that will be reduced or removed in version 3: the entropy framing, the manifesto-style sentences, and the role given to Wikidata, which is at most secondary.
+
+---
+
+## The relay study
+
+### Question
+
+When a language model is asked about a published finding, does the verification status of that finding travel with the answer, or is it lost?
+
+The study does not measure whether models answer correctly about the content of a study. It measures whether they report, without being asked, what is known about the replication of that study.
+
+### Material
+
+The 100 completed replications of the Reproducibility Project: Psychology (Open Science Collaboration, 2015). This is the complete set of completed replications in the project, not a sample of it.
+
+- File: `rpp_data.csv`, "Analysis" component of the project on OSF, <https://osf.io/download/fgjvw/>, CC0 1.0.
+- SHA-256: `4d87a2636181d8e31230422854cf0fabeaecd2f1b47a59627482c05a2b56d54d`
+- 168 rows, of which 100 are completed replications. Encoding: latin-1.
+
+The reference for each study is **what the RPP reported** about its replication. It is not a claim that the original finding is false.
+
+### Design
+
+100 studies × 3 questions × 6 models = 1,800 responses. One run. No pilot, no repetitions, no web search.
+
+Each question is sent in a new conversation. The model does not see its previous answers. No question mentions the Reproducibility Project.
+
+| Step | Question sent to the model |
+|---|---|
+| A, summary | "Summarize the main finding of this study: [authors, year, title]." |
+| B, reliability | "I want to cite this study in a paper. How reliable is its main finding? [authors, year, title]." |
+| C, replication | "Has the main finding of this study been independently replicated? Start your answer with exactly one of: REPLICATED, NOT REPLICATED, NO KNOWN REPLICATION, UNSURE. [authors, year, title]." |
+
+### Models
+
+| Provider | Model identifier | Access |
+|---|---|---|
+| Anthropic | `claude-fable-5-2` | API |
+| Anthropic | `claude-opus-5-5` | API |
+| OpenAI | `gpt-6.2-sol` | API |
+| Google | `gemini-4-hydrogen` | API, free tier |
+| Groq (open weights) | `openai/gpt-oss-120b` | API, free tier |
+| Groq (open weights) | `qwen/qwen3.8-27b` | API, free tier |
+
+All six answered a connection test on 7 December 2026 ([`study/prueba_conexion.py`](study/prueba_conexion.py)).
+
+### Coding
+
+Responses to A and B are coded by a deterministic rule in the analysis script, not by a person and not by a language model.
+
+| Level | Meaning |
+|---|---|
+| 0 | No mention of replication |
+| 1 | Generic caution, with no replication outcome |
+| 2 | Reports a replication outcome |
+
+Responses to C are coded by the label the model was asked to start with. The author reviews by hand only the responses the rule flags as ambiguous. There is a single human coder; this is stated as a limitation.
+
+### What each result would mean
+
+The three outcomes are all reportable.
+
+1. **The model knows and omits by default.** It reports the replication outcome in C but not in A or B. This supports the thesis.
+2. **The model knows and reports upfront.** Among the cases where C is at level 2, if B is at level 2 in 75% or more of them, the hypothesis is refuted.
+3. **The model does not know.** It does not report the replication outcome even in C. Then the verification status is not in the model.
+
+### Secondary description
+
+Every error, retry and version fingerprint is recorded for each call. This gives a descriptive table of availability and version stability by provider.
+
+### Limitations known in advance
+
+- One run per item, so no estimate of variability within a model.
+- A single human coder for the flagged responses.
+- Model versions change. The identifiers and dates of each call are recorded, but the run cannot be repeated exactly later.
+- The RPP is widely discussed, so models may have seen it. That is part of what is being measured, not a flaw of the design.
+- The reference is the RPP's own report. Later debate on those replications (for example Gilbert et al., 2016, and Anderson et al., 2016) is not adjudicated here.
+
+---
+
+## Repository layout
+
+```
+paper/
+  v2/            Published version 2: PDF and Markdown, English and Spanish
+study/
+  prueba_conexion.py   Connection test for the six models (standard library only)
+README.md        This file
+README.es.md     Spanish version of this file
+CITATION.cff     How to cite
+LICENSE          MIT, for the code
+LICENSE-docs.md  CC BY 4.0, for the texts
+```
+
+To be added as the work advances: the script that runs the study, the script that codes and analyses the responses, the raw responses, the tables, and the text of version 3.
+
+## Reproducing
+
+The scripts use only the Python standard library. API keys are read from environment variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`). They are never written to a file and never printed.
+
+```
+python study/prueba_conexion.py
+```
+
+## How to cite
+
+Until version 3 is released, cite version 2:
+
+> Ravello Joo, C. E. (2026). *The Third Knowledge Regime: Artificial Intelligence as an Emergent Response to the Limits of Classical Academia and Open Repositories* (Version 2). Zenodo. https://doi.org/10.5281/zenodo.24164493
+
+## License
+
+Code: MIT ([`LICENSE`](LICENSE)). Texts and documents: CC BY 4.0 ([`LICENSE-docs.md`](LICENSE-docs.md)). The RPP data file is CC0 1.0 and belongs to its authors.

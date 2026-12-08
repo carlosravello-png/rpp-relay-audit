@@ -1,0 +1,22 @@
+# Claves y entorno: nunca al repositorio
+.env
+*.key
+
+# Notas internas: solo locales
+privado/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Salidas de Claude de otros proyectos
+Claude outputs/

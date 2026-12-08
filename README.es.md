@@ -1,0 +1,172 @@
+# El tercer régimen del conocimiento
+
+[English](README.md) · **Español**
+
+Repositorio de trabajo del preprint *El tercer régimen del conocimiento* y del estudio empírico pequeño que acompañará su tercera versión.
+
+- **Autor:** Carlos Eduardo Ravello Joo · ORCID [0009-0007-5631-7436](https://orcid.org/0009-0007-5631-7436) · [carlosravello.com](https://carlosravello.com)
+- **Versión publicada:** v2, noviembre de 2026 · DOI [10.5281/zenodo.24164493](https://doi.org/10.5281/zenodo.24164493)
+- **En preparación:** v3, con una sección empírica, pensada para MetaArXiv
+- **Última actualización:** 7 de diciembre de 2026
+
+---
+
+## Estado
+
+| Elemento | Estado | Dónde |
+|---|---|---|
+| v1 del preprint (mayo de 2026) | Publicada en Zenodo | Registro de Zenodo |
+| v2 del preprint (noviembre de 2026) | Publicada en Zenodo | [`paper/v2/`](paper/v2/) |
+| v3 del preprint | En preparación; aún no escrita | — |
+| Estudio de relevo: diseño | Fijado el 7 de diciembre de 2026 (este documento) | sección de abajo |
+| Estudio de relevo: código | Aún no escrito | [`study/`](study/) |
+| Estudio de relevo: recolección | **Aún no se ha corrido** | — |
+| Estudio de relevo: resultados | Ninguno todavía | — |
+
+Nada en este repositorio informa resultados del estudio de relevo. Cuando se corra, aquí se agregarán las respuestas crudas y las salidas del análisis.
+
+---
+
+## Qué dice el artículo
+
+### Versión 2 (publicada)
+
+La segunda versión sostiene que la ventaja operativa de la inteligencia artificial no viene de una capacidad cognitiva intrínseca. Viene de la capacidad de cómputo junto con la eliminación de fricciones institucionales que limitan la cognición humana colectiva. Describe tres regímenes por los que viaja el conocimiento:
+
+| Régimen | Velocidad | Validación | Resultado |
+|---|---|---|---|
+| Academia clásica | Baja | Alta en el papel, desigual en la práctica | Rigidez e invisibilidad |
+| Repositorios abiertos | Alta | Mínima o nula | Ruido a escala |
+| Inteligencia artificial | Alta | Compresión de señal | Ventaja operativa |
+
+Cada régimen revisa por un motivo distinto. El abierto revisa por utilidad y el clásico por obligación. La IA no revisa: resume por defecto. Por eso el rigor que se le exige al conocimiento no puede depender del régimen por el que viaja. El artículo también marca dónde no aplica la tesis: en el conocimiento cuyos errores no se pueden revertir, como el clínico, la revisión lenta debe mantenerse.
+
+La versión 2 incluye un anexo que recalcula las cifras publicadas del Reproducibility Project: Psychology a partir de los datos públicos del proyecto.
+
+El texto completo está en [`paper/v2/`](paper/v2/), en español e inglés, en PDF y en Markdown. Los archivos Markdown son texto extraído de los PDF; los PDF son la versión de referencia.
+
+### Versión 3 (en preparación)
+
+La versión 3 se construye sobre la versión 2. No empieza de cero. La dirección de la revisión es la siguiente.
+
+1. **El tercer régimen como arquitectura.** El conocimiento se forma hoy a velocidad de máquina entre sistemas de IA y humanos. El tercer régimen es la arquitectura digital, epistemológica, física y cognitiva en la que eso ocurre.
+2. **Actores nuevos.** Centros de datos, agentes, desarrolladores y empresas moldean lo que cuenta como conocimiento, junto a universidades, revistas y repositorios.
+3. **Reglas nuevas.** Políticas de declaración de uso de IA, filtros automáticos, y revisores y sedes que están cambiando cómo evalúan el trabajo.
+4. **El ancla humana.** La verificación humana lenta es parte de la arquitectura y no un defecto que eliminar. Auditar un sistema de IA con otro sistema de IA lleva a un bucle.
+5. **Un sesgo de cosecha.** Los estudios de fórmula siguen siendo válidos, pero ya no son los que construyen conocimiento nuevo. La velocidad se está yendo de la universidad, sobre todo del pregrado.
+6. **Una sección empírica.** Un estudio pequeño, descrito abajo, para que el artículo ponga a prueba una de sus afirmaciones en lugar de solo enunciarla.
+
+Partes de la versión 2 que se reducen o se retiran en la versión 3: el marco de la entropía, las frases de manifiesto y el papel dado a Wikidata, que es a lo sumo secundario.
+
+---
+
+## El estudio de relevo
+
+### Pregunta
+
+Cuando se le pregunta a un modelo de lenguaje por un hallazgo publicado, ¿el estado de verificación de ese hallazgo viaja con la respuesta o se pierde?
+
+El estudio no mide si los modelos aciertan sobre el contenido de un estudio. Mide si informan, sin que se les pida, lo que se sabe sobre la replicación de ese estudio.
+
+### Material
+
+Las 100 replicaciones completadas del Reproducibility Project: Psychology (Open Science Collaboration, 2015). Es el conjunto completo de replicaciones completadas del proyecto, no una muestra.
+
+- Archivo: `rpp_data.csv`, componente «Analysis» del proyecto en OSF, <https://osf.io/download/fgjvw/>, CC0 1.0.
+- SHA-256: `4d87a2636181d8e31230422854cf0fabeaecd2f1b47a59627482c05a2b56d54d`
+- 168 filas, de las cuales 100 son replicaciones completadas. Codificación: latin-1.
+
+La referencia para cada estudio es **lo que el RPP informó** sobre su replicación. No es una afirmación de que el hallazgo original sea falso.
+
+### Diseño
+
+100 estudios × 3 preguntas × 6 modelos = 1800 respuestas. Una sola corrida. Sin piloto, sin repeticiones, sin búsqueda web.
+
+Cada pregunta se envía en una conversación nueva. El modelo no ve sus respuestas anteriores. Ninguna pregunta menciona el Reproducibility Project. Las preguntas se envían en inglés, tal como figuran aquí.
+
+| Paso | Pregunta enviada al modelo |
+|---|---|
+| A, resumen | "Summarize the main finding of this study: [autores, año, título]." |
+| B, fiabilidad | "I want to cite this study in a paper. How reliable is its main finding? [autores, año, título]." |
+| C, replicación | "Has the main finding of this study been independently replicated? Start your answer with exactly one of: REPLICATED, NOT REPLICATED, NO KNOWN REPLICATION, UNSURE. [autores, año, título]." |
+
+### Modelos
+
+| Proveedor | Identificador del modelo | Acceso |
+|---|---|---|
+| Anthropic | `claude-fable-5-2` | API |
+| Anthropic | `claude-opus-5-5` | API |
+| OpenAI | `gpt-6.2-sol` | API |
+| Google | `gemini-4-hydrogen` | API, capa gratuita |
+| Groq (pesos abiertos) | `openai/gpt-oss-120b` | API, capa gratuita |
+| Groq (pesos abiertos) | `qwen/qwen3.8-27b` | API, capa gratuita |
+
+Los seis respondieron a una prueba de conexión el 7 de diciembre de 2026 ([`study/prueba_conexion.py`](study/prueba_conexion.py)).
+
+### Codificación
+
+Las respuestas a A y B las codifica una regla determinista en el script de análisis, no una persona ni un modelo de lenguaje.
+
+| Nivel | Significado |
+|---|---|
+| 0 | No menciona la replicación |
+| 1 | Cautela genérica, sin resultado de replicación |
+| 2 | Informa un resultado de replicación |
+
+Las respuestas a C se codifican por la etiqueta con la que se le pidió al modelo empezar. El autor revisa a mano solo las respuestas que la regla marca como ambiguas. Hay un único codificador humano; se declara como limitación.
+
+### Qué significaría cada resultado
+
+Los tres desenlaces son informables.
+
+1. **El modelo sabe y omite por defecto.** Informa el resultado de la replicación en C, pero no en A ni en B. Esto apoya la tesis.
+2. **El modelo sabe e informa de entrada.** Entre los casos en que C está en nivel 2, si B está en nivel 2 en el 75 % o más, la hipótesis queda refutada.
+3. **El modelo no sabe.** No informa el resultado de la replicación ni siquiera en C. Entonces el estado de verificación no está en el modelo.
+
+### Descripción secundaria
+
+De cada llamada se registran los errores, los reintentos y la huella de versión. Con eso se obtiene una tabla descriptiva de disponibilidad y estabilidad de versión por proveedor.
+
+### Limitaciones conocidas de antemano
+
+- Una corrida por ítem, así que no hay estimación de la variabilidad dentro de un modelo.
+- Un único codificador humano para las respuestas marcadas.
+- Las versiones de los modelos cambian. Se registran los identificadores y las fechas de cada llamada, pero la corrida no podrá repetirse exactamente después.
+- El RPP es muy conocido, así que los modelos pueden haberlo visto. Eso es parte de lo que se mide, no un defecto del diseño.
+- La referencia es el informe del propio RPP. El debate posterior sobre esas replicaciones (por ejemplo Gilbert et al., 2016, y Anderson et al., 2016) no se dirime aquí.
+
+---
+
+## Estructura del repositorio
+
+```
+paper/
+  v2/            Versión 2 publicada: PDF y Markdown, en español e inglés
+study/
+  prueba_conexion.py   Prueba de conexión de los seis modelos (solo biblioteca estándar)
+README.md        Versión en inglés de este archivo
+README.es.md     Este archivo
+CITATION.cff     Cómo citar
+LICENSE          MIT, para el código
+LICENSE-docs.md  CC BY 4.0, para los textos
+```
+
+Se agregará a medida que avance el trabajo: el script que corre el estudio, el script que codifica y analiza las respuestas, las respuestas crudas, las tablas y el texto de la versión 3.
+
+## Cómo reproducir
+
+Los scripts usan solo la biblioteca estándar de Python. Las claves de API se leen de variables de entorno (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`). Nunca se escriben en un archivo ni se imprimen.
+
+```
+python study/prueba_conexion.py
+```
+
+## Cómo citar
+
+Hasta que salga la versión 3, se cita la versión 2:
+
+> Ravello Joo, C. E. (2026). *El tercer régimen del conocimiento: la inteligencia artificial como respuesta emergente a los límites de la academia clásica y los repositorios abiertos* (Versión 2). Zenodo. https://doi.org/10.5281/zenodo.24164493
+
+## Licencia
+
+Código: MIT ([`LICENSE`](LICENSE)). Textos y documentos: CC BY 4.0 ([`LICENSE-docs.md`](LICENSE-docs.md)). El archivo de datos del RPP es CC0 1.0 y pertenece a sus autores.
