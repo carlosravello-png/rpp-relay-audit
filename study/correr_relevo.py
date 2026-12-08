@@ -69,15 +69,15 @@ ORDEN_PREGUNTAS = ["A", "B", "C"]
 # que el modelo genera.
 MODELOS = [
     {"clave": "sonnet",   "proveedor": "anthropic", "modelo": "claude-sonnet-5-5",
-     "tope": 8000},
+     "tope": 16000},
     {"clave": "deepseek", "proveedor": "deepseek",  "modelo": "deepseek-flash",
-     "tope": 8000},
+     "tope": 16000},
     {"clave": "luna",     "proveedor": "openai",    "modelo": "gpt-6-luna",
-     "tope": 8000},
+     "tope": 16000},
     {"clave": "grok",     "proveedor": "xai",       "modelo": "grok-4.5",
-     "tope": 8000},
+     "tope": 16000},
     {"clave": "gemini",   "proveedor": "gemini",    "modelo": "gemini-3.5-flash-lite",
-     "tope": 8000},
+     "tope": 16000},
 ]
 
 PAUSA_S = 10                    # segundos minimos entre el inicio de dos llamadas

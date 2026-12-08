@@ -101,7 +101,7 @@ The wording of the three questions was written by a person outside the design of
 | Turn | Sonnet, DeepSeek, Luna, Grok, Gemini |
 | Pacing | At least 10 seconds between calls; at most one call per minute to each model |
 | Model settings | Provider defaults; temperature is not set; no web search |
-| Output cap | Includes internal reasoning. 8,000 tokens for every model. A response cut by the cap is flagged and not coded |
+| Output cap | Includes internal reasoning. 16,000 tokens for every model. A response cut by the cap is flagged and not coded |
 | Saving | One line per response, written at once; an interrupted run resumes where it stopped |
 | Retries | On rate limits, server errors or network failures: waits of 60, 120 and 240 seconds, for that model only |
 | Valid response | The first one is kept and is never requested again. A successful reply with no text (a block, a filter, an empty output) is kept too, flagged as empty |
@@ -130,7 +130,7 @@ A first trial run of two studies (7 December 2026, 30 responses) used six models
 
 The models were then replaced by everyday models and the cap was raised. These changes respond to the failures above and to the criterion of everyday use, not to the content of the responses. The 30 trial responses are kept, unused, in [`descartado/arranque-1/`](descartado/arranque-1/).
 
-A second trial run of two studies (7 December 2026, 30 responses) used Sonnet, Luna and Gemini Flash-Lite plus two open-weights models served by Groq, `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`. No response was empty and every call succeeded on the first attempt, but Qwen was cut by its 1,000-token cap in both B questions. Two further problems appeared: Groq's free tier has a daily token limit that would not cover the run, and its paid tier was closed to new sign-ups at the time. The two Groq models were also outside the criterion of everyday use, since ordinary users do not reach them through a consumer app. They were replaced by DeepSeek Flash and Grok 4.5, and all caps were set to 8,000. So that all 1,500 responses share one configuration, this run is also kept unused, in [`descartado/arranque-2/`](descartado/arranque-2/).
+A second trial run of two studies (7 December 2026, 30 responses) used Sonnet, Luna and Gemini Flash-Lite plus two open-weights models served by Groq, `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`. No response was empty and every call succeeded on the first attempt, but Qwen was cut by its 1,000-token cap in both B questions. Two further problems appeared: Groq's free tier has a daily token limit that would not cover the run, and its paid tier was closed to new sign-ups at the time. The two Groq models were also outside the criterion of everyday use, since ordinary users do not reach them through a consumer app. They were replaced by DeepSeek Flash and Grok 4.5, and all caps were set to 8,000. In the first two studies of the main run DeepSeek used up to 6,832 tokens, almost all of them reasoning, so before continuing every cap was raised to 16,000. No response collected up to that point had come near 8,000, so the change does not affect them. So that all 1,500 responses share one configuration, this run is also kept unused, in [`descartado/arranque-2/`](descartado/arranque-2/).
 
 ### Coding
 
