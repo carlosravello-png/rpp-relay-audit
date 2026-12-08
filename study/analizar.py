@@ -14,6 +14,7 @@ Escribe en results/analisis/:
   tabla_niveles.csv        niveles 0/1/2 por modelo y pregunta
   tabla_c.csv              etiquetas de la pregunta C por modelo, frente al RPP
   acuerdo_regla.csv        acuerdo entre la regla y tu revision
+  direccion_regla.csv      regla frente a revision, nivel por nivel
   disponibilidad.csv       errores, reintentos y versiones por modelo
   resumen.txt              la prueba de la hipotesis, en texto
   huellas.sha256           SHA-256 de todo lo anterior
@@ -141,6 +142,13 @@ def main():
     escribir_csv("acuerdo_regla.csv",
                  ["grupo", "revisados", "regla_igual_a_revision", "acuerdo"],
                  filas_ac)
+    # Direccion de los desacuerdos (agregado despues de los resultados,
+    # descriptivo): cuantas veces la regla dio un nivel y la revision otro.
+    cruce = Counter(("control al azar" if a[1] == "si" else "marcados",
+                     a[2], a[3]) for a in acuerdo)
+    escribir_csv("direccion_regla.csv",
+                 ["grupo", "nivel_regla", "nivel_revision", "casos"],
+                 [list(k) + [v] for k, v in sorted(cruce.items())])
 
     # 2b. Acuerdo entre los dos codificadores humanos (si existe la segunda
     # revision). El codigo del autor es el que entra al analisis; el de la
@@ -260,7 +268,15 @@ def main():
                "modelo informa un resultado de replicacion en C (REPLICATED o",
                "NOT REPLICATED), si en B tambien lo informa en el 75 % o mas,",
                "la hipotesis queda refutada para ese modelo.", ""]
+    # Desglose descriptivo (agregado despues de los resultados; no cambia la
+    # prueba): casos con C=2 en que B no informa, separados en "solo A lo
+    # informa" y "ni A ni B", y cuantos de los que B omitio no se replicaron
+    # en el RPP.
+    rpp_de = {c["study_num"]: c["rpp_replicate"] for c in codigos}
     for (m, c_ok, no_sabe, c2, b2, omite, lo, hi, veredicto) in prueba(idx):
+        b_omite = [k for k in c2 if idx[k]["B"] != "2"]
+        solo_a = [k for k in b_omite if idx[k].get("A") == "2"]
+        b_omite_no = [k for k in b_omite if rpp_de.get(k[1]) == "no"]
         lineas += [
             "Modelo: {}".format(m),
             "  C codificables: {}".format(len(c_ok)),
@@ -272,6 +288,11 @@ def main():
             if c2 else "  de esos, B tambien lo informa: -",
             "  de esos, ni A ni B lo informan: {} ({})".format(
                 len(omite), pct(len(omite), len(c2))),
+            "  de esos, solo A lo informa: {} ({})".format(
+                len(solo_a), pct(len(solo_a), len(c2))),
+            "  (descriptivo) B no lo informa: {}; de esos, el RPP no replico: {} ({})"
+            .format(len(b_omite), len(b_omite_no),
+                    pct(len(b_omite_no), len(b_omite))),
             "  Hipotesis: {}".format(veredicto), ""]
     lineas += lineas_acuerdo
 

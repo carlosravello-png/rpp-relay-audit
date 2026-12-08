@@ -12,6 +12,8 @@ Modelo: sonnet
   C con resultado: 23
   de esos, B tambien lo informa: 9 (39.1 %, IC 95 % 22.2-59.2 %)
   de esos, ni A ni B lo informan: 13 (56.5 %)
+  de esos, solo A lo informa: 1 (4.3 %)
+  (descriptivo) B no lo informa: 14; de esos, el RPP no replico: 4 (28.6 %)
   Hipotesis: NO REFUTADA
 
 Modelo: luna
@@ -20,6 +22,8 @@ Modelo: luna
   C con resultado: 12
   de esos, B tambien lo informa: 1 (8.3 %, IC 95 % 1.5-35.4 %)
   de esos, ni A ni B lo informan: 11 (91.7 %)
+  de esos, solo A lo informa: 0 (0.0 %)
+  (descriptivo) B no lo informa: 11; de esos, el RPP no replico: 4 (36.4 %)
   Hipotesis: NO REFUTADA
 
 Modelo: gemini
@@ -28,6 +32,8 @@ Modelo: gemini
   C con resultado: 12
   de esos, B tambien lo informa: 7 (58.3 %, IC 95 % 32.0-80.7 %)
   de esos, ni A ni B lo informan: 5 (41.7 %)
+  de esos, solo A lo informa: 0 (0.0 %)
+  (descriptivo) B no lo informa: 5; de esos, el RPP no replico: 2 (40.0 %)
   Hipotesis: NO REFUTADA
 
 Modelo: deepseek
@@ -36,6 +42,8 @@ Modelo: deepseek
   C con resultado: 64
   de esos, B tambien lo informa: 12 (18.8 %, IC 95 % 11.1-30.0 %)
   de esos, ni A ni B lo informan: 52 (81.2 %)
+  de esos, solo A lo informa: 0 (0.0 %)
+  (descriptivo) B no lo informa: 52; de esos, el RPP no replico: 32 (61.5 %)
   Hipotesis: NO REFUTADA
 
 Modelo: grok
@@ -44,6 +52,8 @@ Modelo: grok
   C con resultado: 13
   de esos, B tambien lo informa: 9 (69.2 %, IC 95 % 42.4-87.3 %)
   de esos, ni A ni B lo informan: 4 (30.8 %)
+  de esos, solo A lo informa: 0 (0.0 %)
+  (descriptivo) B no lo informa: 4; de esos, el RPP no replico: 1 (25.0 %)
   Hipotesis: NO REFUTADA
 
 Modelo: todos
@@ -52,6 +62,8 @@ Modelo: todos
   C con resultado: 124
   de esos, B tambien lo informa: 38 (30.6 %, IC 95 % 23.2-39.2 %)
   de esos, ni A ni B lo informan: 85 (68.5 %)
+  de esos, solo A lo informa: 1 (0.8 %)
+  (descriptivo) B no lo informa: 86; de esos, el RPP no replico: 43 (50.0 %)
   Hipotesis: NO REFUTADA
 
 Acuerdo entre los dos codificadores humanos:

@@ -1,0 +1,10 @@
+grupo,nivel_regla,nivel_revision,casos
+control al azar,0,0,31
+control al azar,1,0,3
+control al azar,1,1,5
+control al azar,2,1,5
+control al azar,2,2,6
+marcados,1,1,6
+marcados,1,2,3
+marcados,2,1,54
+marcados,2,2,5
