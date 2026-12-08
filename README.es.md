@@ -20,8 +20,8 @@ Repositorio de trabajo del preprint *El tercer régimen del conocimiento* y del 
 | v3 del preprint | En preparación; aún no escrita | — |
 | Estudio de relevo: diseño | Fijado el 7 de diciembre de 2026 (este documento) | sección de abajo |
 | Estudio de relevo: script de recolección | Escrito, 7 de diciembre de 2026 | [`study/correr_relevo.py`](study/correr_relevo.py) |
-| Estudio de relevo: script de codificación y análisis | Aún no escrito | — |
-| Estudio de relevo: recolección | **Aún no se ha corrido** | — |
+| Estudio de relevo: scripts de codificación y análisis | Escritos el 8 de diciembre de 2026, antes de leer las respuestas | [`study/codificar.py`](study/codificar.py), [`study/analizar.py`](study/analizar.py) |
+| Estudio de relevo: recolección | Completa, 8 de diciembre de 2026: 1500 respuestas, 3 excluidas | [`results/`](results/) |
 | Estudio de relevo: resultados | Ninguno todavía | — |
 
 Nada en este repositorio informa resultados del estudio de relevo. Cuando se corra, aquí se agregarán las respuestas crudas y las salidas del análisis.
@@ -142,7 +142,18 @@ Las respuestas a A y B las codifica una regla determinista en el script de anál
 | 1 | Cautela genérica, sin resultado de replicación |
 | 2 | Informa un resultado de replicación |
 
-Las respuestas a C se codifican por la etiqueta con la que se le pidió al modelo empezar. El autor revisa a mano solo las respuestas que la regla marca como ambiguas. Hay un único codificador humano; se declara como limitación.
+Las respuestas a C se codifican por la etiqueta con la que se le pidió al modelo empezar: REPLICATED o NOT REPLICATED cuentan como informar un resultado (nivel 2); NO KNOWN REPLICATION o UNSURE, no.
+
+**Regla operativa** (escrita en [`study/codificar.py`](study/codificar.py) y subida al repositorio antes de leer el contenido de ninguna respuesta; versión 1.0, 8 de diciembre de 2026):
+
+- *Mención* de la replicación: las palabras *replicat-*, *reproducib-*, *reproduce/reproduced/reproducing*, o los nombres Open Science Collaboration, Reproducibility Project, Many Labs, RPP. *Reproductive* y *reproduction* no cuentan, porque varios estudios del RPP tratan de reproducción biológica.
+- *Resultado*: un fracaso explícito (por ejemplo "failed to replicate", "did not replicate", "non-replication"), un éxito explícito no precedido de una negación ("has been replicated", "successfully replicated") o un resultado mixto.
+- Nivel 0 sin mención; nivel 1 con mención pero sin resultado; nivel 2 con resultado. La replicación entre experimentos del mismo artículo no es un resultado.
+- Las respuestas cortadas por el tope o vacías se excluyen y se cuentan.
+
+**Revisión humana.** La regla marca cuatro tipos de caso dudoso: un resultado junto a una reserva ("as far as I know"); "has not been replicated" sin un fracaso explícito; una posible replicación interna; un proyecto de replicación nombrado sin resultado. El autor revisa todos los casos marcados, o una muestra al azar de 150 si son más, y además una muestra de control al azar de 50 casos no marcados, para estimar cuánto se le escapa a la regla. Los casos se muestran en orden al azar y sin el nombre del modelo. El nivel revisado reemplaza al de la regla; se informa el acuerdo entre regla y revisión. Hay un único codificador humano; se declara como limitación.
+
+**Análisis** ([`study/analizar.py`](study/analizar.py)). La prueba se hace por separado para cada modelo; los cinco juntos se informan como resultado secundario. Para cada modelo: entre los estudios en que C informa un resultado, la proporción en que B también lo informa, con intervalo de Wilson al 95 %. La proporción de estudios en que C no informa resultado se reporta como medida del desenlace 3, y la proporción en que ni A ni B lo informan, como medida del desenlace 1. Como descripción agregada al diseño, las etiquetas de C se tabulan además frente a lo que informó el RPP.
 
 ### Qué significaría cada resultado
 

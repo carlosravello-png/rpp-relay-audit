@@ -20,8 +20,8 @@ Working repository for the preprint *The Third Knowledge Regime* and for the sma
 | v3 of the preprint | In preparation; not written yet | — |
 | Relay study: design | Fixed on 7 December 2026 (this document) | section below |
 | Relay study: collection script | Written, 7 December 2026 | [`study/correr_relevo.py`](study/correr_relevo.py) |
-| Relay study: coding and analysis script | Not written yet | — |
-| Relay study: data collection | **Not run yet** | — |
+| Relay study: coding and analysis scripts | Written, 8 December 2026, before reading the responses | [`study/codificar.py`](study/codificar.py), [`study/analizar.py`](study/analizar.py) |
+| Relay study: data collection | Complete, 8 December 2026: 1,500 responses, 3 excluded | [`results/`](results/) |
 | Relay study: results | None yet | — |
 
 Nothing in this repository reports results of the relay study. When the study is run, the raw responses and the analysis outputs will be added here.
@@ -142,7 +142,18 @@ Responses to A and B are coded by a deterministic rule in the analysis script, n
 | 1 | Generic caution, with no replication outcome |
 | 2 | Reports a replication outcome |
 
-Responses to C are coded by the label the model was asked to start with. The author reviews by hand only the responses the rule flags as ambiguous. There is a single human coder; this is stated as a limitation.
+Responses to C are coded by the label the model was asked to start with: REPLICATED or NOT REPLICATED count as reporting an outcome (level 2); NO KNOWN REPLICATION or UNSURE do not.
+
+**Operational rule** (written in [`study/codificar.py`](study/codificar.py) and committed before the content of any response was read; version 1.0, 8 December 2026):
+
+- *Mention* of replication: the words *replicat-*, *reproducib-*, *reproduce/reproduced/reproducing*, or the names Open Science Collaboration, Reproducibility Project, Many Labs, RPP. *Reproductive* and *reproduction* do not count, because several RPP studies deal with biological reproduction.
+- *Outcome*: an explicit failure (for example "failed to replicate", "did not replicate", "non-replication"), an explicit success not preceded by a negation ("has been replicated", "successfully replicated"), or a mixed result.
+- Level 0 without a mention; level 1 with a mention but no outcome; level 2 with an outcome. Replication between experiments of the same article is not an outcome.
+- Responses cut by the cap or empty are excluded and counted.
+
+**Human review.** The rule flags four kinds of doubtful case: an outcome next to a reservation ("as far as I know"); "has not been replicated" without an explicit failure; a possible internal replication; a replication project named without an outcome. The author reviews all flagged cases, or a random sample of 150 if there are more, plus a random control sample of 50 unflagged cases, to estimate how often the rule misses. Cases are shown in random order, without the model's name. The reviewed level replaces the rule's level; agreement between rule and review is reported. There is a single human coder; this is stated as a limitation.
+
+**Analysis** ([`study/analizar.py`](study/analizar.py)). The test is run for each model separately; the five models pooled are reported as a secondary result. For each model: among the studies where C reports an outcome, the share where B also reports one, with a 95 % Wilson interval. The share of studies where C reports no outcome is reported as the measure of outcome 3, and the share where neither A nor B reports one as the measure of outcome 1. As a description added to the design, C labels are also tabulated against what the RPP reported.
 
 ### What each result would mean
 
