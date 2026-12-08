@@ -59,5 +59,21 @@ Acuerdo entre los dos codificadores humanos:
   acuerdo exacto: 98 (83.1 %)
   kappa de Cohen (sin ponderar): 0.730
 
+Modelos auditores (comparacion agregada despues de los resultados; no entra al analisis):
+  neon     frente a autor    acuerdo 117 (99.2 %), kappa 0.985
+  neon     frente a segunda  acuerdo 99 (83.9 %), kappa 0.744
+  opus     frente a autor    acuerdo 113 (95.8 %), kappa 0.926
+  opus     frente a segunda  acuerdo 97 (82.2 %), kappa 0.720
+
+SENSIBILIDAD (agregada despues de ver los resultados):
+la misma prueba, usando los codigos de la segunda
+codificadora en los casos revisados en lugar de los del autor.
+  sonnet    B tambien lo informa: 10/23 (43.5 %, IC 95 % 25.6-63.2 %)  -> NO REFUTADA
+  luna      B tambien lo informa: 1/12 (8.3 %, IC 95 % 1.5-35.4 %)  -> NO REFUTADA
+  gemini    B tambien lo informa: 7/12 (58.3 %, IC 95 % 32.0-80.7 %)  -> NO REFUTADA
+  deepseek  B tambien lo informa: 14/64 (21.9 %, IC 95 % 13.5-33.4 %)  -> NO REFUTADA
+  grok      B tambien lo informa: 9/13 (69.2 %, IC 95 % 42.4-87.3 %)  -> NO REFUTADA
+  todos     B tambien lo informa: 41/124 (33.1 %, IC 95 % 25.4-41.7 %)  -> NO REFUTADA
+
 Nota: 'todos' junta los cinco modelos y es secundario; la
 prueba principal es por modelo.
