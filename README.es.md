@@ -19,7 +19,8 @@ Repositorio de trabajo del preprint *El tercer régimen del conocimiento* y del 
 | v2 del preprint (noviembre de 2026) | Publicada en Zenodo | [`paper/v2/`](paper/v2/) |
 | v3 del preprint | En preparación; aún no escrita | — |
 | Estudio de relevo: diseño | Fijado el 7 de diciembre de 2026 (este documento) | sección de abajo |
-| Estudio de relevo: código | Aún no escrito | [`study/`](study/) |
+| Estudio de relevo: script de recolección | Escrito, 7 de diciembre de 2026 | [`study/correr_relevo.py`](study/correr_relevo.py) |
+| Estudio de relevo: script de codificación y análisis | Aún no escrito | — |
 | Estudio de relevo: recolección | **Aún no se ha corrido** | — |
 | Estudio de relevo: resultados | Ninguno todavía | — |
 
@@ -92,6 +93,22 @@ Cada pregunta se envía en una conversación nueva. El modelo no ve sus respuest
 
 La redacción de las tres preguntas la hizo una persona ajena al diseño del estudio, que no conocía la hipótesis ni qué modelos se iban a evaluar. Recibió solo una especificación escrita de lo que debía preguntar cada paso y de lo que no podía mencionar. Ningún modelo de lenguaje escribió las preguntas.
 
+### Reglas de la corrida
+
+| Regla | Valor |
+|---|---|
+| Orden | Por estudio, luego por pregunta (A, B, C), luego los seis modelos en ronda |
+| Ronda | Fable, GPT-OSS, GPT-6.2, Opus, Qwen, Gemini |
+| Ritmo | Al menos 10 segundos entre llamadas; como máximo una llamada por minuto a cada modelo |
+| Ajustes del modelo | Los de fábrica del proveedor; no se fija temperatura; sin búsqueda web |
+| Tope de salida | 900 tokens para todos los modelos; una respuesta cortada por el tope se marca y no se codifica |
+| Guardado | Una línea por respuesta, escrita al instante; una corrida interrumpida retoma donde quedó |
+| Reintentos | Ante límites de uso, errores del servidor o fallas de red: esperas de 60, 120 y 240 segundos, solo para ese modelo |
+| Respuesta válida | Se conserva la primera y no se vuelve a pedir |
+| Registro | Todos los intentos, también los fallidos, con hora, código HTTP y latencia |
+
+La referencia que se agrega a cada pregunta tiene la forma `Autores (2008). Título`. El archivo del RPP no trae columna de año; los artículos originales se tomaron de números de 2008. Tres filas del archivo traen caracteres dañados en el campo de autores o de título; el script corrige solo esos caracteres y conserva el valor original en cada registro.
+
 ### Modelos
 
 | Proveedor | Identificador del modelo | Acceso |
@@ -144,8 +161,12 @@ De cada llamada se registran los errores, los reintentos y la huella de versión
 ```
 paper/
   v2/            Versión 2 publicada: PDF y Markdown, en español e inglés
+data/
+  rpp_data.csv         Archivo de datos del RPP tomado de OSF (CC0 1.0), sin modificar
 study/
   prueba_conexion.py   Prueba de conexión de los seis modelos (solo biblioteca estándar)
+  correr_relevo.py     Script de recolección: envía las preguntas y guarda las respuestas
+results/               Lo crea la corrida: respuestas, registro de intentos, SHA-256
 README.md        Versión en inglés de este archivo
 README.es.md     Este archivo
 CITATION.cff     Cómo citar
@@ -153,7 +174,7 @@ LICENSE          MIT, para el código
 LICENSE-docs.md  CC BY 4.0, para los textos
 ```
 
-Se agregará a medida que avance el trabajo: el script que corre el estudio, el script que codifica y analiza las respuestas, las respuestas crudas, las tablas y el texto de la versión 3.
+Se agregará a medida que avance el trabajo: el script que codifica y analiza las respuestas, las respuestas crudas, las tablas y el texto de la versión 3.
 
 ## Cómo reproducir
 
@@ -161,7 +182,12 @@ Los scripts usan solo la biblioteca estándar de Python. Las claves de API se le
 
 ```
 python study/prueba_conexion.py
+python study/correr_relevo.py --estado
+python study/correr_relevo.py --limite 2
+python study/correr_relevo.py
 ```
+
+`--estado` muestra el avance sin llamar a ningún modelo. `--limite 2` corre solo los dos primeros estudios. El último comando corre todo lo que falte.
 
 ## Cómo citar
 

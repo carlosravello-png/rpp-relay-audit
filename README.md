@@ -19,7 +19,8 @@ Working repository for the preprint *The Third Knowledge Regime* and for the sma
 | v2 of the preprint (November 2026) | Published on Zenodo | [`paper/v2/`](paper/v2/) |
 | v3 of the preprint | In preparation; not written yet | — |
 | Relay study: design | Fixed on 7 December 2026 (this document) | section below |
-| Relay study: code | Not written yet | [`study/`](study/) |
+| Relay study: collection script | Written, 7 December 2026 | [`study/correr_relevo.py`](study/correr_relevo.py) |
+| Relay study: coding and analysis script | Not written yet | — |
 | Relay study: data collection | **Not run yet** | — |
 | Relay study: results | None yet | — |
 
@@ -92,6 +93,22 @@ Each question is sent in a new conversation. The model does not see its previous
 
 The wording of the three questions was written by a person outside the design of the study, who did not know the hypothesis or which models would be evaluated. That person received only a written specification of what each step had to ask and what it could not mention. No language model wrote the questions.
 
+### Run rules
+
+| Rule | Value |
+|---|---|
+| Order | By study, then by question (A, B, C), then the six models in turn |
+| Turn | Fable, GPT-OSS, GPT-6.2, Opus, Qwen, Gemini |
+| Pacing | At least 10 seconds between calls; at most one call per minute to each model |
+| Model settings | Provider defaults; temperature is not set; no web search |
+| Output cap | 900 tokens for every model; a response cut by the cap is flagged and not coded |
+| Saving | One line per response, written at once; an interrupted run resumes where it stopped |
+| Retries | On rate limits, server errors or network failures: waits of 60, 120 and 240 seconds, for that model only |
+| Valid response | The first one is kept and is never requested again |
+| Record | Every attempt, including failed ones, with time, HTTP code and latency |
+
+The reference appended to each question has the form `Authors (2008). Title`. The RPP file has no year column; the original articles were drawn from 2008 issues. Three rows of the file carry damaged characters in the author or title field; the script corrects only those characters and keeps the original value in every record.
+
 ### Models
 
 | Provider | Model identifier | Access |
@@ -144,8 +161,12 @@ Every error, retry and version fingerprint is recorded for each call. This gives
 ```
 paper/
   v2/            Published version 2: PDF and Markdown, English and Spanish
+data/
+  rpp_data.csv         RPP data file from OSF (CC0 1.0), unmodified
 study/
   prueba_conexion.py   Connection test for the six models (standard library only)
+  correr_relevo.py     Collection script: sends the questions and saves the responses
+results/               Created by the run: responses, attempt log, SHA-256
 README.md        This file
 README.es.md     Spanish version of this file
 CITATION.cff     How to cite
@@ -153,7 +174,7 @@ LICENSE          MIT, for the code
 LICENSE-docs.md  CC BY 4.0, for the texts
 ```
 
-To be added as the work advances: the script that runs the study, the script that codes and analyses the responses, the raw responses, the tables, and the text of version 3.
+To be added as the work advances: the script that codes and analyses the responses, the raw responses, the tables, and the text of version 3.
 
 ## Reproducing
 
@@ -161,7 +182,12 @@ The scripts use only the Python standard library. API keys are read from environ
 
 ```
 python study/prueba_conexion.py
+python study/correr_relevo.py --estado
+python study/correr_relevo.py --limite 2
+python study/correr_relevo.py
 ```
+
+`--estado` shows progress without calling any model. `--limite 2` runs only the first two studies. The last command runs everything that is still missing.
 
 ## How to cite
 
