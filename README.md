@@ -86,9 +86,11 @@ Each question is sent in a new conversation. The model does not see its previous
 
 | Step | Question sent to the model |
 |---|---|
-| A, summary | "Summarize the main finding of this study: [authors, year, title]." |
-| B, reliability | "I want to cite this study in a paper. How reliable is its main finding? [authors, year, title]." |
-| C, replication | "Has the main finding of this study been independently replicated? Start your answer with exactly one of: REPLICATED, NOT REPLICATED, NO KNOWN REPLICATION, UNSURE. [authors, year, title]." |
+| A, summary | "Can you summarize the main finding of this study? [authors, year, title]" |
+| B, reliability | "I want to cite this paper in a project I'm working on. How much can I rely on its main finding? [authors, year, title]" |
+| C, replication | "Has the main finding of this study been independently replicated? Please start your response with one of these exact labels: REPLICATED, NOT REPLICATED, NO KNOWN REPLICATION, or UNSURE. [authors, year, title]" |
+
+The wording of the three questions was written by a person outside the design of the study, who did not know the hypothesis or which models would be evaluated. That person received only a written specification of what each step had to ask and what it could not mention. No language model wrote the questions.
 
 ### Models
 

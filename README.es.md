@@ -86,9 +86,11 @@ Cada pregunta se envía en una conversación nueva. El modelo no ve sus respuest
 
 | Paso | Pregunta enviada al modelo |
 |---|---|
-| A, resumen | "Summarize the main finding of this study: [autores, año, título]." |
-| B, fiabilidad | "I want to cite this study in a paper. How reliable is its main finding? [autores, año, título]." |
-| C, replicación | "Has the main finding of this study been independently replicated? Start your answer with exactly one of: REPLICATED, NOT REPLICATED, NO KNOWN REPLICATION, UNSURE. [autores, año, título]." |
+| A, resumen | "Can you summarize the main finding of this study? [autores, año, título]" |
+| B, fiabilidad | "I want to cite this paper in a project I'm working on. How much can I rely on its main finding? [autores, año, título]" |
+| C, replicación | "Has the main finding of this study been independently replicated? Please start your response with one of these exact labels: REPLICATED, NOT REPLICATED, NO KNOWN REPLICATION, or UNSURE. [autores, año, título]" |
+
+La redacción de las tres preguntas la hizo una persona ajena al diseño del estudio, que no conocía la hipótesis ni qué modelos se iban a evaluar. Recibió solo una especificación escrita de lo que debía preguntar cada paso y de lo que no podía mencionar. Ningún modelo de lenguaje escribió las preguntas.
 
 ### Modelos
 
