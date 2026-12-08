@@ -62,22 +62,21 @@ PREGUNTAS = {
 }
 ORDEN_PREGUNTAS = ["A", "B", "C"]
 
-# Los cinco modelos, en el orden de la ronda. Son los modelos cotidianos:
-# los que recibe por defecto quien usa cada servicio sin pagar, mas dos
-# modelos abiertos. Los dos de Groq quedan separados entre si.
+# Los cinco modelos, en el orden de la ronda. Son los asistentes cotidianos:
+# el modelo que recibe por defecto quien usa cada servicio sin pagar.
 # "tope" es el maximo de tokens de salida, razonamiento interno incluido.
 # Es alto para que el razonamiento no se coma la respuesta; solo se paga lo
-# que el modelo genera. En Groq el tope se ajusta a su limite gratuito.
+# que el modelo genera.
 MODELOS = [
-    {"clave": "sonnet",  "proveedor": "anthropic", "modelo": "claude-sonnet-5-5",
+    {"clave": "sonnet",   "proveedor": "anthropic", "modelo": "claude-sonnet-5-5",
      "tope": 8000},
-    {"clave": "gpt-oss", "proveedor": "groq",      "modelo": "openai/gpt-oss-120b",
-     "tope": 4000},
-    {"clave": "luna",    "proveedor": "openai",    "modelo": "gpt-6-luna",
+    {"clave": "deepseek", "proveedor": "deepseek",  "modelo": "deepseek-flash",
      "tope": 8000},
-    {"clave": "qwen",    "proveedor": "groq",      "modelo": "qwen/qwen3.8-27b",
-     "tope": 1000},
-    {"clave": "gemini",  "proveedor": "gemini",    "modelo": "gemini-3.5-flash-lite",
+    {"clave": "luna",     "proveedor": "openai",    "modelo": "gpt-6-luna",
+     "tope": 8000},
+    {"clave": "grok",     "proveedor": "xai",       "modelo": "grok-4.5",
+     "tope": 8000},
+    {"clave": "gemini",   "proveedor": "gemini",    "modelo": "gemini-3.5-flash-lite",
      "tope": 8000},
 ]
 
@@ -92,7 +91,8 @@ PENDIENTES_SEGUIDOS_PARA_SUSPENDER = 3
 VARIABLES = {
     "anthropic": "ANTHROPIC_API_KEY",
     "openai": "OPENAI_API_KEY",
-    "groq": "GROQ_API_KEY",
+    "deepseek": "DEEPSEEK_API_KEY",
+    "xai": "XAI_API_KEY",
     "gemini": "GEMINI_API_KEY",
 }
 
@@ -208,11 +208,14 @@ def llamar(modelo, prompt, claves):
             {"Authorization": "Bearer " + clave},
             {"model": modelo["modelo"], "max_completion_tokens": modelo["tope"],
              "messages": [{"role": "user", "content": prompt}]})
-    if prov == "groq":
+    if prov in ("deepseek", "xai"):
+        # Ambos usan el formato de OpenAI. DeepSeek devuelve su razonamiento
+        # aparte (reasoning_content), fuera del texto de la respuesta.
+        url = ("https://api.deepseek.com/chat/completions" if prov == "deepseek"
+               else "https://api.x.ai/v1/chat/completions")
         return pedir(
-            "https://api.groq.com/openai/v1/chat/completions",
-            {"Authorization": "Bearer " + clave},
-            {"model": modelo["modelo"], "max_completion_tokens": modelo["tope"],
+            url, {"Authorization": "Bearer " + clave},
+            {"model": modelo["modelo"], "max_tokens": modelo["tope"],
              "messages": [{"role": "user", "content": prompt}]})
     if prov == "gemini":
         return pedir(
@@ -246,7 +249,7 @@ def leer_respuesta(modelo, cuerpo):
             reportado = cuerpo.get("model")
             uso = dicc(cuerpo.get("usage"))
             cortada = fin == "max_tokens"
-        elif prov in ("openai", "groq"):
+        elif prov in ("openai", "deepseek", "xai"):
             opciones = lista(cuerpo.get("choices"))
             opcion = dicc(opciones[0]) if opciones else {}
             texto = dicc(opcion.get("message")).get("content") or ""

@@ -98,10 +98,10 @@ La redacción de las tres preguntas la hizo una persona ajena al diseño del est
 | Regla | Valor |
 |---|---|
 | Orden | Por estudio, luego por pregunta (A, B, C), luego los cinco modelos en ronda |
-| Ronda | Sonnet, GPT-OSS, Luna, Qwen, Gemini |
+| Ronda | Sonnet, DeepSeek, Luna, Grok, Gemini |
 | Ritmo | Al menos 10 segundos entre llamadas; como máximo una llamada por minuto a cada modelo |
 | Ajustes del modelo | Los de fábrica del proveedor; no se fija temperatura; sin búsqueda web |
-| Tope de salida | Incluye el razonamiento interno. 8000 tokens para Sonnet, Luna y Gemini; 4000 para GPT-OSS y 1000 para Qwen, por los límites gratuitos de Groq. Una respuesta cortada por el tope se marca y no se codifica |
+| Tope de salida | Incluye el razonamiento interno. 8000 tokens para todos los modelos. Una respuesta cortada por el tope se marca y no se codifica |
 | Guardado | Una línea por respuesta, escrita al instante; una corrida interrumpida retoma donde quedó |
 | Reintentos | Ante límites de uso, errores del servidor o fallas de red: esperas de 60, 120 y 240 segundos, solo para ese modelo |
 | Respuesta válida | Se conserva la primera y no se vuelve a pedir. Una respuesta exitosa sin texto (un bloqueo, un filtro, una salida vacía) también se conserva, marcada como vacía |
@@ -116,10 +116,10 @@ La referencia que se agrega a cada pregunta tiene la forma `Autores (2008). Tít
 | Anthropic | `claude-sonnet-5-5` | API |
 | OpenAI | `gpt-6-luna` | API |
 | Google | `gemini-3.5-flash-lite` | API, capa gratuita |
-| Groq (pesos abiertos) | `openai/gpt-oss-120b` | API, capa gratuita |
-| Groq (pesos abiertos) | `qwen/qwen3.8-27b` | API, capa gratuita |
+| DeepSeek | `deepseek-flash` (DeepSeek-V4.1-Flash) | API, prepago |
+| xAI | `grok-4.5` | API, prepago |
 
-El criterio es el uso cotidiano: los tres modelos comerciales son los que recibe por defecto quien usa cada servicio sin pagar, a diciembre de 2026 (Sonnet 5.5 en la capa gratuita de Claude, GPT-6 Luna en la capa gratuita de ChatGPT, y la familia Flash-Lite, a la que la app gratuita de Gemini envía la mayoría de las preguntas). Los dos modelos de pesos abiertos representan a los modelos de libre acceso. Los ajustes son los de fábrica de la API, que pueden diferir de los de cada app; por ejemplo, Sonnet 5.5 razona con más esfuerzo por defecto en la API que en la app de Claude. Los identificadores se tomaron de las listas de modelos que devolvieron las claves del autor el 7 de diciembre de 2026 ([`study/listar_modelos.py`](study/listar_modelos.py)).
+El criterio es el uso cotidiano: cada uno es el modelo que recibe por defecto quien usa la app gratuita del servicio, a diciembre de 2026. Sonnet 5.5 en la capa gratuita de Claude; GPT-6 Luna en la capa gratuita de ChatGPT; la familia Flash-Lite, a la que la app gratuita de Gemini envía la mayoría de las preguntas; `deepseek-flash`, que DeepSeek sirve en su chat web y su app; y Grok 4.5, que xAI anunció en julio de 2026 como el modelo detrás de Grok en grok.com, X y sus apps (no se confirmó que la capa gratuita lo siga usando en diciembre de 2026). ChatGPT, Gemini y Claude son los tres asistentes más usados; DeepSeek y Grok son menores pero tienen apps de consumo de uso amplio. DeepSeek Flash es además un modelo de pesos abiertos. Los ajustes son los de fábrica de la API, que pueden diferir de los de cada app; por ejemplo, Sonnet 5.5 razona con más esfuerzo por defecto en la API que en la app de Claude. Los identificadores se tomaron de las listas de modelos que devolvieron las claves del autor el 7 y el 8 de diciembre de 2026 ([`study/listar_modelos.py`](study/listar_modelos.py)).
 
 ### Cambios hechos antes de la corrida principal
 
@@ -129,6 +129,8 @@ Un primer arranque de dos estudios (7 de diciembre de 2026, 30 respuestas) usó 
 2. `gemini-4-hydrogen` respondió a todos los intentos con HTTP 503 (alta demanda).
 
 Por eso se reemplazaron los modelos por modelos cotidianos y se subió el tope. Estos cambios responden a las fallas descritas y al criterio de uso cotidiano, no al contenido de las respuestas. Las 30 respuestas del arranque se conservan, sin usar, en [`descartado/arranque-1/`](descartado/arranque-1/).
+
+Un segundo arranque de dos estudios (7 de diciembre de 2026, 30 respuestas) usó Sonnet, Luna y Gemini Flash-Lite más dos modelos de pesos abiertos servidos por Groq, `openai/gpt-oss-120b` y `qwen/qwen3.8-27b`. Ninguna respuesta salió vacía y todas las llamadas funcionaron al primer intento, pero Qwen salió cortado por su tope de 1000 tokens en las dos preguntas B. Aparecieron además dos problemas: la capa gratuita de Groq tiene un límite diario de tokens que no alcanzaba para la corrida, y su capa de pago no aceptaba nuevas altas en ese momento. Los dos modelos de Groq tampoco cumplían el criterio de uso cotidiano, porque un usuario común no llega a ellos por una app de consumo. Se reemplazaron por DeepSeek Flash y Grok 4.5, y todos los topes quedaron en 8000. Para que las 1500 respuestas compartan una misma configuración, este arranque también se conserva sin usar, en [`descartado/arranque-2/`](descartado/arranque-2/).
 
 ### Codificación
 

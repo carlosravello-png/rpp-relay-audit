@@ -98,10 +98,10 @@ The wording of the three questions was written by a person outside the design of
 | Rule | Value |
 |---|---|
 | Order | By study, then by question (A, B, C), then the five models in turn |
-| Turn | Sonnet, GPT-OSS, Luna, Qwen, Gemini |
+| Turn | Sonnet, DeepSeek, Luna, Grok, Gemini |
 | Pacing | At least 10 seconds between calls; at most one call per minute to each model |
 | Model settings | Provider defaults; temperature is not set; no web search |
-| Output cap | Includes internal reasoning. 8,000 tokens for Sonnet, Luna and Gemini; 4,000 for GPT-OSS and 1,000 for Qwen, set by their free-tier limits on Groq. A response cut by the cap is flagged and not coded |
+| Output cap | Includes internal reasoning. 8,000 tokens for every model. A response cut by the cap is flagged and not coded |
 | Saving | One line per response, written at once; an interrupted run resumes where it stopped |
 | Retries | On rate limits, server errors or network failures: waits of 60, 120 and 240 seconds, for that model only |
 | Valid response | The first one is kept and is never requested again. A successful reply with no text (a block, a filter, an empty output) is kept too, flagged as empty |
@@ -116,10 +116,10 @@ The reference appended to each question has the form `Authors (2008). Title`. Th
 | Anthropic | `claude-sonnet-5-5` | API |
 | OpenAI | `gpt-6-luna` | API |
 | Google | `gemini-3.5-flash-lite` | API, free tier |
-| Groq (open weights) | `openai/gpt-oss-120b` | API, free tier |
-| Groq (open weights) | `qwen/qwen3.8-27b` | API, free tier |
+| DeepSeek | `deepseek-flash` (DeepSeek-V4.1-Flash) | API, prepaid |
+| xAI | `grok-4.5` | API, prepaid |
 
-The criterion is everyday use: the three commercial models are the ones a person gets by default without paying, as of December 2026 (Sonnet 5.5 in the free tier of Claude, GPT-6 Luna in the free tier of ChatGPT, and the Flash-Lite family, to which the free Gemini app sends most prompts). The two open-weights models represent freely available models. Model settings are the API defaults, which can differ from the defaults of each consumer app; for example, Sonnet 5.5 uses a higher reasoning effort by default in the API than in the Claude app. The identifiers were taken from the model lists that the author's keys returned on 7 December 2026 ([`study/listar_modelos.py`](study/listar_modelos.py)).
+The criterion is everyday use: each is the model a person gets by default in the free consumer app of the service, as of December 2026. Sonnet 5.5 in the free tier of Claude; GPT-6 Luna in the free tier of ChatGPT; the Flash-Lite family, to which the free Gemini app sends most prompts; `deepseek-flash`, which DeepSeek serves in its web chat and app; and Grok 4.5, which xAI announced in July 2026 as the model behind Grok on grok.com, X and its apps (that the free tier still uses it in December 2026 was not confirmed). ChatGPT, Gemini and Claude are the three most used assistants; DeepSeek and Grok are smaller but have consumer apps in wide use. DeepSeek Flash is also an open-weights model. Model settings are the API defaults, which can differ from the defaults of each consumer app; for example, Sonnet 5.5 uses a higher reasoning effort by default in the API than in the Claude app. The identifiers were taken from the model lists that the author's keys returned on 7 and 8 December 2026 ([`study/listar_modelos.py`](study/listar_modelos.py)).
 
 ### Changes made before the main run
 
@@ -129,6 +129,8 @@ A first trial run of two studies (7 December 2026, 30 responses) used six models
 2. `gemini-4-hydrogen` answered every attempt with HTTP 503 (high demand).
 
 The models were then replaced by everyday models and the cap was raised. These changes respond to the failures above and to the criterion of everyday use, not to the content of the responses. The 30 trial responses are kept, unused, in [`descartado/arranque-1/`](descartado/arranque-1/).
+
+A second trial run of two studies (7 December 2026, 30 responses) used Sonnet, Luna and Gemini Flash-Lite plus two open-weights models served by Groq, `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`. No response was empty and every call succeeded on the first attempt, but Qwen was cut by its 1,000-token cap in both B questions. Two further problems appeared: Groq's free tier has a daily token limit that would not cover the run, and its paid tier was closed to new sign-ups at the time. The two Groq models were also outside the criterion of everyday use, since ordinary users do not reach them through a consumer app. They were replaced by DeepSeek Flash and Grok 4.5, and all caps were set to 8,000. So that all 1,500 responses share one configuration, this run is also kept unused, in [`descartado/arranque-2/`](descartado/arranque-2/).
 
 ### Coding
 

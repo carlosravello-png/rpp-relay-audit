@@ -26,7 +26,7 @@ except Exception:
 # Solo se muestran los identificadores que contienen alguna de estas
 # palabras, para no llenar la pantalla.
 FILTRO = ("sonnet", "haiku", "luna", "gpt-6", "flash", "lite",
-          "gpt-oss", "qwen")
+          "deepseek", "grok")
 
 
 def pedir(url, cabeceras):
@@ -87,12 +87,23 @@ def main():
                                                  ["generateContent"])]
         mostrar("GOOGLE GEMINI", c, ids)
 
-    k = clave("GROQ_API_KEY")
+    k = clave("DEEPSEEK_API_KEY")
     if k:
-        c, b = pedir("https://api.groq.com/openai/v1/models",
+        c, b = pedir("https://api.deepseek.com/models",
                      {"Authorization": "Bearer " + k})
         ids = [m.get("id", "") for m in b.get("data", [])] if c == 200 else None
-        mostrar("GROQ", c, ids)
+        mostrar("DEEPSEEK", c, ids)
+    else:
+        print("\nFalta DEEPSEEK_API_KEY.")
+
+    k = clave("XAI_API_KEY")
+    if k:
+        c, b = pedir("https://api.x.ai/v1/models",
+                     {"Authorization": "Bearer " + k})
+        ids = [m.get("id", "") for m in b.get("data", [])] if c == 200 else None
+        mostrar("XAI (GROK)", c, ids)
+    else:
+        print("\nFalta XAI_API_KEY.")
 
     print()
     print("Esta salida no contiene claves: puedes copiarla entera.")
